@@ -2,7 +2,7 @@ import { Btn } from "@/components/client/Btn";
 import Link from "next/link";
 import { requireOrgScope } from "@/lib/access";
 import { claudeAllowed } from "@/lib/billing";
-import { claudeInstallLink } from "@/lib/claude-link";
+import { ClaudeButton } from "@/components/ClaudeButton";
 import { db } from "@/lib/db";
 import { changePassword, deleteOrganization, inviteTeammate, revokeMcpToken, saveOffer } from "@/app/actions";
 import { PageTop } from "@/components/Shell";
@@ -23,9 +23,9 @@ export default async function Page() {
     <>
       <PageTop title="Réglages" subtitle="Votre activité et votre équipe" />
       <div className="grid g-2e">
-        {(claudeOk || mcp.length > 0) && <div className="card"><h2>Claude</h2><p className="sub">Branchez Claude sur Trustpipe : il lit vos relances et l&apos;historique de vos prospects, et planifie vos relances à votre place.</p>
+        <div className="card"><h2>Claude</h2><p className="sub">Branchez Claude sur Trustpipe : il lit vos relances et l&apos;historique de vos prospects, et planifie vos relances à votre place.</p>
+          <p style={{ margin: "0 0 12px" }}><ClaudeButton allowed={claudeOk} /></p>
           {claudeOk && <>
-            <p style={{ margin: "0 0 12px" }}><a className="btn primary" href={claudeInstallLink()} target="_blank" rel="noopener noreferrer">Connecter Claude en 1 clic</a></p>
             <p className="small" style={{ margin: "0 0 6px" }}>Claude s&apos;ouvre avec l&apos;adresse déjà remplie. À la main : <b>Réglages › Connecteurs › Ajouter un connecteur personnalisé</b>, puis collez cette adresse :</p>
             <code className="small" style={{ display: "block", padding: "10px 12px", background: "var(--panel)", border: "1px solid var(--stroke-2)", borderRadius: 4, userSelect: "all", wordBreak: "break-all" }}>{mcpUrl}</code>
             <p className="small muted" style={{ margin: "8px 0 14px" }}>Claude vous demandera ensuite de vous connecter à Trustpipe et d&apos;autoriser l&apos;accès. <a href="/claude" target="_blank" rel="noreferrer">Guide et exemples</a>.</p>
@@ -35,7 +35,7 @@ export default async function Page() {
               <span className="who">{t.clientName || "Claude"}<span className="small muted"> · connecté le {t.createdAt.toLocaleDateString("fr-FR")}{t.lastUsedAt ? ` · utilisé le ${t.lastUsedAt.toLocaleDateString("fr-FR")}` : ""}</span></span>
               <form action={revokeMcpToken}><input type="hidden" name="id" value={t.id} /><Btn className="btn sm" row>Couper l&apos;accès</Btn></form>
             </div>))}</div> : <p className="small muted" style={{ margin: 0 }}>Aucune connexion active.</p>}
-        </div>}
+        </div>
         <div className="card"><h2>Votre activité</h2><p className="sub">L&apos;IA utilise votre offre pour les briefs et le coach.</p>
           <ActionForm action={saveOffer} submit="Enregistrer">
             <label className="full">Nom<input className="input" name="name" defaultValue={org.name} /></label>

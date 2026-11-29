@@ -1067,3 +1067,9 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .side-claude small { font-size: 11px; opacity: .8; }
 .side-claude { margin-top: auto; }
 .side-claude + .side-foot { margin-top: 0; }
+/* Bouton Claude grisé (hors formule Premium) : visible partout, mais il ne branche rien */
+.claude-off, .claude-off:hover { background: #D9D2C5 !important; background-image: none !important; color: #7A7265 !important; border-color: transparent !important; box-shadow: none !important; filter: none !important; cursor: not-allowed; }
+.claude-off small { margin-left: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.1); font-size: .72em; letter-spacing: .04em; text-transform: uppercase; }
+.side-claude.off { background: #E4DDD0; color: #7A7265 !important; box-shadow: none; cursor: not-allowed; }
+.side-claude.off svg { opacity: .5; filter: grayscale(1); }
+.side-claude.linked { background: transparent; border: 1px solid var(--blue); box-shadow: none; color: inherit !important; }

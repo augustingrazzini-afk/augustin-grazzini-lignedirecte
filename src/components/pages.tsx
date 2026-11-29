@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import Link from "next/link";
 import { PLANS, claudeAllowed, euros, hasAi, hasPremium } from "@/lib/billing";
 import { ClaudeLogo } from "./ClaudeLogo";
-import { claudeInstallLink } from "@/lib/claude-link";
+import { ClaudeButton } from "./ClaudeButton";
 import { aiEnabled, type Brief, type CoachResult } from "@/lib/ai";
 import { PageTop, Period } from "./Shell";
 import { Calls } from "./views/Calls";
@@ -84,9 +84,9 @@ export async function ClaudeConnect({ orgId, userId, quietWhenLinked = false }: 
   ]);
   const url = `${(process.env.APP_URL || "https://trustpipe.fr").replace(/\/$/, "")}/api/mcp`;
   // Le bouton n'existe que pour une formule Premium payée (essai avec carte compris). Sinon : rien du tout.
-  if (!claudeAllowed(org)) return null;
-  if (linked && quietWhenLinked) return null;
-  if (linked) return (
+  const allowed = claudeAllowed(org);
+  if (linked && allowed && quietWhenLinked) return null;
+  if (linked && allowed) return (
     <div className="card claude-cta ok"><span className="claude-ic logo"><ClaudeLogo size={26} /></span>
       <div><b>Claude est connecté à vos relances.</b> <span className="muted">Demandez-lui : « Quelles relances sont en retard ? », « Reporte Paul Morel à jeudi », « Prépare ma journée ».</span></div>
       <a className="btn sm" href="https://claude.ai" target="_blank" rel="noreferrer">Ouvrir Claude</a></div>
@@ -98,9 +98,10 @@ export async function ClaudeConnect({ orgId, userId, quietWhenLinked = false }: 
         <p className="muted" style={{ margin: "4px 0 12px" }}>Branchez Trustpipe sur Claude en 1 minute : vous lui demandez « quelles relances aujourd&apos;hui ? », il les liste avec le contexte de chaque prospect, les reporte ou les clôture pour vous.</p>
         <>
           <div className="row" style={{ gap: 10, flexWrap: "wrap", alignItems: "center", margin: "0 0 10px" }}>
-            <a className="btn primary" href={claudeInstallLink()} target="_blank" rel="noopener noreferrer">Connecter Claude en 1 clic</a>
+            <ClaudeButton allowed={allowed} />
             <a className="btn" href="/claude" target="_blank" rel="noreferrer">Voir le guide</a>
           </div>
+          {allowed ? <>
           <p className="muted small" style={{ margin: 0 }}>Claude s&apos;ouvre avec l&apos;adresse de Trustpipe déjà remplie : cliquez sur « Ajouter », puis connectez-vous à Trustpipe et autorisez l&apos;accès. Vous le coupez quand vous voulez dans Réglages.</p>
           <details style={{ marginTop: 8 }}><summary className="muted small" style={{ cursor: "pointer" }}>Le bouton ne s&apos;ouvre pas ? Faites-le à la main</summary>
             <p className="muted small" style={{ margin: "8px 0 6px" }}>Dans Claude : <b>Réglages › Connecteurs › Ajouter un connecteur personnalisé</b>, puis collez cette adresse :</p>
@@ -109,6 +110,7 @@ export async function ClaudeConnect({ orgId, userId, quietWhenLinked = false }: 
               <CopyButton text={url} label="Copier l'adresse" />
             </div>
           </details>
+          </> : <p className="muted small" style={{ margin: 0 }}>Le bouton s&apos;active avec la formule Premium.</p>}
         </>
       </div>
     </div>

@@ -1,3 +1,6 @@
+import { ClaudeButton } from "@/components/ClaudeButton";
+import { claudeAllowed } from "@/lib/billing";
+import { currentUser } from "@/lib/session";
 import Link from "next/link";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../studio.css";
@@ -11,7 +14,7 @@ export const metadata = {
 const URL_MCP = `${(process.env.APP_URL || "https://trustpipe.fr").replace(/\/$/, "")}/api/mcp`;
 
 const STEPS: [string, string][] = [
-  ["Dans votre espace Trustpipe, cliquez sur « Connecter Claude en 1 clic »", "Le bouton apparaît dès que votre formule Premium est active. Claude s'ouvre sur l'ajout d'un connecteur, avec le nom et l'adresse de Trustpipe déjà remplis."],
+  ["Cliquez sur « Connecter Claude en 1 clic »", "Le bouton est grisé tant que votre formule Premium n'est pas active. Ensuite, Claude s'ouvre sur l'ajout d'un connecteur, avec le nom et l'adresse de Trustpipe déjà remplis."],
   ["Confirmez l'ajout", "Vérifiez l'adresse affichée (" + URL_MCP + ") et cliquez sur « Ajouter »."],
   ["Connectez votre compte", "Claude ouvre Trustpipe : connectez-vous, puis cliquez sur « Autoriser ». C'est tout."],
 ];
@@ -34,7 +37,10 @@ const ASKS = [
 ];
 
 /** Page publique : connecter Trustpipe à Claude (connecteur MCP). Sert aussi de documentation du connecteur. */
-export default function Page() {
+export default async function Page() {
+  // Bouton Claude : actif pour un visiteur connecté en Premium payé, grisé sinon.
+  const me = await currentUser();
+  const claudeOk = !!me && me.id !== "demo_user" && me.memberships.some((x) => claudeAllowed(x.org));
   return (
     <div className="studio">
       <header className="st-rail">
@@ -49,6 +55,7 @@ export default function Page() {
           <h1 className="st-h1" style={{ fontSize: "clamp(40px, 6vw, 88px)" }}>Trustpipe.<br /><span className="st-thin">Dans Claude.</span></h1>
           <p className="st-lead" style={{ fontSize: 21 }}>Demandez à Claude vos relances du jour, le contexte d&apos;un prospect ou de reporter un rappel : il lit et gère vos relances Trustpipe, directement dans la conversation. Inclus dans la formule Premium.</p>
           <div className="st-btns" style={{ maxWidth: 420, marginTop: 32 }}>
+            <ClaudeButton allowed={claudeOk} className="st-btn p" lockedHref={me ? "/app/billing#changer" : "/#tarifs"} label="CONNECTER CLAUDE EN 1 CLIC" arrow />
             <a className="st-btn g" href="#installer">VOIR LES ÉTAPES <span aria-hidden="true">↓</span></a>
           </div>
         </div>

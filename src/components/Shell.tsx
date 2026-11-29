@@ -18,8 +18,8 @@ export type ShellProps = {
   spaces?: { href: string; label: string; current?: boolean }[];
   /** Dernière synchro des outils (« il y a 2 min »), affichée en bas du menu ; null = aucun outil synchronisé. */
   lastSync?: string | null;
-  /** Lien « Connecter Claude en 1 clic » : fourni seulement si la formule Premium est payée et que Claude n'est pas encore branché. */
-  claudeLink?: string | null;
+  /** Bouton Claude du menu, toujours affiché dans l'espace de l'entreprise : actif en Premium payé, grisé sinon. */
+  claude?: { href: string; state: "on" | "linked" | "off" };
   isOrg: boolean;
   email: string;
   followUps?: number;
@@ -35,7 +35,7 @@ export type ShellProps = {
   children: React.ReactNode;
 };
 
-export function Shell({ base, orgName, clientName, spaces = [], lastSync, claudeLink, isOrg, email, followUps, banner, share = false, admin = false, locked = {}, widget, children }: ShellProps) {
+export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude, isOrg, email, followUps, banner, share = false, admin = false, locked = {}, widget, children }: ShellProps) {
   // Menu rangé par usage : suivre l'activité, agir, puis l'équipe et les réglages.
   const all: NavItem[] = [
     { href: base, label: "Pilotage", icon: "pilotage", group: "Suivre" },
@@ -75,7 +75,7 @@ export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude
           </Link>
           <nav className="nav"><NavLinks items={sideItems} variant="side" />
             {anyLocked && !share && (isOrg ? <Link className="nav-up" href={`${base}/billing#changer`}>Pour aller plus loin : changer de formule →</Link> : <span className="nav-up">Fonctions grisées : non incluses dans la formule de votre entreprise.</span>)}</nav>
-          {claudeLink && <a className="side-claude" href={claudeLink} target="_blank" rel="noopener noreferrer"><ClaudeLogo size={18} /><span><b>Connecter Claude</b><small>en 1 clic</small></span><span aria-hidden="true">→</span></a>}
+          {claude && <a className={`side-claude ${claude.state}`} href={claude.href} {...(claude.state === "off" ? { title: "Inclus dans la formule Premium" } : { target: "_blank", rel: "noopener noreferrer" })}><ClaudeLogo size={18} /><span><b>{claude.state === "linked" ? "Ouvrir Claude" : "Connecter Claude"}</b><small>{claude.state === "off" ? "🔒 formule Premium" : claude.state === "linked" ? "connecté à Trustpipe" : "en 1 clic"}</small></span><span aria-hidden="true">→</span></a>}
           <div className="side-foot">
             {lastSync !== undefined && <span className="side-sync"><i className={lastSync ? "ok" : ""} />{lastSync ? `Synchro ${lastSync}` : "Aucun outil synchronisé"}</span>}
             {share ? <span>Lien de suivi en lecture seule</span> : (
