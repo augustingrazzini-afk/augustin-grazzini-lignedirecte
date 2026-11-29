@@ -3,7 +3,7 @@ import { orgOf } from "@/lib/session";
 import type { Scope } from "@/lib/access";
 import { db } from "@/lib/db";
 import Link from "next/link";
-import { PLANS, euros, hasAi, hasPremium } from "@/lib/billing";
+import { PLANS, claudeAllowed, euros, hasAi, hasPremium } from "@/lib/billing";
 import { ClaudeLogo } from "./ClaudeLogo";
 import { claudeInstallLink } from "@/lib/claude-link";
 import { aiEnabled, type Brief, type CoachResult } from "@/lib/ai";
@@ -77,13 +77,15 @@ export async function BriefPage({ scope, q }: { scope: Scope; q?: string }) {
 }
 
 /** Mise en avant du connecteur Claude, en tête des relances : c'est la façon la plus rapide de les traiter. */
-async function ClaudeConnect({ orgId, userId }: { orgId: string; userId: string }) {
+export async function ClaudeConnect({ orgId, userId, quietWhenLinked = false }: { orgId: string; userId: string; quietWhenLinked?: boolean }) {
   const [org, linked] = await Promise.all([
     orgOf(orgId),
     db.mcpToken.count({ where: { orgId, userId, revokedAt: null, refreshExpiresAt: { gt: new Date() } } }),
   ]);
   const url = `${(process.env.APP_URL || "https://trustpipe.fr").replace(/\/$/, "")}/api/mcp`;
-  const premium = !org || hasPremium(org);
+  // Le bouton n'existe que pour une formule Premium payée (essai avec carte compris). Sinon : rien du tout.
+  if (!claudeAllowed(org)) return null;
+  if (linked && quietWhenLinked) return null;
   if (linked) return (
     <div className="card claude-cta ok"><span className="claude-ic logo"><ClaudeLogo size={26} /></span>
       <div><b>Claude est connecté à vos relances.</b> <span className="muted">Demandez-lui : « Quelles relances sont en retard ? », « Reporte Paul Morel à jeudi », « Prépare ma journée ».</span></div>
@@ -94,7 +96,7 @@ async function ClaudeConnect({ orgId, userId }: { orgId: string; userId: string 
       <div className="claude-body">
         <h2>Traitez vos relances depuis Claude</h2>
         <p className="muted" style={{ margin: "4px 0 12px" }}>Branchez Trustpipe sur Claude en 1 minute : vous lui demandez « quelles relances aujourd&apos;hui ? », il les liste avec le contexte de chaque prospect, les reporte ou les clôture pour vous.</p>
-        {premium ? <>
+        <>
           <div className="row" style={{ gap: 10, flexWrap: "wrap", alignItems: "center", margin: "0 0 10px" }}>
             <a className="btn primary" href={claudeInstallLink()} target="_blank" rel="noopener noreferrer">Connecter Claude en 1 clic</a>
             <a className="btn" href="/claude" target="_blank" rel="noreferrer">Voir le guide</a>
@@ -107,7 +109,7 @@ async function ClaudeConnect({ orgId, userId }: { orgId: string; userId: string 
               <CopyButton text={url} label="Copier l'adresse" />
             </div>
           </details>
-        </> : <div className="row" style={{ gap: 10, flexWrap: "wrap", alignItems: "center" }}><Link className="btn primary" href="/app/billing">Passer en Premium pour brancher Claude</Link><a className="btn" href="/claude" target="_blank" rel="noreferrer">Voir ce que ça permet</a></div>}
+        </>
       </div>
     </div>
   );

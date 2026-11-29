@@ -1059,3 +1059,11 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .theme-light .side-foot .me-id b { color: var(--ink); }
 .theme-light .side-foot .me-menu > a, .theme-light .side-foot .me-menu .side-avis, .theme-light .side-foot .me-menu form button, .theme-light .side-foot .me-menu .spaces a { color: var(--ink); text-decoration: none; background: none; }
 .theme-light .side-foot .me-menu > a:hover, .theme-light .side-foot .me-menu .side-avis:hover, .theme-light .side-foot .me-menu form button:hover, .theme-light .side-foot .me-menu .spaces a:hover { background: rgba(22,19,15,.06); }
+
+/* Menu : bouton « Connecter Claude en 1 clic » (formule Premium payée, Claude pas encore branché) */
+.side-claude { display: flex; align-items: center; gap: 10px; margin: 10px 10px 12px; padding: 11px 12px; border-radius: 10px; background: var(--blue); color: #140700 !important; text-decoration: none; font-size: 13.5px; line-height: 1.2; box-shadow: 0 6px 18px rgba(255, 90, 31, .28); }
+.side-claude:hover { filter: brightness(1.06); }
+.side-claude > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.side-claude small { font-size: 11px; opacity: .8; }
+.side-claude { margin-top: auto; }
+.side-claude + .side-foot { margin-top: 0; }

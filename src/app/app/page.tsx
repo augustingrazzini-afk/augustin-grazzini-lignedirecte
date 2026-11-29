@@ -10,6 +10,7 @@ import { GettingStarted } from "@/components/views/GettingStarted";
 import { isDemoOrg } from "@/lib/demo-ids";
 import { Leaderboard } from "@/components/views/Leaderboard";
 import { aggCalls } from "@/lib/stats";
+import { ClaudeConnect } from "@/components/pages";
 
 export const metadata = { title: "Pilotage" };
 
@@ -39,6 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
         )}
         <Period days={days} href={(d) => href({ days: d })} />
       </PageTop>
+      {!scope.clientFilter && <ClaudeConnect orgId={scope.orgId} userId={scope.userId} quietWhenLinked />}
       {!scope.clientFilter && !isDemoOrg(scope.orgId) && <GettingStarted orgId={scope.orgId} userId={scope.userId} />}
       {!scope.clientFilter && <Leaderboard agg={teamAgg} reps={clients} href={(id) => href({ client: id })} />}
       <div className="mt" />

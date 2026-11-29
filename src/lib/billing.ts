@@ -71,3 +71,11 @@ export function maxClients(org: Pick<Organization, "plan" | "seats">): number {
   if (org.plan in PLAN_CAP) return PLAN_CAP[org.plan];
   return (PLANS[org.plan as PlanId] ?? PLANS.trial).maxClients;
 }
+
+/**
+ * Bouton « Connecter Claude en 1 clic » : uniquement pour un espace dont la formule Premium est payée
+ * (essai avec carte compris). Démo, autre formule ou abonnement arrêté : le bouton n'existe pas.
+ */
+export function claudeAllowed(org: Pick<Organization, "id" | "plan" | "subscriptionStatus" | "trialEndsAt"> | null | undefined): boolean {
+  return !!org && org.id !== "demo_trustpipe" && org.plan === "premium" && isActive(org);
+}
