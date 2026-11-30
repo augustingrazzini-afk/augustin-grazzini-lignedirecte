@@ -5,12 +5,14 @@ import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
 import { fmt } from "@/lib/format";
 import { SOURCE_LABEL } from "@/lib/providers";
-import { addRule, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
+import { addListRules, addRule, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
 import { CopyButton } from "@/components/client/CallActions";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
 import { AlertSettings } from "@/components/AlertSettings";
 import { KIND_LABEL, membersAgg } from "@/components/views/Leaderboard";
+import { toolLists } from "@/lib/sync";
+import { nb } from "@/lib/format";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: c?.name || "Commercial" };
 }
 
-const FIELD: Record<string, string> = { rep: "Nom du commercial dans l'outil", list: "Liste", campaign: "Campagne", tag: "Tag", number: "Numéro appelé", company: "Entreprise du prospect" };
+const FIELD: Record<string, string> = { rep: "Nom du commercial dans l'outil", list: "Liste (nom exact)", list_contains: "La liste contient", campaign: "Campagne", tag: "Tag", number: "Numéro appelé", company: "Entreprise du prospect" };
 
 /** Fiche d'un commercial suivi par la boîte : attribution de ses appels, invitation, outil branché. */
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -28,10 +30,24 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const rep = await db.client.findFirst({ where: { id: (await params).id, orgId: scope.orgId }, include: { rules: true, members: { include: { user: true } }, integrations: true, _count: { select: { calls: true } } } });
   if (!rep) notFound();
   const shareUrl = rep.shareToken ? `${process.env.APP_URL || ""}/suivi/${rep.shareToken}` : null;
-  const [lists, names] = await Promise.all([
+  const [lists, names, fromTool, seenLists, allRules] = await Promise.all([
     db.call.groupBy({ by: ["provider", "listName"], where: { orgId: scope.orgId, clientId: null, NOT: { listName: "" } }, _count: true, orderBy: { _count: { listName: "desc" } }, take: 12 }),
     db.call.groupBy({ by: ["repName"], where: { orgId: scope.orgId, clientId: null, NOT: { repName: "" } }, _count: true, orderBy: { _count: { repName: "desc" } }, take: 12 }),
+    toolLists(scope.orgId),
+    db.call.groupBy({ by: ["listName"], where: { orgId: scope.orgId, NOT: { listName: "" }, startedAt: { gte: new Date(Date.now() - 90 * 864e5) } }, _count: true }),
+    db.clientRule.findMany({ where: { orgId: scope.orgId, field: "list" }, select: { value: true, client: { select: { id: true, name: true } } } }),
   ]);
+  // Toutes les listes de l'outil (lues en direct), complétées par celles vues dans les appels : on peut en cocher à tout moment.
+  const owner = new Map(allRules.map((r) => [r.value.trim().toLowerCase(), r.client]));
+  const callsOf = new Map(seenLists.map((l) => [l.listName.trim().toLowerCase(), l._count]));
+  const pick = new Map<string, { name: string; group: string }>();
+  for (const l of fromTool) pick.set(l.name.trim().toLowerCase(), { name: l.name, group: l.group || "" });
+  for (const l of seenLists) if (!pick.has(l.listName.trim().toLowerCase())) pick.set(l.listName.trim().toLowerCase(), { name: l.listName, group: "" });
+  const groups = new Map<string, { name: string; key: string }[]>();
+  for (const [key, l] of [...pick.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"))) {
+    const g = l.group || (fromTool.length ? "Autres listes" : "Listes vues dans vos appels");
+    groups.set(g, [...(groups.get(g) || []), { name: l.name, key }]);
+  }
   // Qui appelle pour ce commercial (les personnes d'une agence, par exemple), d'après leur nom dans l'outil d'appel.
   const team = (await db.call.groupBy({ by: ["repName"], where: { orgId: scope.orgId, clientId: rep.id, kind: { not: "meeting" }, NOT: { repName: "" } }, _count: { _all: true } })).length
     ? membersAgg((await db.$queryRaw<{ repName: string; total: number; connected: number; conv: number; rdv: number }[]>`
@@ -77,14 +93,25 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <div className="card"><h2>Attribution automatique</h2><p className="sub">Utile si {rep.name} appelle depuis votre outil : un appel qui correspond à une de ces règles lui est attribué. Les appels de l&apos;outil qu&apos;il branche lui-même lui reviennent d&apos;office.</p>
             {rep.rules.length ? <div className="list">{rep.rules.map((r) => (
               <div key={r.id} className="item" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
-                <span className="who">{FIELD[r.field] || r.field} = « {r.value} »{r.provider && <span> · {SOURCE_LABEL[r.provider]}</span>}</span>
+                <span className="who">{FIELD[r.field] || r.field} {r.field === "list_contains" ? "" : "= "}« {r.value} »{r.provider && <span> · {SOURCE_LABEL[r.provider]}</span>}</span>
                 <form action={deleteRule}><input type="hidden" name="ruleId" value={r.id} /><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn sm danger" row>Retirer</Btn></form>
               </div>
             ))}</div> : <p className="muted">Aucune règle : attribuez les appels depuis leur fiche, ou ajoutez une règle.</p>}
-            <div style={{ marginTop: 14 }}><ActionForm action={addRule} submit="Ajouter la règle" hidden={{ clientId: rep.id }}>
+            {pick.size > 0 && <details className="pick-lists" open>
+              <summary><b>Choisir des listes de votre outil</b> <span className="muted small">({nb(pick.size, "liste")})</span></summary>
+              <ActionForm action={addListRules} submit="Attribuer les listes cochées" hidden={{ clientId: rep.id }}>
+                <div className="full pick-groups">{[...groups.entries()].map(([g, ls]) => (
+                  <fieldset key={g}><legend>{g}</legend>{ls.map((l) => {
+                    const o = owner.get(l.key), mine = o?.id === rep.id, n = callsOf.get(l.key) || 0;
+                    return <label key={l.key} className={mine ? "on" : ""}><input type="checkbox" name="list" value={l.name} defaultChecked={mine} disabled={mine} />
+                      <span>{l.name}<small>{mine ? " · déjà chez " + rep.name : o ? ` · chez ${o.name}` : ""}{n ? ` · ${nb(n, "appel")}` : ""}</small></span></label>;
+                  })}</fieldset>))}</div>
+              </ActionForm>
+            </details>}
+            <div style={{ marginTop: 14 }}><p className="muted small" style={{ margin: "0 0 6px" }}>Ou une règle plus large, qui marchera aussi pour les prochaines listes :</p><ActionForm action={addRule} submit="Ajouter la règle" hidden={{ clientId: rep.id }}>
               <label>Critère<select className="select" name="field">{Object.entries(FIELD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
               <label>Source<select className="select" name="provider"><option value="">Toutes</option>{Object.entries(SOURCE_LABEL).filter(([k]) => !["csv", "manual"].includes(k)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-              <label className="full">Valeur exacte<input className="input" name="value" required list="vals" placeholder={`ex. ${rep.name}`} /></label>
+              <label className="full">Valeur <span className="muted small">(pour « La liste contient », un mot suffit : ex. le nom du client)</span><input className="input" name="value" required list="vals" placeholder={`ex. ${rep.name}`} /></label>
               <datalist id="vals">{names.map((n) => <option key={n.repName} value={n.repName} />)}{lists.map((l) => <option key={l.provider + l.listName} value={l.listName} />)}</datalist>
             </ActionForm></div>
             {names.length > 0 && <p className="muted small" style={{ margin: "10px 0 0" }}>Commerciaux vus dans les appels non attribués : {names.map((n) => `${n.repName} (${n._count})`).join(", ")}</p>}

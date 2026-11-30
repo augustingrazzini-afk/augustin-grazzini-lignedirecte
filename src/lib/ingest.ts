@@ -7,6 +7,8 @@ import { RE_OPTOUT, closeTasksOnMeeting, draftFromCall, draftFromReply, markOptO
 import { aiEnabled } from "./ai-config";
 
 const norm = (s?: string) => (s || "").trim().toLowerCase();
+/** Comparaison souple : sans accents, et « _ », « - » ou espaces multiples comptent comme un espace. */
+const loose = (s?: string) => norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s_\-]+/g, " ");
 
 /** Trouve le commercial d'un appel (modèle « Client ») : outil branché par le commercial > règles (nom du commercial, liste, campagne, tag, numéro, entreprise). */
 export function routeClient(call: NormalizedCall, provider: string, rules: ClientRule[], fixedClientId?: string | null): string | null {
@@ -17,6 +19,8 @@ export function routeClient(call: NormalizedCall, provider: string, rules: Clien
     if (!v) continue;
     const hit =
       (r.field === "list" && norm(call.listName) === v) ||
+      // « La liste contient » : survit aux listes renommées, recréées ou découpées (ex. « INOOPA » range toutes les listes INOOPA…).
+      (r.field === "list_contains" && loose(call.listName).includes(loose(v))) ||
       (r.field === "campaign" && (norm(call.campaign) === v || norm(call.listName) === v)) ||
       (r.field === "tag" && (call.tags || []).some((t) => norm(t) === v)) ||
       (r.field === "company" && norm(call.company) === v) ||

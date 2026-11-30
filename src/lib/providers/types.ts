@@ -93,6 +93,8 @@ export type Provider = {
   details?(creds: Record<string, string>, externalId: string): Promise<Partial<NormalizedCall> | null>;
   /** Lit un enregistrement protégé par la clé de l'outil (relayé par /api/calls/[id]/audio). */
   fetchAudio?(creds: Record<string, string>, url: string, range?: string | null, externalId?: string): Promise<Response | null>;
+  /** Listes d'appels de l'outil (toutes, même sans appel encore), avec leur espace de travail : pour les attribuer à un commercial. */
+  listNames?(creds: Record<string, string>): Promise<{ name: string; group?: string }[]>;
   /** Extrait l'id d'appel d'un webhook, s'il y en a un. */
   webhookCallId?(payload: unknown): string | null;
 };

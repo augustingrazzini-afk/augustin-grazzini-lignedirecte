@@ -98,6 +98,24 @@ export const minari: Provider = {
       hasDetail: true,
     };
   },
+  async listNames(c) {
+    const out: { name: string; group?: string }[] = [];
+    if (c.accessToken) {
+      const ws = (await callTool(c as McpCreds, "Minari", "list_workspaces", {}).catch(() => null)) as any;
+      const wsName = new Map<string, string>(((ws?.data || ws?.workspaces || []) as any[]).map((w) => [str(w.workspaceId ?? w.workspace_id ?? w.id), str(w.name)]));
+      let cursor = "";
+      for (let page = 0; page < 20; page++) {
+        const res = (await callTool(c as McpCreds, "Minari", "list_lists", cursor ? { cursor } : {})) as any;
+        for (const l of (res?.data || []) as any[]) out.push({ name: str(l.name ?? l.list_name), group: wsName.get(str(l.workspaceId ?? l.workspace_id)) || undefined });
+        if (!res?.has_more || !res?.next_cursor) break;
+        cursor = res.next_cursor;
+      }
+    } else {
+      const res = (await http(`${base(c)}/lists`, { headers: headers(c), label: "Minari" })) as any;
+      for (const l of (res?.data || res?.lists || []) as any[]) out.push({ name: str(l.list_name ?? l.name) });
+    }
+    return out.filter((l) => l.name);
+  },
   webhookCallId(p: any) {
     return str(p?.call_id || p?.data?.call_id || p?.call?.call_id || p?.data?.id) || null;
   },

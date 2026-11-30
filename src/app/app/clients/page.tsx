@@ -16,10 +16,12 @@ export const metadata = { title: "Commerciaux" };
 /** Les commerciaux suivis par la boîte : internes, freelances ou agences. (Modèle technique : Client.) */
 export default async function Page() {
   const scope = await requireOrgScope();
-  const [org, reps, unassigned] = await Promise.all([
+  const [org, reps, unassigned, orphanLists] = await Promise.all([
     orgOf(scope.orgId).then((o) => o!),
     db.client.findMany({ where: { orgId: scope.orgId }, orderBy: { name: "asc" }, include: { members: { select: { joinedAt: true } }, _count: { select: { calls: true, members: true, integrations: true } } } }),
     db.call.count({ where: { orgId: scope.orgId, clientId: null } }),
+    // Listes récentes dont les appels ne vont chez aucun commercial (souvent : une liste renommée ou recréée dans l'outil).
+    db.call.groupBy({ by: ["listName"], where: { orgId: scope.orgId, clientId: null, listName: { not: "" }, startedAt: { gte: new Date(Date.now() - 14 * 864e5) } }, _count: true, orderBy: { _count: { listName: "desc" } }, take: 8 }),
   ]);
   // Listes et noms de commerciaux vus dans les appels synchronisés, proposés à la création.
   const [lists, rules, names] = await Promise.all([
@@ -41,6 +43,13 @@ export default async function Page() {
         <div className="banner" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
           <span><b>Votre formule {plan.name} couvre {max} commerciaux, tous utilisés.</b> Pour en suivre plus, passez à la formule supérieure.</span>
           <Link className="btn primary" href="/app/billing#changer">Changer de formule</Link>
+        </div>
+      )}
+      {orphanLists.length > 0 && reps.length > 0 && (
+        <div className="banner" style={{ display: "block" }}>
+          <b>Des appels récents ne sont rangés chez aucun commercial.</b> Ils viennent de listes que vos règles ne reconnaissent pas (une liste renommée ou recréée dans votre outil, par exemple) :{" "}
+          {orphanLists.map((l, i) => <span key={l.listName}>{i ? ", " : ""}« {l.listName} » ({nb(l._count, "appel")})</span>)}.
+          {" "}Ouvrez le commercial concerné et ajoutez une règle <b>« La liste contient »</b> avec un mot commun à ses listes (le nom du client, par exemple) : les anciens et les futurs appels seront rangés automatiquement.
         </div>
       )}
       <div className="grid g-2">

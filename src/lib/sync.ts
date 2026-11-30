@@ -179,3 +179,23 @@ export async function syncIfStale(orgId: string) {
     console.error("synchro à la visite", e);
   }
 }
+
+/**
+ * Toutes les listes des outils branchés par l'entreprise (lues en direct dans l'outil), pour les attribuer aux commerciaux.
+ * Silencieux en cas d'échec : la page affiche alors seulement les listes vues dans les appels.
+ */
+export async function toolLists(orgId: string): Promise<{ name: string; group?: string; provider: string }[]> {
+  const integs = await db.integration.findMany({ where: { orgId, clientId: null, status: { not: "paused" } } });
+  const out: { name: string; group?: string; provider: string }[] = [];
+  await Promise.all(integs.map(async (integ) => {
+    const p = getProvider(integ.provider);
+    if (!p.listNames) return;
+    const creds = open<Record<string, string>>(integ.credentials);
+    try {
+      const lists = await Promise.race([p.listNames(creds), new Promise<never>((_, no) => setTimeout(() => no(new Error("délai")), 5000))]);
+      for (const l of lists) out.push({ ...l, provider: integ.provider });
+    } catch (e) { console.error("listes", integ.id, e instanceof Error ? e.message : e); }
+    await saveCreds(integ.id, creds);
+  }));
+  return out;
+}

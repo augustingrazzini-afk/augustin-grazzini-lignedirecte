@@ -287,7 +287,7 @@ export async function addRule(_: FormState, f: FormData): Promise<FormState> {
     const clientId = s(f, "clientId", 40);
     if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
     const field = s(f, "field", 20);
-    if (!["rep", "list", "campaign", "tag", "number", "company"].includes(field)) return { error: "Critère invalide." };
+    if (!["rep", "list", "list_contains", "campaign", "tag", "number", "company"].includes(field)) return { error: "Critère invalide." };
     const value = s(f, "value", 200);
     if (!value) return { error: "Indiquez une valeur." };
     const provider = s(f, "provider", 20) || null;
@@ -295,6 +295,25 @@ export async function addRule(_: FormState, f: FormData): Promise<FormState> {
     const n = await reapplyRules(scope.orgId);
     revalidatePath(`/app/clients/${clientId}`);
     return { ok: n ? `Règle ajoutée : ${nb(n, "appel déjà existant attribué", "appels déjà existants attribués")} à ce commercial.` : "Règle ajoutée." };
+  } catch (e) { return fail(e); }
+}
+
+/** Coche des listes de l'outil pour un commercial : une règle « liste » par liste choisie, puis rangement des appels existants. */
+export async function addListRules(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const { scope } = await writableOrg();
+    const clientId = s(f, "clientId", 40);
+    if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
+    const picked = [...new Set(f.getAll("list").map((v) => String(v).trim().slice(0, 200)).filter(Boolean))].slice(0, 100);
+    if (!picked.length) return { error: "Cochez au moins une liste." };
+    const have = new Set((await db.clientRule.findMany({ where: { orgId: scope.orgId, clientId, field: "list" }, select: { value: true } })).map((r) => r.value.trim().toLowerCase()));
+    const fresh = picked.filter((v) => !have.has(v.toLowerCase()));
+    if (fresh.length) await db.clientRule.createMany({ data: fresh.map((value) => ({ orgId: scope.orgId, clientId, field: "list", value, provider: null })) });
+    const n = await reapplyRules(scope.orgId);
+    revalidatePath(`/app/clients/${clientId}`);
+    revalidatePath("/app/clients");
+    return { ok: `${nb(fresh.length, "liste ajoutée", "listes ajoutées")}${n ? ` · ${nb(n, "appel rangé", "appels rangés")} chez ce commercial` : ""}.` };
   } catch (e) { return fail(e); }
 }
 
