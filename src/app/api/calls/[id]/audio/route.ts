@@ -44,6 +44,28 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const wait = hit ? undefined : pending.get(id);
   if (wait) hit = await wait; // sans attente quand rien n'est en cours : la réservation ci-dessous reste immédiate
   let r: Response | null = null;
+  // Demande du fichier entier (le lecteur le télécharge une fois puis lit sur place) et rien en mémoire :
+  // on le transmet au fur et à mesure qu'il arrive de l'outil, tout en le gardant pour les demandes suivantes.
+  if (!hit && !range) {
+    const p = getProvider(call.provider);
+    const up = p.fetchAudio ? await p.fetchAudio(creds, call.recordingUrl!, null, call.externalId).catch(() => null) : null;
+    if (!isAudio(up) || !up.body) return new Response("Enregistrement indisponible", { status: 502 });
+    const type = up.headers.get("content-type") || "audio/mpeg";
+    const [toClient, toCache] = up.body.tee();
+    if (up.status === 200) {
+      const keep = (async (): Promise<Entry | null> => {
+        const chunks: Uint8Array[] = []; let n = 0; const rd = toCache.getReader();
+        for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > MAX_BUFFER) { await rd.cancel(); return null; } chunks.push(value); }
+        const buf = new Uint8Array(n); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+        return remember(id, { buf, type, at: Date.now() });
+      })().catch(() => null);
+      pending.set(id, keep);
+      keep.finally(() => pending.delete(id));
+    } else toCache.cancel().catch(() => {});
+    const h = new Headers({ "content-type": type, "cache-control": "private, max-age=3600" });
+    const len = up.headers.get("content-length"); if (len && up.status === 200) h.set("content-length", len);
+    return new Response(toClient, { status: up.status, headers: h });
+  }
   if (!hit) {
     const p = getProvider(call.provider);
     const load = (async (): Promise<Entry | null> => {
