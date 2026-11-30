@@ -327,3 +327,13 @@ footer a:hover { color: #fff; }
 .act.no svg { width: 20px; height: 20px; }
 .phone.live .act.no .l { display: inline; }
 .phone.live .act.no .l::after { content: ""; }
+
+/* Clavier : gros bouton vert « Appeler » */
+.callpill { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; height: 64px; border-radius: 999px; background: #2DCB70; color: #fff; text-decoration: none; font-family: var(--title); font-size: 20px; font-weight: 600; animation: glow 1.6s infinite; transition: background .15s; }
+.callpill:hover { background: #26b863; }
+.callpill svg { width: 24px; height: 24px; animation: wiggle 1.6s infinite; }
+/* Objections : réponse avec la question ouverte en gras */
+.obj .b .r { font-size: 16.5px; }
+.obj .b .r b { font-weight: 600; }
+.obj .f .q { font-size: 23px; }
+@media (max-width: 560px) { .obj { height: 210px; } }
