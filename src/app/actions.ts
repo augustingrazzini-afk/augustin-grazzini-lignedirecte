@@ -287,7 +287,7 @@ export async function addRule(_: FormState, f: FormData): Promise<FormState> {
     const clientId = s(f, "clientId", 40);
     if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
     const field = s(f, "field", 20);
-    if (!["rep", "list", "list_contains", "campaign", "tag", "number", "company"].includes(field)) return { error: "Critère invalide." };
+    if (!["rep", "list", "list_contains", "workspace", "campaign", "tag", "number", "company"].includes(field)) return { error: "Critère invalide." };
     const value = s(f, "value", 200);
     if (!value) return { error: "Indiquez une valeur." };
     const provider = s(f, "provider", 20) || null;
@@ -306,14 +306,19 @@ export async function addListRules(_: FormState, f: FormData): Promise<FormState
     const clientId = s(f, "clientId", 40);
     if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
     const picked = [...new Set(f.getAll("list").map((v) => String(v).trim().slice(0, 200)).filter(Boolean))].slice(0, 100);
-    if (!picked.length) return { error: "Cochez au moins une liste." };
+    const spaces = [...new Set(f.getAll("workspace").map((v) => String(v).trim().slice(0, 120)).filter(Boolean))].slice(0, 20);
+    if (!picked.length && !spaces.length) return { error: "Cochez au moins une liste." };
+    // « Tout l'espace » : toutes les listes de cet espace de l'outil, actuelles et futures, vont à ce commercial.
+    const haveWs = new Set((await db.clientRule.findMany({ where: { orgId: scope.orgId, clientId, field: "workspace" }, select: { value: true } })).map((r) => r.value.trim().toLowerCase()));
+    const freshWs = spaces.filter((v) => !haveWs.has(v.toLowerCase()));
+    if (freshWs.length) await db.clientRule.createMany({ data: freshWs.map((value) => ({ orgId: scope.orgId, clientId, field: "workspace", value, provider: null })) });
     const have = new Set((await db.clientRule.findMany({ where: { orgId: scope.orgId, clientId, field: "list" }, select: { value: true } })).map((r) => r.value.trim().toLowerCase()));
     const fresh = picked.filter((v) => !have.has(v.toLowerCase()));
     if (fresh.length) await db.clientRule.createMany({ data: fresh.map((value) => ({ orgId: scope.orgId, clientId, field: "list", value, provider: null })) });
     const n = await reapplyRules(scope.orgId);
     revalidatePath(`/app/clients/${clientId}`);
     revalidatePath("/app/clients");
-    return { ok: `${nb(fresh.length, "liste ajoutée", "listes ajoutées")}${n ? ` · ${nb(n, "appel rangé", "appels rangés")} chez ce commercial` : ""}.` };
+    return { ok: `${freshWs.length ? nb(freshWs.length, "espace complet ajouté", "espaces complets ajoutés") + " · " : ""}${nb(fresh.length, "liste ajoutée", "listes ajoutées")}${n ? ` · ${nb(n, "appel rangé", "appels rangés")} chez ce commercial` : ""}.` };
   } catch (e) { return fail(e); }
 }
 

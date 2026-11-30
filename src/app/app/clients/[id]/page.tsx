@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: c?.name || "Commercial" };
 }
 
-const FIELD: Record<string, string> = { rep: "Nom du commercial dans l'outil", list: "Liste (nom exact)", list_contains: "La liste contient", campaign: "Campagne", tag: "Tag", number: "Numéro appelé", company: "Entreprise du prospect" };
+const FIELD: Record<string, string> = { rep: "Nom du commercial dans l'outil", list: "Liste (nom exact)", list_contains: "La liste contient", workspace: "Espace de l'outil (toutes ses listes)", campaign: "Campagne", tag: "Tag", number: "Numéro appelé", company: "Entreprise du prospect" };
 
 /** Fiche d'un commercial suivi par la boîte : attribution de ses appels, invitation, outil branché. */
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -35,10 +35,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     db.call.groupBy({ by: ["repName"], where: { orgId: scope.orgId, clientId: null, NOT: { repName: "" } }, _count: true, orderBy: { _count: { repName: "desc" } }, take: 12 }),
     toolLists(scope.orgId),
     db.call.groupBy({ by: ["listName"], where: { orgId: scope.orgId, NOT: { listName: "" }, startedAt: { gte: new Date(Date.now() - 90 * 864e5) } }, _count: true }),
-    db.clientRule.findMany({ where: { orgId: scope.orgId, field: "list" }, select: { value: true, client: { select: { id: true, name: true } } } }),
+    db.clientRule.findMany({ where: { orgId: scope.orgId, field: { in: ["list", "workspace"] } }, select: { field: true, value: true, client: { select: { id: true, name: true } } } }),
   ]);
   // Toutes les listes de l'outil (lues en direct), complétées par celles vues dans les appels : on peut en cocher à tout moment.
-  const owner = new Map(allRules.map((r) => [r.value.trim().toLowerCase(), r.client]));
+  const owner = new Map(allRules.filter((r) => r.field === "list").map((r) => [r.value.trim().toLowerCase(), r.client]));
+  // Espace de l'outil : à qui il revient (règle, ou commercial du même nom, rangé automatiquement).
+  const loose = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s_\-]+/g, " ");
+  const repsAll = await db.client.findMany({ where: { orgId: scope.orgId }, select: { id: true, name: true, agency: true } });
+  const wsOwner = (g: string) => allRules.find((r) => r.field === "workspace" && loose(r.value) === loose(g))?.client
+    || repsAll.find((r) => loose(r.name) === loose(g) || (!!r.agency && loose(r.agency) === loose(g)));
   const callsOf = new Map(seenLists.map((l) => [l.listName.trim().toLowerCase(), l._count]));
   const pick = new Map<string, { name: string; group: string }>();
   for (const l of fromTool) pick.set(l.name.trim().toLowerCase(), { name: l.name, group: l.group || "" });
@@ -101,7 +106,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <summary><b>Choisir des listes de votre outil</b> <span className="muted small">({nb(pick.size, "liste")})</span></summary>
               <ActionForm action={addListRules} submit="Attribuer les listes cochées" hidden={{ clientId: rep.id }}>
                 <div className="full pick-groups">{[...groups.entries()].map(([g, ls]) => (
-                  <fieldset key={g}><legend>{g}</legend>{ls.map((l) => {
+                  <fieldset key={g}><legend>{g}</legend>
+                    {pick.size && fromTool.some((t) => t.group === g) && (() => { const o = wsOwner(g), mine = o?.id === rep.id; return (
+                      <label className={`ws${mine ? " on" : ""}`}><input type="checkbox" name="workspace" value={g} defaultChecked={mine} disabled={mine} />
+                        <span><b>Tout l&apos;espace {g}</b><small> · toutes ses listes, actuelles et futures, automatiquement{mine ? " · déjà chez " + rep.name : o ? ` · chez ${o.name}` : ""}</small></span></label>); })()}
+                    {ls.map((l) => {
                     const o = owner.get(l.key), mine = o?.id === rep.id, n = callsOf.get(l.key) || 0;
                     return <label key={l.key} className={mine ? "on" : ""}><input type="checkbox" name="list" value={l.name} defaultChecked={mine} disabled={mine} />
                       <span>{l.name}<small>{mine ? " · déjà chez " + rep.name : o ? ` · chez ${o.name}` : ""}{n ? ` · ${nb(n, "appel")}` : ""}</small></span></label>;

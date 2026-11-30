@@ -177,6 +177,7 @@ model Call {
   contactKey    String       @default("")
   repName       String       @default("")
   listName      String       @default("")
+  workspace     String       @default("") // espace de travail de l'outil (un espace Minari par client)
   campaign      String       @default("")
   tags          String[]     @default([])
   phoneLast4    String       @default("")

@@ -22,3 +22,13 @@ test("« la liste contient » ignore accents, tirets et soulignés", () => {
 test("la règle exacte reste exacte", () => {
   assert.equal(routeClient(call("INOOPA_30-11_Telecom") as any, "minari", [rule("list", "INOOPA 02 Operateurs telecoms")] as any), null);
 });
+
+test("l'espace de l'outil range toutes ses listes chez le commercial du même nom, sans règle", () => {
+  const reps = [{ id: "kbb", name: "KBB", agency: "" }, { id: "inoopa", name: "Inoopa", agency: "" }];
+  const c = (listName: string, workspace: string) => ({ ...call(listName), workspace });
+  assert.equal(routeClient(c("SANTE_EHPAD", "KBB") as any, "minari", [], null, reps), "kbb");
+  assert.equal(routeClient(c("une liste créée demain", "INOOPA") as any, "minari", [], null, reps), "inoopa");
+  assert.equal(routeClient(c("x", "FREELANCE LEADS") as any, "minari", [], null, reps), null);
+  // Une règle explicite passe avant, et la règle « espace » marche même si le nom diffère.
+  assert.equal(routeClient(c("x", "ENTREPIRSE SOLIVIA") as any, "minari", [rule("workspace", "entrepirse solivia", "mystere")] as any, null, reps), "mystere");
+});

@@ -9,7 +9,15 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 
 type MinariCall = Record<string, any>;
 
-function map(c: MinariCall): NormalizedCall {
+/** Noms des espaces de travail Minari (un espace = un client), lus une fois par synchro. */
+async function workspaceNames(c: Record<string, string>): Promise<Map<string, string>> {
+  const res = (c.accessToken
+    ? await callTool(c as McpCreds, "Minari", "list_workspaces", {}).catch(() => null)
+    : await http(`${base(c)}/workspaces`, { headers: headers(c), label: "Minari" }).catch(() => null)) as any;
+  return new Map(((res?.data || res?.workspaces || []) as any[]).map((w) => [str(w.workspace_id ?? w.workspaceId ?? w.id), str(w.name)]));
+}
+
+function map(c: MinariCall, ws?: Map<string, string>): NormalizedCall {
   const st = str(c.status);
   const p = c.prospect || {};
   return {
@@ -29,6 +37,7 @@ function map(c: MinariCall): NormalizedCall {
     email: str(p.email) || undefined,
     repName: str(c.user?.name),
     listName: str(c.list?.list_name),
+    workspace: ws?.get(str(c.workspace_id)) || undefined,
     campaign: str(c.list?.list_id),
     summary: str(c.summary),
     objections: Array.isArray(c.objections) ? c.objections.map((o: any) => (typeof o === "string" ? o : str(o?.category))).filter(Boolean) : [],
@@ -68,6 +77,7 @@ export const minari: Provider = {
     const end = new Date(Date.now() + 864e5);
     const lists = str(c.listIds).split(",").map((s) => s.trim()).filter(Boolean);
     let cursor = "";
+    const ws = await workspaceNames(c);
     for (let page = 0; page < 40; page++) {
       const q = new URLSearchParams({ start_date: day(since), end_date: day(end) });
       if (cursor) q.set("cursor", cursor);
@@ -76,7 +86,7 @@ export const minari: Provider = {
         ? await callTool(c as McpCreds, "Minari", "list_calls", { start_date: day(since), end_date: day(end), ...(cursor ? { cursor } : {}), ...(lists.length ? { list_id: lists } : {}) })
         : await http(`${base(c)}/calls?${q}`, { headers: headers(c), label: "Minari" })) as any;
       const rows: MinariCall[] = res.data || res.calls || [];
-      yield rows.filter((r) => !lists.length || lists.includes(str(r.list?.list_id))).map(map);
+      yield rows.filter((r) => !lists.length || lists.includes(str(r.list?.list_id))).map((r) => map(r, ws));
       if (!res.has_more || !res.next_cursor) break;
       // Minari renvoie les appels du plus récent au plus ancien et ne filtre qu'au jour près :
       // dès qu'une page atteint des appels antérieurs à `since`, la suite est déjà connue (évite la limite de requêtes).
@@ -101,8 +111,7 @@ export const minari: Provider = {
   async listNames(c) {
     const out: { name: string; group?: string }[] = [];
     if (c.accessToken) {
-      const ws = (await callTool(c as McpCreds, "Minari", "list_workspaces", {}).catch(() => null)) as any;
-      const wsName = new Map<string, string>(((ws?.data || ws?.workspaces || []) as any[]).map((w) => [str(w.workspaceId ?? w.workspace_id ?? w.id), str(w.name)]));
+      const wsName = await workspaceNames(c);
       let cursor = "";
       for (let page = 0; page < 20; page++) {
         const res = (await callTool(c as McpCreds, "Minari", "list_lists", cursor ? { cursor } : {})) as any;

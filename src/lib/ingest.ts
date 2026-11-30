@@ -11,7 +11,8 @@ const norm = (s?: string) => (s || "").trim().toLowerCase();
 const loose = (s?: string) => norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s_\-]+/g, " ");
 
 /** Trouve le commercial d'un appel (modèle « Client ») : outil branché par le commercial > règles (nom du commercial, liste, campagne, tag, numéro, entreprise). */
-export function routeClient(call: NormalizedCall, provider: string, rules: ClientRule[], fixedClientId?: string | null): string | null {
+export type RepName = { id: string; name: string; agency: string };
+export function routeClient(call: NormalizedCall, provider: string, rules: ClientRule[], fixedClientId?: string | null, reps: RepName[] = []): string | null {
   if (fixedClientId) return fixedClientId;
   for (const r of rules) {
     if (r.provider && r.provider !== provider) continue;
@@ -21,12 +22,20 @@ export function routeClient(call: NormalizedCall, provider: string, rules: Clien
       (r.field === "list" && norm(call.listName) === v) ||
       // « La liste contient » : survit aux listes renommées, recréées ou découpées (ex. « INOOPA » range toutes les listes INOOPA…).
       (r.field === "list_contains" && loose(call.listName).includes(loose(v))) ||
+      (r.field === "workspace" && !!call.workspace && loose(call.workspace) === loose(v)) ||
       (r.field === "campaign" && (norm(call.campaign) === v || norm(call.listName) === v)) ||
       (r.field === "tag" && (call.tags || []).some((t) => norm(t) === v)) ||
       (r.field === "company" && norm(call.company) === v) ||
       (r.field === "rep" && norm(call.repName) === v) ||
       (r.field === "number" && !!call.phone && call.phone.replace(/\D/g, "").endsWith(v.replace(/\D/g, "")));
     if (hit) return r.clientId;
+  }
+  // Sans règle : l'espace de travail de l'outil porte le nom d'un commercial (ou de sa société) → c'est le sien.
+  // Toutes les listes de cet espace, actuelles et futures, lui reviennent sans rien régler.
+  if (call.workspace) {
+    const w = loose(call.workspace);
+    const same = reps.filter((r) => loose(r.name) === w || (!!r.agency && loose(r.agency) === w));
+    if (same.length === 1) return same[0].id;
   }
   return null;
 }
@@ -65,7 +74,10 @@ export const callHash = (c: NormalizedCall, clientId: string | null | undefined)
  */
 export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { partial?: boolean } = {}): Promise<{ created: number; updated: number; unchanged: number }> {
   if (!calls.length) return { created: 0, updated: 0, unchanged: 0 };
-  const rules = t.clientId ? [] : await db.clientRule.findMany({ where: { orgId: t.orgId } });
+  const [rules, reps] = t.clientId ? [[], []] : await Promise.all([
+    db.clientRule.findMany({ where: { orgId: t.orgId } }),
+    db.client.findMany({ where: { orgId: t.orgId }, select: { id: true, name: true, agency: true } }),
+  ]);
   const known = new Map((await db.call.findMany({
     where: { orgId: t.orgId, provider: t.provider, externalId: { in: calls.map((c) => c.externalId).filter(Boolean) } },
     select: { id: true, externalId: true, aiStatus: true, clientId: true, syncHash: true, meetingManual: true },
@@ -73,7 +85,7 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
   let created = 0, updated = 0, unchanged = 0;
   for (const c of calls) {
     if (!c.externalId) continue;
-    const clientId = routeClient(c, t.provider, rules, t.clientId);
+    const clientId = routeClient(c, t.provider, rules, t.clientId, reps);
     const existing = known.get(c.externalId);
     const hash = opts.partial ? undefined : callHash(c, clientId);
     if (existing && hash && existing.syncHash === hash) { unchanged++; continue; }
@@ -106,6 +118,7 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
       contactKey: key,
       repName: (c.repName || "").slice(0, 120),
       listName: (c.listName || "").slice(0, 200),
+      ...(c.workspace ? { workspace: c.workspace.slice(0, 120) } : {}),
       campaign: (c.campaign || "").slice(0, 200),
       tags: (c.tags || []).slice(0, 20),
       phoneLast4: c.phone ? c.phone.replace(/\D/g, "").slice(-4) : "",
@@ -151,12 +164,12 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
 
 /** Réapplique les règles aux appels existants non rangés (après création d'une règle). */
 export async function reapplyRules(orgId: string) {
-  const rules = await db.clientRule.findMany({ where: { orgId } });
-  if (!rules.length) return 0;
-  const calls = await db.call.findMany({ where: { orgId, clientId: null }, select: { id: true, provider: true, listName: true, campaign: true, tags: true, company: true, repName: true } });
+  const [rules, reps] = await Promise.all([db.clientRule.findMany({ where: { orgId } }), db.client.findMany({ where: { orgId }, select: { id: true, name: true, agency: true } })]);
+  if (!rules.length && !reps.length) return 0;
+  const calls = await db.call.findMany({ where: { orgId, clientId: null }, select: { id: true, provider: true, listName: true, workspace: true, campaign: true, tags: true, company: true, repName: true } });
   let n = 0;
   for (const c of calls) {
-    const cid = routeClient({ externalId: "", startedAt: new Date(), durationSec: 0, status: "", connected: false, meetingBooked: false, listName: c.listName, campaign: c.campaign, tags: c.tags, company: c.company, repName: c.repName }, c.provider, rules);
+    const cid = routeClient({ externalId: "", startedAt: new Date(), durationSec: 0, status: "", connected: false, meetingBooked: false, listName: c.listName, workspace: c.workspace, campaign: c.campaign, tags: c.tags, company: c.company, repName: c.repName }, c.provider, rules, null, reps);
     if (cid) { await db.call.update({ where: { id: c.id }, data: { clientId: cid } }); n++; }
   }
   return n;

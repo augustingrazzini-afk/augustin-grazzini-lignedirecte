@@ -20,6 +20,8 @@ export type NormalizedCall = {
   email?: string; // email du prospect, quand l'outil le fournit (stocké chiffré)
   repName?: string;
   listName?: string;
+  /** Espace de travail de l'outil (Minari : un espace par client) : sert à ranger l'appel chez le bon commercial. */
+  workspace?: string;
   campaign?: string;
   tags?: string[];
   summary?: string;
