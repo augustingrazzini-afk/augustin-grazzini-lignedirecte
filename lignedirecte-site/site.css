@@ -338,30 +338,27 @@ footer a:hover { color: #fff; }
 .obj .f .q { font-size: 23px; }
 @media (max-width: 560px) { .obj { height: 210px; } }
 
-/* Flèche animée qui pointe sur le bouton « Décrocher » */
-.cue { position: absolute; right: calc(100% - 18px); bottom: 122px; display: flex; align-items: center; gap: 12px; color: #2DCB70; pointer-events: none; z-index: 2; animation: cuepush .9s ease-in-out infinite; transition: opacity .3s; }
-.cue-t { font-family: var(--title); font-size: 24px; font-weight: 700; color: #fff; white-space: nowrap; }
-.cue-a { flex: none; width: 72px; height: 36px; filter: drop-shadow(0 0 10px rgba(45,203,112,.6)); }
-@keyframes cuepush { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(0); } }
-.phone.live .cue, .phone.missed .cue { opacity: 0; }
-@media (max-width: 900px) {
-  .cue { right: auto; left: calc(100% - 22px); bottom: 116px; flex-direction: row-reverse; gap: 0; animation-name: cuepull; }
-  .cue-t { display: none; }
-  .cue-a { width: 58px; height: 30px; transform: rotate(180deg); }
-  @keyframes cuepull { 0%, 100% { transform: translateX(12px); } 50% { transform: translateX(0); } }
-}
-@media (max-width: 560px) { .cue { bottom: 129px; } }
-@media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
 .obj .b .aside { display: block; margin-top: 10px; font-style: italic; font-size: 14.5px; color: rgba(255,255,255,.78); }
 
-/* Même flèche, en bas, sur le bouton « Appeler » */
+/* ===== Flèches animées vers les boutons (même style partout) ===== */
+.cue { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; pointer-events: none; transition: opacity .3s; }
+.cue-t { font-family: var(--title); font-size: 16px; font-weight: 600; color: #fff; white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: rgba(45,203,112,.14); border: 1px solid rgba(45,203,112,.5); }
+.cue-a { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #2DCB70; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(45,203,112,.16), 0 8px 20px -6px rgba(45,203,112,.7); }
+.cue-a svg { width: 20px; height: 20px; }
+@keyframes nudgeR { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(0); } }
+@keyframes nudgeL { 0%, 100% { transform: translateX(10px); } 50% { transform: translateX(0); } }
+@keyframes nudgeD { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(0); } }
+@keyframes nudgeU { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(0); } }
+.phone.live .cue, .phone.missed .cue { opacity: 0; }
+
+/* Accueil : à gauche du bouton « Décrocher » */
+.cue-hero { right: calc(100% - 22px); bottom: 122px; animation: nudgeR 1s ease-in-out infinite; }
 .pad { position: relative; }
-.cue-call { right: calc(100% - 46px); bottom: 50px; }
+
 @media (max-width: 900px) {
-  .pad { margin-bottom: 70px; }
-  .cue-call { left: 50%; right: auto; bottom: -62px; flex-direction: column-reverse; gap: 2px; transform: translateX(-50%); animation-name: cueup; }
-  .cue-call .cue-t { display: block; font-size: 20px; }
-  .cue-call .cue-a { transform: rotate(-90deg); width: 44px; height: 28px; }
-  @keyframes cueup { 0%, 100% { transform: translate(-50%, 10px); } 50% { transform: translate(-50%, 0); } }
+  .cue-hero { right: auto; left: calc(100% - 26px); bottom: 125px; animation-name: nudgeL; }
+  .cue-hero .cue-t { display: none; }
+  .cue-hero .cue-a svg { transform: rotate(180deg); }
 }
-@media (max-width: 560px) { .cue-call { bottom: -62px; } }
+@media (max-width: 560px) { .cue-hero { bottom: 125px; } }
+@media (prefers-reduced-motion: reduce) { .cue { animation: none !important; } }
