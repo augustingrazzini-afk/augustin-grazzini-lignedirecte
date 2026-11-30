@@ -365,3 +365,21 @@ footer a:hover { color: #fff; }
 
 /* Photo d'Augustin dans la citation */
 .founder .sig .me { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--blue); }
+
+/* Le suivi : Trustpipe */
+.tp { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: center; }
+.tp .copy > p { margin-top: 22px; font-size: 18px; max-width: 30em; }
+.tp .copy > p b { color: #fff; }
+.tp-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.tp-list li { position: relative; padding-left: 30px; color: #fff; }
+.tp-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: #FF5A1F; box-shadow: inset 0 0 0 4px var(--night); border: 1.5px solid #FF5A1F; }
+.tp-btn { margin-top: 32px; }
+.tp-btn img { width: 22px; height: 22px; border-radius: 6px; }
+.tp-shot { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 50px 100px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); transform: perspective(1400px) rotateY(-6deg); }
+.tp-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #EDEFF5; }
+.tp-bar i { width: 10px; height: 10px; border-radius: 50%; background: #CDD2DF; }
+.tp-bar span { margin-left: 10px; font-size: 11.5px; color: #6B7493; background: #fff; padding: 3px 12px; border-radius: 999px; }
+.tp-shot img { display: block; width: 100%; height: auto; }
+.tp-shot figcaption { background: var(--night-2); color: var(--muted); font-size: 11px; padding: 8px 14px; }
+@media (max-width: 900px) { .tp { grid-template-columns: minmax(0, 1fr); gap: 44px; } .tp-shot { transform: none; } }
+.chap .tp .copy h2 { font-size: clamp(36px, 4vw, 58px); }
