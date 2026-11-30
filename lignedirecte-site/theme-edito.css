@@ -1,0 +1,57 @@
+/* Maquette 3 « Éditorial » : papier chaud, très grands titres fins et gras comme le logo, sections à filets. */
+.theme-edito {
+  --paper: #F5F2EB;
+  --paper-2: #ECE7DC;
+  --surface: #FFFDF8;
+  --ink: #0A1230;
+  --ink-2: #3A4466;
+  --muted: #6F7591;
+  --line: #D9D2C3;
+  --top-bg: rgba(245,242,235,.88);
+}
+.theme-edito h1, .theme-edito h2 { font-weight: 300; letter-spacing: -0.035em; }
+.theme-edito h1 em, .theme-edito h2 strong { font-weight: 800; }
+.theme-edito .hero { padding-top: 60px; }
+.theme-edito .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.theme-edito .hero h1 { font-size: clamp(42px, 8.4vw, 112px); line-height: .98; max-width: 11em; }
+.theme-edito .hero h1 em { color: var(--ink); white-space: normal; }
+.theme-edito .hero h1 em::after { display: none; }
+.theme-edito .hero h1 em { font-size: 1em; }
+.theme-edito .hero .wrap > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); }
+.theme-edito .agenda { justify-self: end; width: 100%; max-width: 560px; margin-top: 10px; border-radius: 6px; box-shadow: 14px 14px 0 var(--accent); }
+.theme-edito .slot { border-radius: 4px; }
+.theme-edito .eyebrow { color: var(--ink); }
+.theme-edito .eyebrow::before { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.theme-edito .btn { border-radius: 6px; }
+.theme-edito .band { background: var(--accent); color: #fff; }
+.theme-edito .band strong { color: #fff; font-weight: 800; }
+.theme-edito .band p { color: #DCE4FF; }
+.theme-edito .cards { gap: 0; border-top: 2px solid var(--ink); }
+.theme-edito .card { background: transparent; border: 0; border-radius: 0; border-right: 1px solid var(--line); padding: 34px 30px 10px 0; }
+.theme-edito .card + .card { padding-left: 30px; }
+.theme-edito .card:last-child { border-right: 0; }
+.theme-edito .card .ico { background: transparent; color: var(--accent); width: auto; justify-content: start; }
+.theme-edito .card .ico svg { width: 34px; height: 34px; }
+.theme-edito .steps::before { background: var(--ink); height: 1px; }
+.theme-edito .step .n { background: var(--paper-2); color: var(--ink); border: 1.5px solid var(--ink); font-weight: 700; }
+.theme-edito .price { border-radius: 6px; }
+.theme-edito .price.main { background: var(--ink); }
+.theme-edito .quote { border-radius: 6px; background: transparent; border: 0; border-left: 4px solid var(--accent); padding: 8px 0 8px 32px; }
+.theme-edito .quote p { font-weight: 300; font-size: 28px; }
+.theme-edito .chip { border-radius: 4px; }
+.theme-edito .final { border-radius: 6px; background: var(--accent); }
+.theme-edito .final::after { border-color: rgba(255,255,255,.35); }
+.theme-edito .final p { color: #E3E9FF; }
+.theme-edito .final .eyebrow { color: #fff; }
+.theme-edito .final .btn-primary { background: var(--ink); box-shadow: none; }
+.theme-edito .faq summary { font-size: 20px; font-weight: 500; }
+@media (max-width: 980px) {
+  .theme-edito .agenda { margin-top: 10px; justify-self: start; }
+  .theme-edito .cards { grid-template-columns: 1fr; }
+  .theme-edito .card, .theme-edito .card + .card { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 0; }
+}
+@media (max-width: 620px) {
+  .theme-edito .hero h1 { font-size: 44px; }
+  .theme-edito .agenda { box-shadow: 8px 8px 0 var(--accent); }
+  .theme-edito .quote p { font-size: 21px; }
+}
