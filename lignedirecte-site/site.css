@@ -353,3 +353,15 @@ footer a:hover { color: #fff; }
 @media (max-width: 560px) { .cue { bottom: 129px; } }
 @media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
 .obj .b .aside { display: block; margin-top: 10px; font-style: italic; font-size: 14.5px; color: rgba(255,255,255,.78); }
+
+/* Même flèche, en bas, sur le bouton « Appeler » */
+.pad { position: relative; }
+.cue-call { right: calc(100% - 46px); bottom: 50px; }
+@media (max-width: 900px) {
+  .pad { margin-bottom: 70px; }
+  .cue-call { left: 50%; right: auto; bottom: -62px; flex-direction: column-reverse; gap: 2px; transform: translateX(-50%); animation-name: cueup; }
+  .cue-call .cue-t { display: block; font-size: 20px; }
+  .cue-call .cue-a { transform: rotate(-90deg); width: 44px; height: 28px; }
+  @keyframes cueup { 0%, 100% { transform: translate(-50%, 10px); } 50% { transform: translate(-50%, 0); } }
+}
+@media (max-width: 560px) { .cue-call { bottom: -62px; } }
