@@ -231,10 +231,3 @@ footer a:hover { color: var(--ink); }
   .final .btn { width: 100%; justify-content: center; }
   .quote p { font-size: 19px; }
 }
-
-/* Sélecteur de maquettes (pages /maquette-1, -2, -3 uniquement) */
-.switcher { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #0A1230; box-shadow: 0 14px 40px -12px rgba(0,0,0,.5); font: 600 13px/1 "Inter", sans-serif; max-width: calc(100% - 32px); }
-.switcher span { color: #A9B3D1; padding: 10px 10px 10px 12px; white-space: nowrap; }
-.switcher a { color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
-.switcher a[aria-current] { background: #2D5BFF; }
-@media (max-width: 620px) { .switcher span { display: none; } .switcher a { padding: 10px 12px; } }
