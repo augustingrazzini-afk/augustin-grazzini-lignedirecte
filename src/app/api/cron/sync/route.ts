@@ -6,6 +6,7 @@ import { processTranscriptions } from "@/lib/transcribe";
 import { db } from "@/lib/db";
 
 import { purgeEndedOrgs, purgeOldMedia } from "@/lib/purge";
+import { pingIndexNow } from "@/lib/indexnow";
 export const maxDuration = 300;
 
 /**
@@ -27,5 +28,6 @@ export async function GET(req: Request) {
   const purged = await purgeEndedOrgs().catch((e) => { console.error("purge fin de contrat", e); return 0; });
   const media = await purgeOldMedia().catch((e) => { console.error("purge enregistrements", e); return null; });
   await db.errorLog.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 30 * 864e5) } } }).catch(() => {});
-  return NextResponse.json({ sync, requeued, analyzed, purged, media });
+  const indexnow = await pingIndexNow().catch(() => null); // le lundi : on rappelle aux moteurs de recherche de relire le site
+  return NextResponse.json({ sync, requeued, analyzed, purged, media, indexnow });
 }
