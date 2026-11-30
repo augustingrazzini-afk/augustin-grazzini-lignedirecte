@@ -30,6 +30,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lignedirecte-site.vercel.app"
+        }
+      ],
+      "destination": "https://lignedirecte.io/:path*",
+      "permanent": true
+    },
+    {
       "source": "/maquette-:n",
       "destination": "/",
       "permanent": false
