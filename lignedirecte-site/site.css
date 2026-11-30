@@ -313,3 +313,17 @@ footer a:hover { color: #fff; }
   .chat summary, .chat .ans { max-width: 94%; }
   .founder p { font-size: 19px; }
 }
+
+/* Bouton vert « Décrocher » écrit dans le bouton, « Refuser » en dessous */
+.actions { flex-direction: column-reverse; align-items: stretch; gap: 16px; padding: 0 4px; }
+.act.yes { width: 100%; }
+.act.yes span.c { width: 100%; height: 64px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--title); font-size: 20px; font-weight: 600; color: #fff; animation: glow 1.6s infinite; }
+.act.yes span.c svg { width: 24px; height: 24px; animation: wiggle 1.6s infinite; }
+.act:hover span.c { transform: none; }
+.act.yes:hover span.c { background: #26b863; }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(45,203,112,.55); } 70% { box-shadow: 0 0 0 14px rgba(45,203,112,0); } 100% { box-shadow: 0 0 0 0 rgba(45,203,112,0); } }
+.act.no { flex-direction: row; justify-content: center; gap: 10px; align-self: center; }
+.act.no span.c { width: 40px; height: 40px; }
+.act.no svg { width: 20px; height: 20px; }
+.phone.live .act.no .l { display: inline; }
+.phone.live .act.no .l::after { content: ""; }
