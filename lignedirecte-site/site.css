@@ -209,7 +209,7 @@ button { font: inherit; color: inherit; }
 .receipt .sep { border-top: 1.5px dashed rgba(10,18,48,.3); margin: 12px 0; }
 .receipt .tot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; padding-top: 10px; }
 .receipt .tot b { font-family: var(--title); font-size: 26px; letter-spacing: -0.02em; text-align: right; }
-.receipt .stampx { position: absolute; right: 30px; bottom: 150px; border: 2.5px solid var(--blue); color: var(--blue); padding: 8px 14px; border-radius: 8px; font-weight: 500; letter-spacing: .1em; transform: rotate(-12deg); font-size: 13px; text-transform: uppercase; opacity: .85; }
+.receipt .stampx { position: absolute; right: 120px; bottom: 236px; background: var(--paper); border: 2.5px solid var(--blue); color: var(--blue); padding: 8px 14px; border-radius: 8px; font-weight: 500; letter-spacing: .1em; transform: rotate(-12deg); font-size: 13px; text-transform: uppercase; opacity: .85; }
 .receipt .foot { margin-top: 22px; font-size: 12px; color: #5B6380; }
 
 /* 6. Messagerie (questions) */
@@ -362,3 +362,6 @@ footer a:hover { color: #fff; }
 }
 @media (max-width: 560px) { .cue-hero { bottom: 125px; } }
 @media (prefers-reduced-motion: reduce) { .cue { animation: none !important; } }
+
+/* Photo d'Augustin dans la citation */
+.founder .sig .me { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--blue); }
