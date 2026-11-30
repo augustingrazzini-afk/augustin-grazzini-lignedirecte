@@ -4,6 +4,8 @@ import { ago } from "@/lib/format";
 import { pickDays } from "@/lib/period";
 import { PageTop, Period } from "@/components/Shell";
 import { Dashboard } from "@/components/views/Dashboard";
+import { TeamBreakdown } from "@/components/views/Leaderboard";
+import { aggCalls } from "@/lib/stats";
 import { ClientWelcome } from "@/components/views/GettingStarted";
 
 export const metadata = { title: "Suivi en direct" };
@@ -19,6 +21,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Period days={days} href={(d) => `${base}?days=${d}`} />
       </PageTop>
       <ClientWelcome storeKey={`tp-welcome-${client.id}`} base={base} by={client.org.name} />
+      <TeamBreakdown agg={await aggCalls(scope, days)} base={base} />
       <Dashboard scope={scope} base={base} days={days} emptyHint={<>Les appels apparaîtront ici dès qu&apos;ils seront passés.</>} />
     </>
   );

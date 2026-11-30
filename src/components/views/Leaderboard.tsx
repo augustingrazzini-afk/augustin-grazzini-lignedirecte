@@ -73,3 +73,29 @@ export function Leaderboard({ agg, reps, href }: { agg: Agg[]; reps: Client[]; h
     </div>
   );
 }
+
+/**
+ * Vue du client (son espace ou le lien de suivi) : les personnes qui appellent pour lui (les SDR d'une agence, par exemple),
+ * chacune avec ses chiffres. Affiché dès qu'au moins deux personnes ont appelé sur la période.
+ */
+export function TeamBreakdown({ agg, base }: { agg: Agg[]; base: string }) {
+  const team = membersAgg(agg);
+  if (team.length < 2) return null;
+  const top = Math.max(1, ...team.map((m) => m.rdv));
+  return (
+    <div className="card" style={{ marginBottom: 16 }}>
+      <div className="head"><div><h2>L&apos;équipe qui appelle</h2><p className="sub">Chaque personne, d&apos;après son nom dans l&apos;outil d&apos;appel · classée par rendez-vous pris sur la période</p></div></div>
+      <div className="lb">
+        <div className="lb-row lb-h"><span>#</span><span>Personne</span><span>Appels</span><span>Décroché</span><span>Conversations</span><span /><span>RDV</span></div>
+        {team.map((m, i) => (
+          <Link key={m.name} className="lb-row" href={`${base}/calls?q=${encodeURIComponent(m.name)}`}>
+            <span className="lb-rank">{i + 1}</span>
+            <span className="lb-who"><b>{m.name}</b></span>
+            <span>{fmt(m.total)}</span><span>{pct(m.total ? (m.connected / m.total) * 100 : 0)}</span><span>{fmt(m.conv)}</span><span />
+            <span className="lb-rdv"><b>{fmt(m.rdv)}</b><i style={{ width: `${(m.rdv / top) * 100}%` }} /></span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
