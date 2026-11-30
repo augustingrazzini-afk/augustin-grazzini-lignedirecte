@@ -337,3 +337,22 @@ footer a:hover { color: #fff; }
 .obj .b .r b { font-weight: 600; }
 .obj .f .q { font-size: 23px; }
 @media (max-width: 560px) { .obj { height: 210px; } }
+
+/* Flèche qui montre le bouton « Décrocher » */
+.cue { position: absolute; right: calc(100% - 34px); bottom: 118px; width: 180px; color: var(--blue-2); pointer-events: none; z-index: 2; animation: cuebob 1.8s ease-in-out infinite; transition: opacity .3s; }
+.cue-t { display: block; font-family: var(--title); font-size: 26px; font-weight: 700; line-height: 1.1; color: #fff; transform: rotate(-6deg); margin-bottom: 2px; white-space: nowrap; }
+.cue-a { width: 140px; height: 90px; margin-left: 40px; }
+.cue-p { stroke-dasharray: 160; stroke-dashoffset: 160; animation: cuedraw 1s .6s ease-out forwards; }
+@keyframes cuedraw { to { stroke-dashoffset: 0; } }
+@keyframes cuebob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, 4px); } }
+.phone.live .cue, .phone.missed .cue { opacity: 0; }
+@media (max-width: 900px) {
+  .phone { margin-bottom: 70px; }
+  .cue { right: auto; left: 50%; bottom: -60px; width: 260px; transform: translateX(-50%); animation: none; text-align: center; }
+  .cue-a { display: none; }
+  .cue-t { transform: none; font-size: 18px; }
+  .cue-t::before { content: "↑ "; color: var(--blue-2); }
+}
+@media (prefers-reduced-motion: reduce) { .cue-p { stroke-dashoffset: 0; } }
+
+.obj .b .aside { display: block; margin-top: 10px; font-style: italic; font-size: 14.5px; color: rgba(255,255,255,.78); }
