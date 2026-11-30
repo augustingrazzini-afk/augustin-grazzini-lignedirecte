@@ -338,21 +338,18 @@ footer a:hover { color: #fff; }
 .obj .f .q { font-size: 23px; }
 @media (max-width: 560px) { .obj { height: 210px; } }
 
-/* Flèche qui montre le bouton « Décrocher » */
-.cue { position: absolute; right: calc(100% - 34px); bottom: 118px; width: 180px; color: var(--blue-2); pointer-events: none; z-index: 2; animation: cuebob 1.8s ease-in-out infinite; transition: opacity .3s; }
-.cue-t { display: block; font-family: var(--title); font-size: 26px; font-weight: 700; line-height: 1.1; color: #fff; transform: rotate(-6deg); margin-bottom: 2px; white-space: nowrap; }
-.cue-a { width: 140px; height: 90px; margin-left: 40px; }
-.cue-p { stroke-dasharray: 160; stroke-dashoffset: 160; animation: cuedraw 1s .6s ease-out forwards; }
-@keyframes cuedraw { to { stroke-dashoffset: 0; } }
-@keyframes cuebob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, 4px); } }
+/* Flèche animée qui pointe sur le bouton « Décrocher » */
+.cue { position: absolute; right: calc(100% - 18px); bottom: 122px; display: flex; align-items: center; gap: 12px; color: #2DCB70; pointer-events: none; z-index: 2; animation: cuepush .9s ease-in-out infinite; transition: opacity .3s; }
+.cue-t { font-family: var(--title); font-size: 24px; font-weight: 700; color: #fff; white-space: nowrap; }
+.cue-a { flex: none; width: 72px; height: 36px; filter: drop-shadow(0 0 10px rgba(45,203,112,.6)); }
+@keyframes cuepush { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(0); } }
 .phone.live .cue, .phone.missed .cue { opacity: 0; }
 @media (max-width: 900px) {
-  .phone { margin-bottom: 70px; }
-  .cue { right: auto; left: 50%; bottom: -60px; width: 260px; transform: translateX(-50%); animation: none; text-align: center; }
-  .cue-a { display: none; }
-  .cue-t { transform: none; font-size: 18px; }
-  .cue-t::before { content: "↑ "; color: var(--blue-2); }
+  .cue { right: auto; left: calc(100% - 22px); bottom: 116px; flex-direction: row-reverse; gap: 0; animation-name: cuepull; }
+  .cue-t { display: none; }
+  .cue-a { width: 58px; height: 30px; transform: rotate(180deg); }
+  @keyframes cuepull { 0%, 100% { transform: translateX(12px); } 50% { transform: translateX(0); } }
 }
-@media (prefers-reduced-motion: reduce) { .cue-p { stroke-dashoffset: 0; } }
-
+@media (max-width: 560px) { .cue { bottom: 129px; } }
+@media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
 .obj .b .aside { display: block; margin-top: 10px; font-style: italic; font-size: 14.5px; color: rgba(255,255,255,.78); }
