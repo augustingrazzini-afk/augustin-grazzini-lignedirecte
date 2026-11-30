@@ -101,7 +101,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
       {subscribed && owner && org.plan in PLAN_FEATURES && (
         <div className="card mt" id="changer">
           <h2>Changer de formule</h2>
-          <p className="sub">Passez à la formule au-dessus ou en dessous quand vous voulez, sans engagement. Vous suivez actuellement {repCount} {repCount > 1 ? "commerciaux" : "commercial"}.</p>
+          <p className="sub">Passez à l&apos;une des deux autres formules quand vous voulez, sans engagement. Vous suivez actuellement {repCount} {repCount > 1 ? "commerciaux" : "commercial"}.</p>
           <div className="grid g-3e plans" style={{ marginTop: 12 }}>
             {PAID_PLANS.map((id, i) => {
               const p = PLANS[id], cur = id === org.plan, up = i > order, cap = PLAN_CAP[id], tooSmall = repCount > cap;
@@ -113,10 +113,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
                   <div className="amt" style={{ whiteSpace: "nowrap", fontSize: 30 }}>{euros(p.price)} €</div>
                   <div className="muted small" style={{ margin: "-4px 0 8px" }}>HT / mois (moins cher au trimestre et à l&apos;année) · {Number.isFinite(cap) ? `jusqu'à ${cap} commerciaux` : "commerciaux illimités"}</div>
                   <ul>{PLAN_FEATURES[id].yes.slice(1, 5).map((t) => <li key={t}>{t}</li>)}</ul>
+                  {/* Les deux autres formules sont toujours proposées, au-dessus comme en dessous. */}
+                  {!cur && tooSmall && <p className="muted small" style={{ margin: "0 0 8px" }}>Cette formule suit {cap} commerciaux : vous en suivez {repCount}, vous ne pourrez plus en ajouter tant que vous serez au-dessus.</p>}
                   {cur ? <span className="muted small">C&apos;est votre formule actuelle.</span>
-                    : tooSmall ? <span className="muted small">Vous suivez {repCount} commerciaux : retirez-en {repCount - cap} avant de passer à cette formule.</span>
-                    : href ? <a className={`btn${up ? " primary" : ""}`} href={href} target="_blank" rel="noopener noreferrer">{up ? `Passer en ${p.name} ↑` : `Revenir en ${p.name} ↓`}</a>
-                    : stripeEnabled() ? <form action="/api/billing" method="post"><input type="hidden" name="action" value="checkout" /><input type="hidden" name="plan" value={id} /><button className={`btn${up ? " primary" : ""}`}>{up ? `Passer en ${p.name} ↑` : `Revenir en ${p.name} ↓`}</button></form>
+                    : href ? <a className={`btn${up ? " primary" : ""}`} href={href} target="_blank" rel="noopener noreferrer">{up ? `Passer en ${p.name} ↑` : `Passer en ${p.name} ↓`}</a>
+                    : stripeEnabled() ? <form action="/api/billing" method="post"><input type="hidden" name="action" value="checkout" /><input type="hidden" name="plan" value={id} /><button className={`btn${up ? " primary" : ""}`}>{up ? `Passer en ${p.name} ↑` : `Passer en ${p.name} ↓`}</button></form>
                     : <span className="muted small">Écrivez-nous pour changer de formule.</span>}
                 </div>
               );

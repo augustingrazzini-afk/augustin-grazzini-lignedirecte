@@ -1,3 +1,4 @@
+import { nb } from "@/lib/format";
 import { NextResponse, after } from "next/server";
 import { processPendingAi } from "@/lib/ai";
 import { db } from "@/lib/db";
@@ -63,7 +64,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
 
   const t = { orgId: integ.orgId, provider: "webhook", integrationId: integ.id, clientId: integ.clientId };
   const [c, a] = await Promise.all([upsertCalls(t, calls), upsertActivities(t, acts)]);
-  await db.integration.update({ where: { id: integ.id }, data: { lastSyncAt: new Date(), status: "active", lastError: rejected.length ? `${rejected.length} événement(s) non reconnu(s) au dernier envoi` : null } });
+  await db.integration.update({ where: { id: integ.id }, data: { lastSyncAt: new Date(), status: "active", lastError: rejected.length ? `${nb(rejected.length, "événement non reconnu", "événements non reconnus")} au dernier envoi` : null } });
   const orgId = integ.orgId;
   after(() => processPendingAi({ orgId, limit: 100 }).catch((e) => console.error("analyse IA webhook", e)));
   return NextResponse.json({ ok: true, calls: c, activities: a, rejected });

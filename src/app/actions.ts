@@ -1,4 +1,5 @@
 "use server";
+import { nb } from "@/lib/format";
 
 import { redirect } from "next/navigation";
 import { PRO_EMAIL_MESSAGE, isPersonalEmail } from "@/lib/pro-email";
@@ -293,7 +294,7 @@ export async function addRule(_: FormState, f: FormData): Promise<FormState> {
     await db.clientRule.create({ data: { orgId: scope.orgId, clientId, field, value, provider } });
     const n = await reapplyRules(scope.orgId);
     revalidatePath(`/app/clients/${clientId}`);
-    return { ok: n ? `Règle ajoutée : ${n} appel(s) déjà existants attribués à ce commercial.` : "Règle ajoutée." };
+    return { ok: n ? `Règle ajoutée : ${nb(n, "appel déjà existant attribué", "appels déjà existants attribués")} à ce commercial.` : "Règle ajoutée." };
   } catch (e) { return fail(e); }
 }
 
@@ -601,8 +602,8 @@ export async function fetchRecordings(_: FormState, f: FormData): Promise<FormSt
     after(async () => { try { await syncIntegration(integ.id, { full: true }); } catch { /* l'erreur est enregistrée sur l'intégration */ } revalidatePath("/", "layout"); });
     const n = await db.call.count({ where: { ...scopeCalls, durationSec: { gt: 0 }, OR: [{ recordingUrl: { not: null } }, { recordingKey: { not: null } }] } });
     revalidatePath("/", "layout");
-    return { ok: integ.provider === "minari" ? `Écoute activée : ${n} appel(s) écoutable(s) dès maintenant. Les prochains appels le seront automatiquement.`
-      : `Écoute activée : ${n} appel(s) déjà écoutable(s). Le reste de l'historique (90 jours) se récupère en arrière-plan : comptez quelques minutes.` };
+    return { ok: integ.provider === "minari" ? `Écoute activée : ${nb(n, "appel écoutable", "appels écoutables")} dès maintenant. Les prochains appels le seront automatiquement.`
+      : `Écoute activée : ${nb(n, "appel déjà écoutable", "appels déjà écoutables")}. Le reste de l'historique (90 jours) se récupère en arrière-plan : comptez quelques minutes.` };
   } catch (e) { return fail(e); }
 }
 

@@ -952,7 +952,7 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .ck { position: fixed; left: 16px; bottom: 16px; z-index: 80; max-width: 440px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #F8F1E5; color: #16130F; border: 1px solid #D3C6B1; border-radius: 6px; box-shadow: 0 16px 40px -16px rgba(20,7,0,.35); font-size: 13.5px; line-height: 1.5; }
 .ck p { margin: 0; }
 .ck a { color: inherit; text-decoration: underline; }
-.ck-btn { flex: none; border: 0; background: #FF5A1F; color: #140700; font-weight: 700; padding: 10px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.ck-btn { flex: none; border: 0; background: var(--blue, #FF5A1F); color: #140700; font-weight: 700; padding: 10px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; }
 @media (max-width: 520px) { .ck { left: 8px; right: 8px; bottom: 8px; max-width: none; flex-direction: column; align-items: stretch; } }
 
 /* Inscription : afficher / masquer le mot de passe */
@@ -1079,7 +1079,7 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
    ========================================================================== */
 .menu-btn, .menu-veil { display: none; }
 @media (max-width: 820px) {
-  .theme-light { --blue: #FF8A1F; --sky: #FFA94D; --rose: #B26A00; --o-soft: rgba(255,138,31,.12); }
+  :root, .theme-light { --blue: #FF8A1F; --sky: #FFA94D; --rose: #B26A00; --o-soft: rgba(255,138,31,.12); }
   .theme-light .pill.bad, .theme-light .debrief-score.bad { background: #FFF1DC; color: #8A5A00; }
   .theme-light .banner.err { background: #FFF1DC; border-color: #F0C98A; color: #5E4300; }
   .theme-light .btn.danger { color: #8A5A00; }
@@ -1108,3 +1108,6 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
   html.menu-open, html.menu-open body { overflow: hidden; }
 }
 @media (max-width: 820px) and (prefers-reduced-motion: reduce) { .side, .menu-veil, .menu-ic i { transition: none !important; } }
+
+/* Boutons longs (bouton Claude grisé, etc.) : ils passent à la ligne au lieu de déborder sur téléphone */
+@media (max-width: 820px) { .btn { max-width: 100%; white-space: normal; text-align: center; } .claude-off small { white-space: nowrap; } }

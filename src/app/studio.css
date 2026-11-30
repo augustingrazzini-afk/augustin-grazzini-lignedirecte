@@ -462,3 +462,8 @@
 .st-period button[aria-pressed="true"] { background: var(--o); color: var(--ink); font-weight: 700; }
 .st-period small { font-size: 10px; opacity: .8; }
 .st-period + .st-pr { margin-top: 16px; }
+
+/* Téléphone : orange franc, aucune teinte rouge (comme dans l'application) */
+@media (max-width: 820px) {
+  .studio { --o: #FF8A1F; --o2: #E07A10; }
+}

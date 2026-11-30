@@ -36,7 +36,7 @@ export default async function Page() {
               <form action={revokeMcpToken}><input type="hidden" name="id" value={t.id} /><Btn className="btn sm" row>Couper l&apos;accès</Btn></form>
             </div>))}</div> : <p className="small muted" style={{ margin: 0 }}>Aucune connexion active.</p>}
         </div>
-        <div className="card"><h2>Votre activité</h2><p className="sub">L&apos;IA utilise votre offre pour les briefs et le coach.</p>
+        <div className="card"><h2>Votre activité</h2><p className="sub">L&apos;IA utilise votre offre pour les briefs et l&apos;assistant.</p>
           <ActionForm action={saveOffer} submit="Enregistrer">
             <label className="full">Nom<input className="input" name="name" defaultValue={org.name} /></label>
             <label className="full">Votre offre<textarea className="input" name="offer" rows={5} defaultValue={org.offer} placeholder="Ce que vous vendez, à qui, vos points forts" /></label>

@@ -1,4 +1,5 @@
 "use client";
+import { nb } from "@/lib/format";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Papa from "papaparse";
@@ -129,7 +130,7 @@ export function CsvImport({ clientId, kind = "call", shareToken }: { clientId: s
       done += Math.min(300, out.length - i);
       setSt((s) => ({ ...s, done }));
     }
-    setSt({ status: "ok", done, file, err: skipped ? `${skipped} ligne(s) ignorée(s) : date ou contact manquant.` : undefined });
+    setSt({ status: "ok", done, file, err: skipped ? `${nb(skipped, "ligne ignorée", "lignes ignorées")} : date ou contact manquant.` : undefined });
     router.refresh();
   }
 
@@ -158,7 +159,7 @@ export function CsvImport({ clientId, kind = "call", shareToken }: { clientId: s
       done += Math.min(300, out.length - i);
       setSt((s) => ({ ...s, done }));
     }
-    setSt({ status: "ok", done, file, err: skipped ? `${skipped} ligne(s) ignorée(s) : date ou événement non reconnu.` : undefined });
+    setSt({ status: "ok", done, file, err: skipped ? `${nb(skipped, "ligne ignorée", "lignes ignorées")} : date ou événement non reconnu.` : undefined });
     router.refresh();
   }
 

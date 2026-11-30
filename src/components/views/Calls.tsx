@@ -6,7 +6,7 @@ import type { Call, Prisma } from "@prisma/client";
 import { withTranscript } from "@/lib/stats";
 import { callScope, type Scope } from "@/lib/access";
 import { db } from "@/lib/db";
-import { OBJ_LABEL } from "@/lib/format";
+import { OBJ_LABEL, nb } from "@/lib/format";
 import { CallItem } from "../CallItem";
 import { periodStart } from "@/lib/period";
 
@@ -83,7 +83,7 @@ export async function Calls({ scope, base, days, q, f, obj, n, readOnly = false 
         {Object.entries(FILTERS).map(([k, v]) => <FastLink key={k} className="chip" href={href({ f: k })} current={k === filter && !obj} eager>{v.label}</FastLink>)}
         {Object.keys(OBJ_LABEL).map((k) => <FastLink key={k} className="chip" href={href({ obj: obj === k ? "" : k })} current={obj === k}>{OBJ_LABEL[k]}</FastLink>)}
       </div>
-      <p className="muted small" style={{ margin: "2px 0 8px" }}>{count} appel(s){count > shown ? ` · ${shown} plus récents affichés` : ""}</p>
+      <p className="muted small" style={{ margin: "2px 0 8px" }}>{nb(count, "appel")}{count > shown ? ` · ${shown} plus récents affichés` : ""}</p>
       {calls.length ? <div className="list">{calls.map((c) => <CallItem key={c.id} c={c} base={base} contact={readOnly ? null : (() => { const k = openContact(c.contactSealed); return k ? { phone: k.phone ? prettyPhone(k.phone) : "", email: k.email } : null; })()} lite={lite} audio={plan.premium} hasTranscript={trIds.has(c.id)} showSource={sources.length > 1} rep={isBoss ? (c.clientId && repName.get(c.clientId)) || c.repName || undefined : undefined} />)}</div> : <div className="empty">Aucun appel ne correspond.</div>}
       {count > shown && shown < MAX && <p style={{ textAlign: "center", margin: "14px 0 0" }}><Link className="btn" href={href({ n: String(shown + PAGE) })} scroll={false} prefetch>Voir {Math.min(PAGE, count - shown)} appels de plus</Link></p>}
     </div>

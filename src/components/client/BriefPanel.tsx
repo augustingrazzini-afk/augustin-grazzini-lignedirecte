@@ -1,4 +1,5 @@
 "use client";
+import { nb } from "@/lib/format";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Brief } from "@/lib/ai";
@@ -22,7 +23,7 @@ export function BriefDoc({ b, n }: { b: Brief; n?: number }) {
       <div className="sec"><h4>Objections probables</h4><div className="qa">{b.objections.map((o, i) => <div key={i}><b>{o.objection}</b><span>{o.reponse}</span></div>)}</div></div>
       <div className="grid g-2e"><div className="sec"><h4>Questions à poser</h4>{ul(b.questions)}</div><div className="sec"><h4>À éviter</h4>{ul(b.eviter)}</div></div>
       <div className="sec"><h4>Objectif du rendez-vous</h4><p>{b.prochaine_etape}</p></div>
-      <div className="row">{n != null && <span className="muted small">Basé sur {n} échange(s)</span>}<span className="spacer" />
+      <div className="row">{n != null && <span className="muted small">Basé sur {nb(n, "échange")}</span>}<span className="spacer" />
         <button className="btn" onClick={async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {} }}>{copied ? "Copié" : "Copier le brief"}</button></div>
     </div>
   );

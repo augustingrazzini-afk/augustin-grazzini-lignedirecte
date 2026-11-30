@@ -1,3 +1,4 @@
+import { nb } from "@/lib/format";
 import { isOptedOut } from "./tasks";
 import type { Prisma } from "@prisma/client";
 import { db } from "./db";
@@ -122,7 +123,7 @@ async function listerRelances(c: Ctx, a: Args): Promise<Out> {
   if (!rows.length) return { text: "Aucune relance pour ces critères.", data: [] };
   const data = rows.map((t) => ({ id: t.id, prospect: t.contactName, entreprise: t.company, client: t.client?.name || null, date: t.dueAt.toISOString(), date_paris: fmt(t.dueAt), en_retard: t.status === "open" && t.dueAt < today, canal: t.channel, motif: t.reason, suggestion: t.suggestion, statut: STATUS[t.status] || t.status }));
   const lines = data.map((t) => `• [${t.id}] ${t.date_paris}${t.en_retard ? " (en retard)" : ""} · ${t.prospect || "?"}${t.entreprise ? ` (${t.entreprise})` : ""} · ${CHANNEL[t.canal] || t.canal}${t.client ? ` · client ${t.client}` : ""} · ${t.statut}\n  ${t.motif}${t.suggestion ? `\n  Suggestion : ${t.suggestion}` : ""}`);
-  return { text: `${rows.length} relance(s) :\n${lines.join("\n")}`, data };
+  return { text: `${nb(rows.length, "relance")} :\n${lines.join("\n")}`, data };
 }
 
 async function creerRelance(c: Ctx, a: Args): Promise<Out> {
@@ -198,7 +199,7 @@ async function listerClients(c: Ctx): Promise<Out> {
   ]);
   const cc = new Map(calls.map((x) => [x.clientId, x._count._all])), tc = new Map(tasks.map((x) => [x.clientId, x._count._all]));
   const data = clients.map((x) => ({ id: x.id, nom: x.name, appels_7j: cc.get(x.id) || 0, relances_a_faire: tc.get(x.id) || 0 }));
-  return { text: data.map((x) => `• ${x.nom} [${x.id}] · ${x.appels_7j} appels sur 7 jours · ${x.relances_a_faire} relance(s) à faire`).join("\n"), data };
+  return { text: data.map((x) => `• ${x.nom} [${x.id}] · ${x.appels_7j} appels sur 7 jours · ${nb(x.relances_a_faire, "relance")} à faire`).join("\n"), data };
 }
 
 export async function callTool(name: string, args: Args, ctx: Ctx): Promise<Out | null> {

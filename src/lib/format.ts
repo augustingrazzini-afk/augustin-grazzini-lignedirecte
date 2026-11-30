@@ -53,3 +53,5 @@ export function nextWorkday(from = new Date()) {
   while (weekdayParis(d) > 4) d = new Date(d.getTime() + 864e5);
   return d;
 }
+/** Accord simple : « 1 appel », « 3 appels », « 0 appel » (au singulier en français). */
+export const nb = (n: number, one: string, many = `${one}s`) => `${fmt(n)} ${Math.abs(n) >= 2 ? many : one}`;

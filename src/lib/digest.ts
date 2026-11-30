@@ -1,3 +1,4 @@
+import { nb } from "./format";
 import type { Task } from "@prisma/client";
 import { db } from "./db";
 import { recurringHeaders, sendEmail } from "./email";
@@ -41,7 +42,7 @@ export async function runDigest() {
     const split = (l: Task[]) => [l.filter((t) => t.dueAt < startOfToday()), l.filter((t) => t.dueAt >= startOfToday())] as const;
     if (due.length) {
       const [overdue, today] = split(due);
-      const title = `${org.name} : ${due.length} relance(s) à faire`;
+      const title = `${org.name} : ${nb(due.length, "relance")} à faire`;
       for (const m of org.members) { await sendEmail(m.user.email, title, emailHtml(title, overdue, today, `${APP()}/app/relances`), lines(due).join("\n"), recurringHeaders(`${APP()}/app/settings`)).catch(() => {}); emails++; }
       if (org.slackWebhook) { await postSlack(org.slackWebhook, title, overdue, today, `${APP()}/app/relances`); slacks++; }
     }
@@ -49,7 +50,7 @@ export async function runDigest() {
       const mine = due.filter((t) => t.clientId === c.id);
       if (!mine.length) continue;
       const [overdue, today] = split(mine);
-      const title = `${c.name} : ${mine.length} relance(s) à faire`;
+      const title = `${c.name} : ${nb(mine.length, "relance")} à faire`;
       const link = `${APP()}/portal/${c.id}/relances`;
       for (const m of c.members) { await sendEmail(m.user.email, title, emailHtml(title, overdue, today, link), lines(mine).join("\n"), recurringHeaders(`${APP()}/portal/${c.id}`)).catch(() => {}); emails++; }
       if (c.slackWebhook) { await postSlack(c.slackWebhook, title, overdue, today, link); slacks++; }

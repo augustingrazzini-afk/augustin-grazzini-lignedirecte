@@ -3,7 +3,7 @@ import type { Scope } from "@/lib/access";
 import { ActionForm } from "../client/ActionForm";
 import { planOf } from "@/lib/plan";
 import { db } from "@/lib/db";
-import { ago } from "@/lib/format";
+import { ago, nb } from "@/lib/format";
 import { getProvider, providerList } from "@/lib/providers";
 import { storageEnabled } from "@/lib/storage";
 import { deleteIntegration, fetchRecordings, syncNow } from "@/app/actions";
@@ -62,7 +62,7 @@ export async function Sources({ scope }: { scope: Scope }) {
                     const n = audioCount.get(i.id) || 0, h = listeningHelp(i.provider, p.label);
                     return (
                       <details id="ecoute" style={{ flex: "1 1 100%" }} open={n === 0}>
-                        <summary className="small" style={{ cursor: "pointer" }}>{n > 0 ? <>🎧 Écoute des appels : <b>{n}</b> appel(s) écoutable(s) sur {i._count.calls}</> : <b>🎧 Écoute des appels : à activer</b>}</summary>
+                        <summary className="small" style={{ cursor: "pointer" }}>{n > 0 ? <>🎧 Écoute des appels : <b>{n}</b> {n > 1 ? "appels écoutables" : "appel écoutable"} sur {i._count.calls}</> : <b>🎧 Écoute des appels : à activer</b>}</summary>
                         <div className="banner" style={{ margin: "8px 0 0", display: "block" }}>
                           <b>{h.title}</b>
                           <ol className="small" style={{ margin: "6px 0 10px", paddingLeft: 18, lineHeight: 1.6 }}>{h.steps.map((st) => <li key={st}>{st}</li>)}</ol>

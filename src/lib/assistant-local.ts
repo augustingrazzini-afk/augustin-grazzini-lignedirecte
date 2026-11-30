@@ -1,3 +1,4 @@
+import { nb } from "./format";
 import type { Scope } from "./access";
 import { runTool, type ChatTurn } from "./assistant";
 
@@ -57,7 +58,7 @@ async function prepare(scope: Scope, name: string, company: string): Promise<str
     ? detail.transcription.split("\n").slice(0, 8).join("\n") : "";
   const out: string[] = [];
   out.push(`**Historique : ${last.prospect}${last.entreprise ? `, ${last.entreprise}` : ""}${last.poste ? ` (${last.poste})` : ""}**`);
-  out.push(list([`${calls.length} appel(s), le dernier le ${last.date} (${last.duree})`, booked ? `Rendez-vous obtenu lors de l'appel du ${booked.date}` : "Pas encore de rendez-vous noté"]));
+  out.push(list([`${nb(calls.length, "appel")}, le dernier le ${last.date} (${last.duree})`, booked ? `Rendez-vous obtenu lors de l'appel du ${booked.date}` : "Pas encore de rendez-vous noté"]));
   const resumes = calls.map((c) => c.resume).filter(Boolean);
   if (resumes.length) out.push(`**Ce qu'il a dit**\n${resumes[0].split("\n").map((l) => l.replace(/^-\s*/, "- ")).join("\n")}`);
   if (objections.length) out.push(`**Objections à anticiper**\n${list(objections.map((o) => `**${o}** : ${ADVICE[o] || ADVICE.Autre}`))}`);

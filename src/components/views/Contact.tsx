@@ -4,7 +4,7 @@ import { callScope, type Scope } from "@/lib/access";
 import { activityScope } from "@/lib/channels";
 import { db } from "@/lib/db";
 import { taskScope } from "@/lib/tasks";
-import { OBJ_LABEL, dateFR, displayName, fmtDuration, initials, timeFR } from "@/lib/format";
+import { OBJ_LABEL, dateFR, displayName, fmtDuration, initials, timeFR, nb } from "@/lib/format";
 import { SOURCE_LABEL } from "@/lib/providers";
 import { SentimentPill, typeLabel } from "./Channels";
 import { TaskRow } from "./Relances";
@@ -44,7 +44,7 @@ export async function Contact({ scope, base, contactKey }: { scope: Scope; base:
           <div><h2 style={{ fontSize: 24 }}>{displayName(who)}</h2><p className="muted" style={{ margin: "2px 0 0" }}>{[job, who.company].filter(Boolean).join(" · ")}</p></div>
           <span className="spacer" /><Link className="btn primary" href={`${base}/brief?q=${encodeURIComponent(displayName(who))}`}>Préparer le brief</Link>
         </div>
-        <p className="muted small" style={{ margin: "0 0 8px" }}>{calls.length} appel(s)</p>
+        <p className="muted small" style={{ margin: "0 0 8px" }}>{nb(calls.length, "appel")}</p>
         <div className="list">{items.map((i) => <div key={i.key} style={{ display: "contents" }}>{i.node}</div>)}</div>
       </div>
       <div className="stack">

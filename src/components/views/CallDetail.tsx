@@ -20,6 +20,9 @@ import { ListenPlayer } from "@/components/client/ListenPlayer";
 import { CallActions, CopyButton } from "../client/CallActions";
 
 /** `readOnly` : lien de suivi partagé (aucune action, aucun lien vers des pages réservées). */
+/** Résultat d'un appel non décroché, en français (les outils d'appel envoient des codes en anglais). */
+const CALL_STATUS: Record<string, string> = { "no-answer": "Pas de réponse", voicemail: "Messagerie", busy: "Occupé", failed: "Échec de l'appel", canceled: "Annulé", missed: "Manqué", connected: "Décroché", done: "Terminé", "wrong-number": "Mauvais numéro" };
+
 export async function CallDetail({ scope, base, id, readOnly = false }: { scope: Scope; base: string; id: string; readOnly?: boolean }) {
   // Le commercial invité voit ses appels, et ceux que l'entreprise lui a envoyés à écouter (lecture seule).
   const c = await db.call.findFirst({ where: callAccess(scope, id), include: { shares: { include: { client: { select: { name: true } } }, orderBy: { createdAt: "desc" } } } });
@@ -66,7 +69,7 @@ export async function CallDetail({ scope, base, id, readOnly = false }: { scope:
           <dl className="dl" style={{ marginTop: 16 }}>
             <dt>Date</dt><dd>{dateFR(c.startedAt)} à {timeFR(c.startedAt)}</dd>
             <dt>Durée</dt><dd>{fmtDuration(c.durationSec)}{c.direction ? ` · ${c.direction === "inbound" ? "entrant" : "sortant"}` : ""}</dd>
-            <dt>Résultat</dt><dd>{c.meetingBooked ? <span className="pill win">RDV pris</span> : <span className="pill mute">{c.kind === "meeting" ? "Rendez-vous AE" : c.status === "meeting-rescheduled" ? "RDV reporté (déjà compté)" : c.status === "meeting-followup" ? "Suivi d'un RDV déjà compté" : c.connected ? "Décroché" : c.status}</span>}</dd>
+            <dt>Résultat</dt><dd>{c.meetingBooked ? <span className="pill win">RDV pris</span> : <span className="pill mute">{c.kind === "meeting" ? "Rendez-vous AE" : c.status === "meeting-rescheduled" ? "RDV reporté (déjà compté)" : c.status === "meeting-followup" ? "Suivi d'un RDV déjà compté" : c.connected ? "Décroché" : CALL_STATUS[c.status] || "Pas de réponse"}</span>}</dd>
             <dt>Commercial</dt><dd>{c.repName || "–"}</dd>
             {contact?.phone && <><dt>Téléphone</dt><dd><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{prettyPhone(contact.phone)}</a></dd></>}
             {contact?.email && <><dt>Email</dt><dd><a href={`mailto:${contact.email}`} style={{ wordBreak: "break-all" }}>{contact.email}</a></dd></>}

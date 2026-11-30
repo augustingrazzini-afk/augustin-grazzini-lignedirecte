@@ -12,6 +12,14 @@ import { ActionForm } from "@/components/client/ActionForm";
 import { AlertSettings } from "@/components/AlertSettings";
 import { KIND_LABEL, membersAgg } from "@/components/views/Leaderboard";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  // Uniquement un commercial de son propre espace : le nom ne sort jamais vers quelqu'un d'autre.
+  const scope = await requireOrgScope();
+  const c = await db.client.findFirst({ where: { id, orgId: scope.orgId }, select: { name: true } });
+  return { title: c?.name || "Commercial" };
+}
+
 const FIELD: Record<string, string> = { rep: "Nom du commercial dans l'outil", list: "Liste", campaign: "Campagne", tag: "Tag", number: "Numéro appelé", company: "Entreprise du prospect" };
 
 /** Fiche d'un commercial suivi par la boîte : attribution de ses appels, invitation, outil branché. */

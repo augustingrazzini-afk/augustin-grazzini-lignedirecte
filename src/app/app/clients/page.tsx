@@ -4,7 +4,7 @@ import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
 import { PLANS, type PlanId, euros, maxClients, PLAN_CAP } from "@/lib/billing";
 import { portalLink } from "@/lib/stripe";
-import { fmt } from "@/lib/format";
+import { fmt, nb } from "@/lib/format";
 import { createClient } from "@/app/actions";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
@@ -44,7 +44,7 @@ export default async function Page() {
         </div>
       )}
       <div className="grid g-2">
-        <div className="card"><h2>Votre équipe commerciale</h2><p className="sub">{reps.length}{Number.isFinite(max) ? ` / ${max}` : ""} commercial(aux) suivi(s) · {fmt(unassigned)} appel(s) non attribués</p>
+        <div className="card"><h2>Votre équipe commerciale</h2><p className="sub">{reps.length}{Number.isFinite(max) ? ` / ${max}` : ""} {reps.length > 1 ? "commerciaux suivis" : "commercial suivi"} · {nb(unassigned, "appel non attribué", "appels non attribués")}</p>
           {reps.length ? <div className="list">{reps.map((c) => (
             <Link key={c.id} className="item" href={`/app/clients/${c.id}`}>
               <span className="av">{c.name.slice(0, 2).toUpperCase()}</span>

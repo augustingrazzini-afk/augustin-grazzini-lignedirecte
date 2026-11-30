@@ -1,3 +1,4 @@
+import { nb } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
@@ -49,7 +50,7 @@ export default async function Page() {
     ["Essais lancés", count((o) => !!o.stripeSubscriptionId && o.subscriptionStatus === "trialing"), "carte enregistrée"],
     ["Outil connecté", count((o) => o.integrations.length > 0), "au moins une source"],
     ["Client partagé", count((o) => o._count.clients > 0), "au moins un client créé"],
-    ["Payants", count((o) => o.subscriptionStatus === "active"), `${count((o) => o.subscriptionStatus === "canceled")} résilié(s)`],
+    ["Payants", count((o) => o.subscriptionStatus === "active"), nb(count((o) => o.subscriptionStatus === "canceled"), "résilié")],
   ];
   return (
     <>
@@ -67,7 +68,7 @@ export default async function Page() {
         <p className="muted small" style={{ margin: "16px 0 6px" }}>Visites de l&apos;accueil, 14 derniers jours</p>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 90 }} aria-label="Visites par jour">
           {perDay.map((x) => (
-            <div key={x.day} title={`${x.day.slice(8)}/${x.day.slice(5, 7)} : ${x.n} visite(s)`} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+            <div key={x.day} title={`${x.day.slice(8)}/${x.day.slice(5, 7)} : ${nb(x.n, "visite")}`} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
               <span className="small muted">{x.n || ""}</span>
               <div style={{ width: "100%", height: `${Math.max(2, (x.n / maxDay) * 64)}px`, background: "var(--blue)", borderRadius: 3, opacity: x.n ? 1 : 0.25 }} />
               <span className="small muted">{x.day.slice(8)}</span>
