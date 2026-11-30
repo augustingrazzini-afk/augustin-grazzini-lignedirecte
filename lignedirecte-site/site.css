@@ -383,3 +383,8 @@ footer a:hover { color: #fff; }
 .tp-shot figcaption { background: var(--night-2); color: var(--muted); font-size: 11px; padding: 8px 14px; }
 @media (max-width: 900px) { .tp { grid-template-columns: minmax(0, 1fr); gap: 44px; } .tp-shot { transform: none; } }
 .chap .tp .copy h2 { font-size: clamp(36px, 4vw, 58px); }
+
+.tp-link { display: block; text-decoration: none; }
+.tp-link:hover .tp-shot { transform: perspective(1400px) rotateY(-3deg) translateY(-4px); }
+.tp-shot { transition: transform .3s; }
+@media (max-width: 900px) { .tp-link:hover .tp-shot { transform: none; } }
