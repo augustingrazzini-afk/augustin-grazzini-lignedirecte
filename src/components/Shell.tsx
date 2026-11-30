@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 import { FeedbackLink, HelpWidget } from "./client/HelpWidget";
 import { LiveRefresh } from "./client/LiveRefresh";
 import { ClaudeLogo } from "./ClaudeLogo";
+import { MenuToggle } from "./client/MenuToggle";
 
 export type ShellProps = {
   base: string; // "/app" ou "/portal/<id>"
@@ -63,7 +64,8 @@ export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude
   return (
     <div className="theme-light">
       <header className="mtop">
-        <Logo size={20} onDark />
+        <Suspense fallback={null}><MenuToggle badge={locked.relances ? undefined : followUps} /></Suspense>
+        <Link href={base} aria-label="Pilotage"><Logo size={20} onDark /></Link>
       </header>
       <div className="app">
         <aside className="side">
@@ -98,7 +100,6 @@ export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude
           <Suspense fallback={children}><NavStage>{children}</NavStage></Suspense>
         </main>
       </div>
-      <nav className="tabbar"><NavLinks items={items} variant="tab" footer={!share && <>{spaces.length > 1 && spaces.filter((sp) => !sp.current).map((sp) => <Link key={sp.href} href={sp.href} className="tab-out">Espace {sp.label}</Link>)}<form action={logout} className="tab-out"><button type="submit">Se déconnecter</button></form></>} /></nav>
       <LiveRefresh />
       {widget && <HelpWidget clientId={widget.clientId} isClient={!isOrg} aiReady={widget.aiReady} shareToken={widget.shareToken} />}
     </div>

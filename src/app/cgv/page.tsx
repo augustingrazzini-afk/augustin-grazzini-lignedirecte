@@ -32,11 +32,17 @@ export default function Page() {
         <li>veille à la confidentialité des personnes autorisées à y accéder ;</li>
         <li>met en œuvre des mesures de sécurité adaptées : chiffrement des identifiants des outils, cloisonnement des données par entreprise et par commercial, accès sécurisé, téléphone et email des prospects chiffrés ;</li>
         <li>recourt aux sous-traitants listés dans la <a href="/confidentialite">politique de confidentialité</a>, encadrés par des clauses contractuelles types pour les transferts hors UE, et informe l&apos;utilisateur de tout changement ;</li>
-        <li>aide l&apos;utilisateur à répondre aux demandes d&apos;exercice de droits et notifie toute violation de données dans les meilleurs délais ;</li>
+        <li>aide l&apos;utilisateur à répondre aux demandes d&apos;exercice de droits ;</li>
+        <li>notifie à l&apos;utilisateur toute violation de données le concernant dans les meilleurs délais, et <b>au plus tard 48 heures</b> après en avoir eu connaissance, par email à l&apos;adresse du compte, avec les informations utiles (nature de l&apos;incident, données concernées, mesures prises) pour lui permettre de prévenir la CNIL sous 72 heures si nécessaire ;</li>
         <li>supprime les données à la fin du contrat, après un délai de 30 jours permettant l&apos;export, sauf obligation légale de conservation ;</li>
         <li>met à disposition les informations nécessaires pour démontrer le respect de ces obligations.</li>
       </ul>
-      <p>L&apos;utilisateur reste responsable de la licéité de sa prospection (base légale, information des prospects, droit d&apos;opposition, règles de démarchage B2B).</p>
+      <p>L&apos;utilisateur reste responsable de la licéité de sa prospection (base légale, information des prospects, droit d&apos;opposition, règles de démarchage B2B). En particulier, il lui appartient :</p>
+      <ul>
+        <li><b>d&apos;informer les personnes appelées que l&apos;appel est enregistré</b>, avant ou au début de l&apos;appel, de leur indiquer pourquoi et de leur permettre de s&apos;y opposer. Sans cette information, l&apos;enregistrement et la transcription ne doivent pas être activés ;</li>
+        <li><b>d&apos;informer ses commerciaux</b> (salariés, indépendants ou prestataires) que leurs appels, leurs résultats et leurs enregistrements sont suivis dans le Service, avant de les y ajouter, et de consulter le comité social et économique lorsqu&apos;il existe ;</li>
+        <li>de ne pas utiliser le Service pour une écoute permanente ou cachée, ni pour d&apos;autres finalités que le suivi de l&apos;activité commerciale, la formation et l&apos;amélioration de la prospection.</li>
+      </ul>
       <h2>11. Modification des conditions</h2>
       <p>Les conditions peuvent évoluer ; l&apos;utilisateur est informé au moins 30 jours avant l&apos;entrée en vigueur d&apos;une modification importante et peut résilier s&apos;il la refuse.</p>
       <h2>12. Droit applicable</h2>

@@ -11,6 +11,7 @@ export default function Page() {
       <h2>1. Qui est responsable ?</h2>
       <p><b>Pour les données de votre compte</b> (votre email, votre espace, votre abonnement) : <V v={L.company} />, <V v={L.address} />, est responsable de traitement. Contact : <V v={L.email} />.</p>
       <p><b>Pour les données de prospection</b> que vous faites traiter par le service (prospects, appels, enregistrements, transcriptions) : <b>vous êtes responsable de traitement</b> et {L.brand} agit comme sous-traitant, selon l&apos;article 10 des <a href="/cgv">conditions générales</a>. Les prospects qui souhaitent exercer leurs droits doivent s&apos;adresser à l&apos;entreprise qui les a contactés ; nous l&apos;aidons à y répondre.</p>
+      <p><b>Enregistrement des appels et suivi des commerciaux</b> : c&apos;est l&apos;entreprise utilisatrice qui décide d&apos;enregistrer ses appels. Elle doit prévenir la personne appelée que l&apos;appel est enregistré, et informer ses commerciaux que leur activité est suivie dans {L.brand} (article 10 des <a href="/cgv">conditions générales</a>).</p>
 
       <h2>2. Données traitées</h2>
       <ul>
@@ -52,6 +53,7 @@ export default function Page() {
       </ul>
 
       <h2>7. Sécurité</h2>
+      <p>En cas de violation de données, nous prévenons les entreprises concernées au plus tard 48 heures après en avoir eu connaissance, et la CNIL sous 72 heures lorsque nous sommes responsables de traitement.</p>
       <p>Connexions chiffrées (HTTPS), identifiants des outils chiffrés, cloisonnement strict des données par entreprise et par commercial, connexion par mot de passe (stocké sous forme d'empreinte) ou par lien à usage unique, base de données hébergée dans l&apos;UE avec un accès dédié à l&apos;application.</p>
 
       <h2>8. Vos droits</h2>
