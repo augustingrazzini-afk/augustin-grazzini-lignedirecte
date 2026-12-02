@@ -97,6 +97,11 @@ export type Provider = {
   fetchAudio?(creds: Record<string, string>, url: string, range?: string | null, externalId?: string): Promise<Response | null>;
   /** Listes d'appels de l'outil (toutes, même sans appel encore), avec leur espace de travail : pour les attribuer à un commercial. */
   listNames?(creds: Record<string, string>): Promise<{ name: string; group?: string }[]>;
+  /**
+   * Crée une liste d'appels dans l'outil, remplie de prospects (envoi d'une liste par l'entreprise au commercial).
+   * Renvoie le nom de la liste créée. Lève une erreur lisible si l'outil refuse : l'envoi retombe alors sur l'email.
+   */
+  pushList?(creds: Record<string, string>, name: string, rows: Prospect[], hint?: { workspace?: string }): Promise<string>;
   /** Extrait l'id d'appel d'un webhook, s'il y en a un. */
   webhookCallId?(payload: unknown): string | null;
 };
@@ -192,3 +197,6 @@ export async function audioFetch(url: string, range?: string | null, auth?: { ho
   const authed = await fetch(url, { headers: { ...auth.headers, ...rg }, signal: AbortSignal.timeout(60_000) }).catch(() => null);
   return isAudio(authed) ? authed : null;
 }
+
+/** Un prospect d'une liste d'appels envoyée au commercial. */
+export type Prospect = { firstName: string; lastName: string; company: string; title: string; phone: string; phone2: string; email: string; linkedin: string; note: string };

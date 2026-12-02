@@ -1,4 +1,4 @@
-import { http, num, Provider, NormalizedCall, str, toDate, trimTranscript } from "./types";
+import { http, num, Provider, NormalizedCall, str, toDate, trimTranscript, ProviderError, type Prospect } from "./types";
 import { callTool, type McpCreds } from "../mcp";
 
 // Format des appels Minari (observé sur leurs données) : { data: [...], has_more, next_cursor }.
@@ -124,6 +124,28 @@ export const minari: Provider = {
       for (const l of (res?.data || res?.lists || []) as any[]) out.push({ name: str(l.list_name ?? l.name) });
     }
     return out.filter((l) => l.name);
+  },
+  async pushList(c, name, rows: Prospect[], hint) {
+    if (!c.accessToken) throw new ProviderError("Création de liste possible seulement avec Minari connecté en un clic.");
+    // Plusieurs espaces de travail : la liste va dans celui qui porte le nom de l'entreprise (ou indiqué), sinon on ne devine pas.
+    const ws = await workspaceNames(c);
+    const loose = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s_\-]+/g, " ");
+    let workspace_id: number | undefined;
+    if (ws.size > 1) {
+      const hit = [...ws.entries()].find(([, n]) => hint?.workspace && loose(n) === loose(hint.workspace));
+      if (!hit) throw new ProviderError(`Plusieurs espaces dans Minari : aucun ne s'appelle « ${hint?.workspace || ""} ».`);
+      workspace_id = Number(hit[0]);
+    }
+    const contacts = rows.map((r) => ({
+      ...(r.firstName ? { firstName: r.firstName.slice(0, 255) } : {}), ...(r.lastName ? { lastName: r.lastName.slice(0, 255) } : {}),
+      ...(r.company ? { company: r.company.slice(0, 255) } : {}), ...(r.title ? { title: r.title.slice(0, 255) } : {}),
+      ...(r.email ? { email: r.email.slice(0, 255) } : {}), ...(r.phone ? { phoneNumber1: r.phone.slice(0, 255) } : {}),
+      ...(r.phone2 ? { phoneNumber2: r.phone2.slice(0, 255) } : {}), ...(r.linkedin ? { linkedinUrl: r.linkedin.slice(0, 255) } : {}),
+      ...(r.note ? { note: r.note.slice(0, 5000) } : {}),
+    })).filter((x) => x.firstName || x.lastName || x.email);
+    if (!contacts.length) throw new ProviderError("Aucun contact avec un nom ou un email.");
+    await callTool(c as McpCreds, "Minari", "create_list", { name: name.slice(0, 255), contacts, ...(workspace_id ? { workspace_id } : {}) });
+    return name;
   },
   webhookCallId(p: any) {
     return str(p?.call_id || p?.data?.call_id || p?.call?.call_id || p?.data?.id) || null;

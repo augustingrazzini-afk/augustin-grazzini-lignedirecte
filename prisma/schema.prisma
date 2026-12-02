@@ -67,6 +67,7 @@ model Organization {
   coaches              Coach[]
   activities           Activity[]
   tasks                Task[]
+  callLists            CallList[]
 }
 
 model Membership {
@@ -104,6 +105,7 @@ model Client {
 
   @@index([orgId])
   archivedAt DateTime? // espace brouillon : caché des écrans, rien n'est supprimé
+  callLists  CallList[]
 }
 
 model ClientMember {
@@ -440,4 +442,21 @@ model AccessLink {
   usedAt    DateTime?
   revokedAt DateTime?
   orgId     String? // espace créé avec ce lien
+}
+
+/// Liste d'appels envoyée par l'entreprise à un commercial : créée dans son outil quand c'est possible, sinon envoyée par email.
+model CallList {
+  id           String       @id @default(cuid())
+  orgId        String
+  clientId     String
+  name         String
+  data         String // prospects, chiffrés (AES-256-GCM)
+  count        Int          @default(0)
+  deliveredVia String       @default("") // ex. « minari » si créée dans l'outil, « email » sinon
+  deliveryNote String       @default("")
+  createdAt    DateTime     @default(now())
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  client       Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
 }

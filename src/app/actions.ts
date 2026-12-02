@@ -380,6 +380,27 @@ export async function setShareLists(_: FormState, f: FormData): Promise<FormStat
   } catch (e) { return fail(e); }
 }
 
+/** Le patron envoie une liste de prospects (fichier CSV) à un commercial : créée dans son outil, ou envoyée par email. */
+export async function sendCallListAction(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const { scope } = await writableOrg();
+    const clientId = s(f, "clientId", 40);
+    if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
+    const file = f.get("file");
+    if (!(file instanceof File) || !file.size) return { error: "Choisissez un fichier CSV." };
+    if (file.size > 5 * 1024 * 1024) return { error: "Fichier trop lourd (5 Mo maximum)." };
+    const { parseProspects, sendCallList } = await import("@/lib/call-lists");
+    const { rows, found } = parseProspects(await file.text());
+    if (!rows.length) return { error: "Aucun prospect lu. Le fichier doit avoir une ligne d'en-têtes (Prénom, Nom, Entreprise, Téléphone, Email…)." };
+    if (!found.includes("phone") && !found.includes("email")) return { error: "Il manque une colonne Téléphone (ou Email) dans le fichier." };
+    const name = (s(f, "name", 120) || file.name.replace(/\.[a-z0-9]+$/i, "")).trim();
+    const list = await sendCallList(scope.orgId, clientId, name, rows);
+    revalidatePath(`/app/clients/${clientId}`);
+    return { ok: `« ${list.name} » envoyée : ${nb(list.count, "prospect")}. ${list.deliveryNote}.` };
+  } catch (e) { return fail(e); }
+}
+
 export async function deleteRule(f: FormData) {
   if (await inDemo()) return;
   const { scope } = await writableOrg();

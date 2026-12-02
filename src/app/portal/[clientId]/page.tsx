@@ -5,6 +5,7 @@ import { ago } from "@/lib/format";
 import { PageTop, Period } from "@/components/Shell";
 import { Dashboard } from "@/components/views/Dashboard";
 import { TeamBreakdown } from "@/components/views/Leaderboard";
+import { CallLists } from "@/components/views/CallLists";
 import { aggCalls } from "@/lib/stats";
 import { redirect } from "next/navigation";
 import { pickDays } from "@/components/pages";
@@ -21,6 +22,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <>
       <PageTop title="Pilotage" subtitle="Vos appels et vos rendez-vous, en direct" live={last ? `En direct · mis à jour ${ago(last.updatedAt)}` : null}><Period days={days} href={(d) => `${base}?days=${d}`} /></PageTop>
+      {scope.userId && !scope.userId.startsWith("share:") && <CallLists clientId={scope.clientId} repName="" canSend={false} />}
       <TeamBreakdown agg={await aggCalls(scope, days)} base={base} />
       <Dashboard scope={scope} base={base} days={days} emptyHint={<>Vos appels apparaîtront ici dès la première synchronisation. Pas encore fait ? <Link href={`${base}/bienvenue?etape=2`}>Branchez votre outil d&apos;appel</Link>.</>} />
       <p className="muted small" style={{ marginTop: 18 }}><Link href={`${base}/bienvenue`}>Revoir le guide de démarrage</Link></p>

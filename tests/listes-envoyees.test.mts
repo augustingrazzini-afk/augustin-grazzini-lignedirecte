@@ -1,0 +1,43 @@
+import { test, after } from "node:test";
+import assert from "node:assert/strict";
+
+// Le patron envoie un fichier de prospects à un commercial : lu quel que soit le format courant (séparateur, en-têtes FR/EN),
+// rangé chez le commercial et partagé d'office, sans fuite de contenu dangereux dans le fichier renvoyé.
+process.env.ENCRYPTION_KEY ||= Buffer.alloc(32, 7).toString("base64");
+const { db } = await import("../src/lib/db");
+const { parseProspects, prospectsCsv, sendCallList, listRows } = await import("../src/lib/call-lists");
+const { routeClient } = await import("../src/lib/ingest");
+const orgs: string[] = [];
+after(async () => { await db.organization.deleteMany({ where: { id: { in: orgs } } }); await db.$disconnect(); });
+
+test("fichier français, point-virgule, nom complet ou prénom/nom séparés", () => {
+  const a = parseProspects("Prénom;Nom;Société;Fonction;Téléphone;E-mail\nJean;Dupont;Acme;DG;+33 6 12 34 56 78;jean@acme.fr\n;;;;;\n");
+  assert.equal(a.rows.length, 1);
+  assert.deepEqual([a.rows[0].firstName, a.rows[0].company, a.rows[0].title, a.rows[0].phone], ["Jean", "Acme", "DG", "+33 6 12 34 56 78"]);
+  const b = parseProspects("Full name,Company,Phone number\nMarie Curie Sklodowska,Radium,0601020304");
+  assert.deepEqual([b.rows[0].firstName, b.rows[0].lastName, b.rows[0].phone], ["Marie", "Curie Sklodowska", "0601020304"]);
+});
+
+test("le fichier renvoyé neutralise les formules de tableur", () => {
+  const csv = prospectsCsv([{ firstName: "=HYPERLINK(\"x\")", lastName: "", company: "", title: "", phone: "+33", phone2: "", email: "", linkedin: "", note: "" }]);
+  assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`));
+  assert.ok(csv.includes(`"'+33"`));
+});
+
+test("envoyer une liste : règle créée, prospects chiffrés, appels de la liste rangés chez le commercial", async () => {
+  const org = await db.organization.create({ data: { name: `liste_${Date.now()}`, plan: "premium", subscriptionStatus: "active", trialEndsAt: new Date() } });
+  orgs.push(org.id);
+  const rep = await db.client.create({ data: { orgId: org.id, name: "Sarah" } });
+  const { rows } = parseProspects("Prénom,Nom,Téléphone\nJean,Dupont,0612345678\nLéa,Martin,0698765432");
+  const l = await sendCallList(org.id, rep.id, "Inoopa – Courtiers", rows);
+  assert.equal(l.count, 2);
+  assert.ok(!l.data.includes("0612345678"), "les numéros sont chiffrés");
+  assert.equal(listRows(l.data)[1].firstName, "Léa");
+  const rules = await db.clientRule.findMany({ where: { orgId: org.id } });
+  assert.equal(rules.length, 1);
+  const call = { externalId: "x", startedAt: new Date(), durationSec: 0, status: "", connected: false, meetingBooked: false, listName: "Inoopa – Courtiers" };
+  assert.equal(routeClient(call as any, "aircall", rules), rep.id);
+  // Renvoyer la même liste ne crée pas une deuxième règle.
+  await sendCallList(org.id, rep.id, "inoopa – courtiers", rows);
+  assert.equal(await db.clientRule.count({ where: { orgId: org.id } }), 1);
+});
