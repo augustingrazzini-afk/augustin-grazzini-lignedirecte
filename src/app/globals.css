@@ -1137,3 +1137,7 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .share-pick { margin: 6px 0 4px; padding: 12px 14px; border: 1px solid var(--stroke); border-radius: 8px; background: var(--surface, #F8F1E5); }
 .share-pick.todo { border: 1.5px solid var(--blue); background: rgba(255,138,31,.08); }
 .call-lists { margin-bottom: 16px; }
+
+/* Cases à cocher des listes : la case à gauche du nom, pas au-dessus (les formulaires empilent leurs champs par défaut) */
+.form .pick-groups label, .pick-groups label { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; font-weight: 400; }
+.form .pick-groups label > span { display: block; }

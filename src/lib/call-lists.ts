@@ -80,7 +80,7 @@ export async function sendCallList(orgId: string, clientId: string, name: string
       await p.pushList(creds, name, rows, { workspace: i.clientId ? undefined : rep.name });
       via = i.provider; note = `Créée dans ${SOURCE_LABEL[i.provider] || p.label}${i.clientId ? "" : " (outil de l'entreprise)"}`;
       break;
-    } catch (e) { note = `${SOURCE_LABEL[i.provider] || p.label} : ${e instanceof Error ? e.message : "refus"}`; }
+    } catch (e) { console.error("liste non créée dans l'outil", i.provider, e instanceof Error ? e.message : e); }
     finally { if (creds.__dirty) { delete creds.__dirty; await db.integration.update({ where: { id: i.id }, data: { credentials: seal(creds) } }).catch(() => {}); } }
   }
   // 3. Toujours prévenu par email, avec le fichier prêt à importer (indispensable si l'outil n'a pas pu la créer).
@@ -95,6 +95,6 @@ export async function sendCallList(orgId: string, clientId: string, name: string
   for (const m of rep.members) {
     try { await sendEmail(m.user.email, `${org.name} : nouvelle liste à appeler (${rows.length})`, html, text, undefined, [{ filename: file, content: Buffer.from(csv, "utf8").toString("base64") }]); mailed++; } catch { /* l'envoi suivant peut passer */ }
   }
-  if (!via) { via = mailed ? "email" : ""; note = [note, mailed ? `Envoyée par email (${mailed})` : "Pas encore envoyée : invitez le commercial pour qu'il la reçoive"].filter(Boolean).join(" · "); }
+  if (!via) { via = mailed ? "email" : ""; note = mailed ? "Envoyée par email, prête à importer" : "À télécharger : invitez le commercial pour qu'il la reçoive par email"; }
   return db.callList.create({ data: { orgId, clientId, name, data: seal(rows), count: rows.length, deliveredVia: via, deliveryNote: note.slice(0, 500) } });
 }
