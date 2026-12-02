@@ -192,11 +192,14 @@ export async function reapplyRules(orgId: string) {
   const [rules, reps] = await Promise.all([db.clientRule.findMany({ where: { orgId } }), db.client.findMany({ where: { orgId }, select: { id: true, name: true, agency: true } })]);
   if (!rules.length && !reps.length) return 0;
   const calls = await db.call.findMany({ where: { orgId, clientId: null }, select: { id: true, provider: true, listName: true, workspace: true, campaign: true, tags: true, company: true, repName: true } });
-  let n = 0;
+  // Rangement groupé : une requête par commercial au lieu d'une par appel (milliers d'appels non rangés).
+  const byRep = new Map<string, string[]>();
   for (const c of calls) {
     const cid = routeClient({ externalId: "", startedAt: new Date(), durationSec: 0, status: "", connected: false, meetingBooked: false, listName: c.listName, workspace: c.workspace, campaign: c.campaign, tags: c.tags, company: c.company, repName: c.repName }, c.provider, rules, null, reps);
-    if (cid) { await db.call.update({ where: { id: c.id }, data: { clientId: cid } }); n++; }
+    if (cid) byRep.set(cid, [...(byRep.get(cid) || []), c.id]);
   }
+  let n = 0;
+  for (const [cid, ids] of byRep) for (let k = 0; k < ids.length; k += 1000) n += (await db.call.updateMany({ where: { id: { in: ids.slice(k, k + 1000) }, clientId: null }, data: { clientId: cid } })).count;
   return n;
 }
 

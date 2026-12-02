@@ -229,17 +229,18 @@ export async function createClient(_: FormState, f: FormData): Promise<FormState
     const lists = [...new Map(f.getAll("list").map((v) => String(v).trim().slice(0, 200)).filter(Boolean).map((v) => [v.toLowerCase(), v])).values()].slice(0, 20);
     const rep = s(f, "rep", 120);
     const ruleRows = [...(rep ? [{ field: "rep", value: rep }] : []), ...lists.map((value) => ({ field: "list", value }))];
-    if (ruleRows.length) {
-      await db.clientRule.createMany({ data: ruleRows.map((r) => ({ orgId: scope.orgId, clientId: c.id, ...r })) });
-      await reapplyRules(scope.orgId);
-    }
+    if (ruleRows.length) await db.clientRule.createMany({ data: ruleRows.map((r) => ({ orgId: scope.orgId, clientId: c.id, ...r })) });
     if (email) {
       const user = await db.user.upsert({ where: { email }, update: {}, create: { email } });
       await db.clientMember.upsert({ where: { clientId_userId: { clientId: c.id, userId: user.id } }, update: {}, create: { clientId: c.id, userId: user.id } });
-      await sendMagicLink(email, { invitedBy: org.name, redirect: `/portal/${c.id}/bienvenue`, intro: `${org.name} suit sa prospection avec Trustpipe. Branchez votre outil d'appel en 2 minutes : vos appels apparaîtront dans votre espace, avec leurs résumés et un assistant IA.` }).catch(() => {});
     }
+    // Le commercial apparaît tout de suite ; le rangement de ses anciens appels et l'email d'invitation partent juste après, en arrière-plan.
+    after(async () => {
+      if (ruleRows.length) await reapplyRules(scope.orgId).catch((e) => console.error("règles", e));
+      if (email) await sendMagicLink(email, { invitedBy: org.name, redirect: `/portal/${c.id}/bienvenue`, intro: `${org.name} suit sa prospection avec Trustpipe. Branchez votre outil d'appel en 2 minutes : vos appels apparaîtront dans votre espace, avec leurs résumés et un assistant IA.` }).catch((e) => console.error("invitation", e));
+    });
     revalidatePath("/app/clients");
-    redirect(`/app/clients/${c.id}`);
+    redirect(`/app/clients?ajoute=${c.id}`);
   } catch (e) {
     if ((e as { digest?: string })?.digest?.startsWith("NEXT_REDIRECT")) throw e;
     return fail(e);

@@ -184,7 +184,16 @@ export async function syncIfStale(orgId: string) {
  * Toutes les listes des outils branchés par l'entreprise (lues en direct dans l'outil), pour les attribuer aux commerciaux.
  * Silencieux en cas d'échec : la page affiche alors seulement les listes vues dans les appels.
  */
+const listCache = new Map<string, { at: number; lists: { name: string; group?: string; provider: string }[] }>();
 export async function toolLists(orgId: string): Promise<{ name: string; group?: string; provider: string }[]> {
+  // Gardées 2 minutes : ouvrir plusieurs fiches de suite ne relit pas l'outil à chaque fois (c'était la lenteur des fiches).
+  const hit = listCache.get(orgId);
+  if (hit && Date.now() - hit.at < 120_000) return hit.lists;
+  const lists = await readToolLists(orgId);
+  listCache.set(orgId, { at: Date.now(), lists });
+  return lists;
+}
+async function readToolLists(orgId: string): Promise<{ name: string; group?: string; provider: string }[]> {
   const integs = await db.integration.findMany({ where: { orgId, clientId: null, status: { not: "paused" } } });
   const out: { name: string; group?: string; provider: string }[] = [];
   await Promise.all(integs.map(async (integ) => {
@@ -192,7 +201,7 @@ export async function toolLists(orgId: string): Promise<{ name: string; group?: 
     if (!p.listNames) return;
     const creds = open<Record<string, string>>(integ.credentials);
     try {
-      const lists = await Promise.race([p.listNames(creds), new Promise<never>((_, no) => setTimeout(() => no(new Error("délai")), 5000))]);
+      const lists = await Promise.race([p.listNames(creds), new Promise<never>((_, no) => setTimeout(() => no(new Error("délai")), 3500))]);
       for (const l of lists) out.push({ ...l, provider: integ.provider });
     } catch (e) { console.error("listes", integ.id, e instanceof Error ? e.message : e); }
     await saveCreds(integ.id, creds);

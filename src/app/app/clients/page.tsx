@@ -14,7 +14,8 @@ import { KIND_LABEL } from "@/components/views/Leaderboard";
 export const metadata = { title: "Commerciaux" };
 
 /** Les commerciaux suivis par la boîte : internes, freelances ou agences. (Modèle technique : Client.) */
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ ajoute?: string }> }) {
+  const added = (await searchParams).ajoute;
   const scope = await requireOrgScope();
   const drafts = await db.client.findMany({ where: { orgId: scope.orgId, archivedAt: { not: null } }, orderBy: { name: "asc" }, select: { id: true, name: true, archivedAt: true, _count: { select: { calls: true } } } });
   const [org, reps, unassigned, orphanLists] = await Promise.all([
@@ -46,6 +47,8 @@ export default async function Page() {
           <Link className="btn primary" href="/app/billing#changer">Changer de formule</Link>
         </div>
       )}
+      {added && (() => { const r = reps.find((x) => x.id === added); return r ? <div className="banner ok" style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
+        <span>✓ <b>{r.name}</b> est ajouté{r._count.members ? " : son invitation part par email" : ""}.</span><Link className="btn sm" href={`/app/clients/${r.id}`}>Ouvrir sa fiche →</Link></div> : null; })()}
       {orphanLists.length > 0 && reps.length > 0 && (
         <div className="banner" style={{ display: "block" }}>
           <b>Des appels récents ne sont rangés chez aucun commercial.</b> Ils viennent de listes que vos règles ne reconnaissent pas (une liste renommée ou recréée dans votre outil, par exemple) :{" "}
