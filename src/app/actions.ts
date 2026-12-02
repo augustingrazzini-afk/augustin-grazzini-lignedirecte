@@ -381,24 +381,36 @@ export async function setShareLists(_: FormState, f: FormData): Promise<FormStat
   } catch (e) { return fail(e); }
 }
 
-/** Le patron envoie une liste de prospects (fichier CSV) à un commercial : créée dans son outil, ou envoyée par email. */
+/**
+ * Le patron envoie une ou plusieurs listes (fichiers CSV) à un ou plusieurs commerciaux : chaque fichier devient une liste,
+ * créée dans l'outil de chacun quand c'est possible, sinon envoyée par email. Le nom de chaque liste = le nom du fichier
+ * (ou le nom saisi, s'il n'y a qu'un fichier).
+ */
 export async function sendCallListAction(_: FormState, f: FormData): Promise<FormState> {
   if (await inDemo()) return DEMO_STATE;
   try {
     const { scope } = await writableOrg();
-    const clientId = s(f, "clientId", 40);
-    if (!(await db.client.count({ where: { id: clientId, orgId: scope.orgId } }))) return { error: "Commercial introuvable." };
-    const file = f.get("file");
-    if (!(file instanceof File) || !file.size) return { error: "Choisissez un fichier CSV." };
-    if (file.size > 5 * 1024 * 1024) return { error: "Fichier trop lourd (5 Mo maximum)." };
+    const ids = [...new Set(f.getAll("clientId").map((v) => String(v).slice(0, 40)).filter(Boolean))].slice(0, 50);
+    const reps = await db.client.findMany({ where: { id: { in: ids }, orgId: scope.orgId }, select: { id: true, name: true } });
+    if (!reps.length) return { error: "Choisissez au moins un commercial." };
+    const files = f.getAll("file").filter((x): x is File => x instanceof File && x.size > 0).slice(0, 20);
+    if (!files.length) return { error: "Choisissez au moins un fichier CSV." };
+    if (files.some((x) => x.size > 5 * 1024 * 1024)) return { error: "Un fichier dépasse 5 Mo." };
     const { parseProspects, sendCallList } = await import("@/lib/call-lists");
-    const { rows, found } = parseProspects(await file.text());
-    if (!rows.length) return { error: "Aucun prospect lu. Le fichier doit avoir une ligne d'en-têtes (Prénom, Nom, Entreprise, Téléphone, Email…)." };
-    if (!found.includes("phone") && !found.includes("email")) return { error: "Il manque une colonne Téléphone (ou Email) dans le fichier." };
-    const name = (s(f, "name", 120) || file.name.replace(/\.[a-z0-9]+$/i, "")).trim();
-    const list = await sendCallList(scope.orgId, clientId, name, rows);
-    revalidatePath(`/app/clients/${clientId}`);
-    return { ok: `« ${list.name} » envoyée : ${nb(list.count, "prospect")}. ${list.deliveryNote}.` };
+    const typed = s(f, "name", 120).trim();
+    const lists: { name: string; rows: ReturnType<typeof parseProspects>["rows"] }[] = [];
+    for (const file of files) {
+      const { rows, found } = parseProspects(await file.text());
+      if (!rows.length) return { error: `« ${file.name} » : aucun prospect lu. Il faut une ligne d'en-têtes (Prénom, Nom, Entreprise, Téléphone, Email…).` };
+      if (!found.includes("phone") && !found.includes("email")) return { error: `« ${file.name} » : il manque une colonne Téléphone (ou Email).` };
+      lists.push({ name: (files.length === 1 && typed) || file.name.replace(/\.[a-z0-9]+$/i, "").trim(), rows });
+    }
+    let sent = 0, prospects = 0;
+    for (const rep of reps) for (const l of lists) { await sendCallList(scope.orgId, rep.id, l.name, l.rows); sent++; prospects += l.rows.length; }
+    for (const rep of reps) revalidatePath(`/app/clients/${rep.id}`);
+    revalidatePath("/app/clients");
+    const who = reps.length === 1 ? reps[0].name : nb(reps.length, "commercial", "commerciaux");
+    return { ok: `${nb(lists.length, "liste envoyée", "listes envoyées")} à ${who} (${nb(prospects, "prospect")} au total). Créées dans leur outil quand c'est possible, sinon envoyées par email.` };
   } catch (e) { return fail(e); }
 }
 

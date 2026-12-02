@@ -6,6 +6,7 @@ import { PLANS, type PlanId, euros, maxClients, PLAN_CAP } from "@/lib/billing";
 import { portalLink } from "@/lib/stripe";
 import { fmt, nb } from "@/lib/format";
 import { archiveClient, createClient } from "@/app/actions";
+import { SendListsToTeam } from "@/components/views/CallLists";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
 import { ListsField } from "@/components/client/ListsField";
@@ -79,6 +80,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
           {freeNames.length > 0 && <p className="muted small" style={{ margin: "10px 0 0" }}>Commerciaux vus dans vos appels : {freeNames.slice(0, 8).map((n) => `${n.repName} (${n._count._all})`).join(", ")}</p>}
         </div>
       </div>
+      <SendListsToTeam reps={reps.map((r) => ({ id: r.id, name: r.name }))} />
       {drafts.length > 0 && (
         <details className="card mt drafts">
           <summary><b>Espace brouillon</b> <span className="muted small">· {nb(drafts.length, "fiche archivée", "fiches archivées")} : cachées des écrans, rien n&apos;est supprimé</span></summary>
