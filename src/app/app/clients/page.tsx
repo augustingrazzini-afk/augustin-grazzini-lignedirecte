@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { PLANS, type PlanId, euros, maxClients, PLAN_CAP } from "@/lib/billing";
 import { portalLink } from "@/lib/stripe";
 import { fmt, nb } from "@/lib/format";
-import { createClient } from "@/app/actions";
+import { archiveClient, createClient } from "@/app/actions";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
 import { ListsField } from "@/components/client/ListsField";
@@ -16,9 +16,10 @@ export const metadata = { title: "Commerciaux" };
 /** Les commerciaux suivis par la boîte : internes, freelances ou agences. (Modèle technique : Client.) */
 export default async function Page() {
   const scope = await requireOrgScope();
+  const drafts = await db.client.findMany({ where: { orgId: scope.orgId, archivedAt: { not: null } }, orderBy: { name: "asc" }, select: { id: true, name: true, archivedAt: true, _count: { select: { calls: true } } } });
   const [org, reps, unassigned, orphanLists] = await Promise.all([
     orgOf(scope.orgId).then((o) => o!),
-    db.client.findMany({ where: { orgId: scope.orgId }, orderBy: { name: "asc" }, include: { members: { select: { joinedAt: true } }, _count: { select: { calls: true, members: true, integrations: true } } } }),
+    db.client.findMany({ where: { orgId: scope.orgId, archivedAt: null }, orderBy: { name: "asc" }, include: { members: { select: { joinedAt: true } }, _count: { select: { calls: true, members: true, integrations: true } } } }),
     db.call.count({ where: { orgId: scope.orgId, clientId: null } }),
     // Listes récentes dont les appels ne vont chez aucun commercial (souvent : une liste renommée ou recréée dans l'outil).
     db.call.groupBy({ by: ["listName"], where: { orgId: scope.orgId, clientId: null, listName: { not: "" }, startedAt: { gte: new Date(Date.now() - 14 * 864e5) } }, _count: true, orderBy: { _count: { listName: "desc" } }, take: 8 }),
@@ -75,6 +76,16 @@ export default async function Page() {
           {freeNames.length > 0 && <p className="muted small" style={{ margin: "10px 0 0" }}>Commerciaux vus dans vos appels : {freeNames.slice(0, 8).map((n) => `${n.repName} (${n._count._all})`).join(", ")}</p>}
         </div>
       </div>
+      {drafts.length > 0 && (
+        <details className="card mt drafts">
+          <summary><b>Espace brouillon</b> <span className="muted small">· {nb(drafts.length, "fiche archivée", "fiches archivées")} : cachées des écrans, rien n&apos;est supprimé</span></summary>
+          <div className="list" style={{ marginTop: 10 }}>{drafts.map((c) => (
+            <div key={c.id} className="item" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
+              <span className="who">{c.name}<span className="small muted"> · {nb(c._count.calls, "appel")} · archivé le {c.archivedAt!.toLocaleDateString("fr-FR")}</span></span>
+              <form action={archiveClient}><input type="hidden" name="clientId" value={c.id} /><input type="hidden" name="restore" value="1" /><button className="btn sm">Restaurer</button></form>
+            </div>))}</div>
+        </details>
+      )}
     </>
   );
 }

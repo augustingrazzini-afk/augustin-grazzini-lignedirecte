@@ -83,11 +83,14 @@ export async function signup(_: FormState, f: FormData): Promise<FormState> {
     const existing = await db.user.findUnique({ where: { email }, select: { id: true, passwordHash: true } });
     if (existing?.passwordHash) {
       // Pas d'information sur l'existence du compte dans la réponse : on prévient par email.
-      await sendMagicLink(email, { intro: "Vous avez déjà un compte Trustpipe avec cette adresse. Utilisez ce lien pour vous connecter, ou « Mot de passe oublié » si besoin." });
+      const offert = s(f, "offert", 60);
+      await sendMagicLink(email, { intro: "Vous avez déjà un compte Trustpipe avec cette adresse. Utilisez ce lien pour vous connecter, ou « Mot de passe oublié » si besoin.", ...(offert && /^[A-Za-z0-9_-]{20,40}$/.test(offert) ? { redirect: `/onboarding?offert=${offert}` } : {}) });
     } else {
       const hash = await hashPassword(pw);
       // L'adresse doit être confirmée avant toute ouverture de compte : si l'email ne part pas, on demande de réessayer.
-      await sendMagicLink(email, { purpose: "verify", payload: hash, redirect: "/onboarding" });
+      // Lien d'accès offert : après confirmation de l'email, l'espace se crée sans passer par le paiement.
+      const offert = s(f, "offert", 60);
+      await sendMagicLink(email, { purpose: "verify", payload: hash, redirect: offert && /^[A-Za-z0-9_-]{20,40}$/.test(offert) ? `/onboarding?offert=${offert}` : "/onboarding" });
     }
   } catch (e) { if (isRedirectError(e)) throw e; return fail(e); }
   return { ok: email }; // l'écran de confirmation affiche l'adresse
@@ -151,6 +154,20 @@ export async function createOrganization(_: FormState, f: FormData): Promise<For
   if (u.memberships.length) redirect("/app");
   const name = s(f, "name", 80);
   if (name.length < 2) return { error: "Indiquez le nom de votre entreprise." };
+  // Lien d'accès offert : on le réserve d'abord (une seule utilisation, même en cas de double clic), puis l'espace s'ouvre sans paiement.
+  const code = s(f, "offert", 60);
+  if (code) {
+    const { usableLink } = await import("@/lib/access-link");
+    const link = await usableLink(code);
+    if (!link) return { error: "Ce lien d'accès a déjà servi ou n'est plus valable. Demandez-en un nouveau." };
+    const claimed = await db.accessLink.updateMany({ where: { id: link.id, usedAt: null, revokedAt: null }, data: { usedAt: new Date() } });
+    if (claimed.count !== 1) return { error: "Ce lien d'accès vient d'être utilisé. Demandez-en un nouveau." };
+    const org = await db.organization.create({
+      data: { name, offer: s(f, "offer", 2000), plan: link.plan, subscriptionStatus: "active", stripeSubscriptionId: `offert_${link.id}`, trialEndsAt: new Date(), members: { create: { userId: u.id, role: "owner" } } },
+    });
+    await db.accessLink.update({ where: { id: link.id }, data: { orgId: org.id } });
+    redirect("/app");
+  }
   await db.organization.create({
     // Carte obligatoire : tant qu'aucune formule n'est souscrite, l'espace est inactif partout (pages, routes, actions).
     // C'est la notification de paiement Stripe qui ouvre l'essai de 7 jours.
@@ -202,7 +219,7 @@ export async function createClient(_: FormState, f: FormData): Promise<FormState
     if (name.length < 2) return { error: "Indiquez le nom du commercial." };
     const email = normEmail(s(f, "email", 254));
     if (email && !isEmail(email)) return { error: "Adresse email invalide." };
-    const count = await db.client.count({ where: { orgId: scope.orgId } });
+    const count = await db.client.count({ where: { orgId: scope.orgId, archivedAt: null } }); // les archivés ne comptent pas dans la formule
     const max = maxClients(org);
     if (count >= max) return { error: `Votre formule est limitée à ${max} commerciaux. Pour en suivre plus : page Abonnement, « Gérer mon abonnement », passez à la formule supérieure.` };
     const kind = ["interne", "freelance", "agence"].includes(s(f, "kind", 20)) ? s(f, "kind", 20) : "interne";
@@ -320,6 +337,16 @@ export async function addListRules(_: FormState, f: FormData): Promise<FormState
     revalidatePath("/app/clients");
     return { ok: `${freshWs.length ? nb(freshWs.length, "espace complet ajouté", "espaces complets ajoutés") + " · " : ""}${nb(fresh.length, "liste ajoutée", "listes ajoutées")}${n ? ` · ${nb(n, "appel rangé", "appels rangés")} chez ce commercial` : ""}.` };
   } catch (e) { return fail(e); }
+}
+
+/** Espace brouillon : archiver un commercial le cache des écrans (ses appels, règles et accès restent) ; restaurer le fait revenir. */
+export async function archiveClient(f: FormData) {
+  if (await inDemo()) return;
+  const scope = await requireOrgScope();
+  const clientId = s(f, "clientId", 40), back = f.get("restore") === "1";
+  await db.client.updateMany({ where: { id: clientId, orgId: scope.orgId }, data: { archivedAt: back ? null : new Date() } });
+  revalidatePath("/app", "layout");
+  redirect(back ? `/app/clients/${clientId}` : "/app/clients");
 }
 
 export async function deleteRule(f: FormData) {
@@ -556,6 +583,22 @@ export async function adminSetSubscription(f: FormData) {
     await db.organization.update({ where: { id: org.id }, data: { subscriptionStatus: "canceled" } });
   } else if (what === "trial") {
     await db.organization.update({ where: { id: org.id }, data: { subscriptionStatus: "trialing", trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 864e5) } });
+  }
+  revalidatePath("/app/inscriptions");
+}
+
+/** Éditeur : crée un lien d'accès offert pour un client (formule au choix), ou en révoque un pas encore utilisé. */
+export async function adminAccessLink(f: FormData) {
+  if (await inDemo()) return;
+  const scope = await requireOrgScope();
+  const { isAdminOrg } = await import("@/lib/admin");
+  if (!isAdminOrg(scope.orgId)) return;
+  const revoke = s(f, "revoke", 40);
+  if (revoke) await db.accessLink.updateMany({ where: { id: revoke, usedAt: null }, data: { revokedAt: new Date() } });
+  else {
+    const plan = s(f, "plan", 20);
+    const { newCode } = await import("@/lib/access-link");
+    await db.accessLink.create({ data: { code: newCode(), label: s(f, "label", 120), plan: ["starter", "agency", "premium"].includes(plan) ? plan : "premium" } });
   }
   revalidatePath("/app/inscriptions");
 }

@@ -103,6 +103,7 @@ model Client {
   integrations Integration[]
 
   @@index([orgId])
+  archivedAt DateTime? // espace brouillon : caché des écrans, rien n'est supprimé
 }
 
 model ClientMember {
@@ -427,4 +428,16 @@ model CallShare {
 
   @@unique([callId, clientId])
   @@index([clientId, createdAt])
+}
+
+/// Lien d'accès offert (créé par l'éditeur) : un client l'ouvre, crée son compte et son espace sans paiement. Utilisable une fois.
+model AccessLink {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  label     String    @default("") // pour qui (nom du client)
+  plan      String    @default("premium") // starter | agency | premium
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
+  revokedAt DateTime?
+  orgId     String? // espace créé avec ce lien
 }

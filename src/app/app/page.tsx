@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
   const days = pickDays(sp.days);
   const scope = await requireOrgScope(sp.client);
   const [clients, last] = await Promise.all([
-    db.client.findMany({ where: { orgId: scope.orgId }, orderBy: { name: "asc" } }),
+    db.client.findMany({ where: { orgId: scope.orgId, archivedAt: null }, orderBy: { name: "asc" } }),
     db.integration.findFirst({ where: { orgId: scope.orgId }, orderBy: { lastSyncAt: { sort: "desc", nulls: "last" } }, select: { lastSyncAt: true } }),
   ]);
   const teamAgg = scope.clientFilter ? [] : await aggCalls(scope, days);

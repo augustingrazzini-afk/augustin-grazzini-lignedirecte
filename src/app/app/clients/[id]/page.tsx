@@ -5,7 +5,7 @@ import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
 import { fmt } from "@/lib/format";
 import { SOURCE_LABEL } from "@/lib/providers";
-import { addListRules, addRule, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
+import { addListRules, addRule, archiveClient, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
 import { CopyButton } from "@/components/client/CallActions";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
@@ -145,8 +145,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <CopyButton text={shareUrl} label="Copier" />
               <form action={disableShareLink}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn sm danger">Désactiver</Btn></form>
             </div></div>}
-          {scope.role === "owner" && <div className="card"><h2>Retirer ce commercial</h2><p className="sub">Ses appels restent dans votre espace, non attribués. Son accès est retiré.</p>
-            <form action={deleteClient}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn danger">Retirer {rep.name}</Btn></form></div>}
+          {scope.role === "owner" && <div className="card"><h2>Archiver ou retirer</h2><p className="sub">Brouillon : la fiche disparaît des écrans, tout est gardé (appels, règles, accès) et se restaure en un clic. Retirer : ses appels restent, non attribués, et son accès est supprimé.</p>
+            <form action={archiveClient}><input type="hidden" name="clientId" value={rep.id} />{rep.archivedAt && <input type="hidden" name="restore" value="1" />}<Btn className="btn">{rep.archivedAt ? "Restaurer" : "Mettre dans l'espace brouillon"}</Btn></form><form action={deleteClient}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn danger">Retirer {rep.name}</Btn></form></div>}
         </div>
       </div>
     </>

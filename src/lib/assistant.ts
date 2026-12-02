@@ -66,7 +66,7 @@ const slotLabel = (k: string) => { const [d, h] = k.split("-").map(Number); retu
 
 /** Noms des commerciaux suivis par la boîte (modèle Client), pour attribuer chaque appel. */
 async function repNames(scope: Scope) {
-  const reps = await db.client.findMany({ where: { orgId: scope.orgId }, select: { id: true, name: true, kind: true, agency: true } });
+  const reps = await db.client.findMany({ where: { orgId: scope.orgId, archivedAt: null }, select: { id: true, name: true, kind: true, agency: true } });
   return new Map(reps.map((r) => [r.id, r]));
 }
 const repOf = (reps: Map<string, { name: string }>, c: { clientId: string | null; repName: string }) => (c.clientId && reps.get(c.clientId)?.name) || c.repName || "non attribué";

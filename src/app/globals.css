@@ -1131,3 +1131,4 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .lp-spin { display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: lp-spin .7s linear infinite; }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lp-spin { animation: none; } }
+.drafts summary { cursor: pointer; }

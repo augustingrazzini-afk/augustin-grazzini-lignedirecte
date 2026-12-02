@@ -37,7 +37,7 @@ export async function Calls({ scope, base, days, q, f, obj, n, readOnly = false 
     db.call.findMany({ where, orderBy: { startedAt: "desc" }, take: shown, omit: { transcript: true, debrief: true, objDetails: true, aiSummary: true } }).then((rows) => rows.map((r) => ({ ...r, transcript: [], debrief: null, objDetails: [], aiSummary: "" }) as Call)),
     db.call.count({ where }),
     db.call.groupBy({ by: ["provider"], where: callScope(scope) }),
-    isBoss ? db.client.findMany({ where: { orgId: scope.orgId }, orderBy: { name: "asc" }, select: { id: true, name: true } }) : Promise.resolve([]),
+    isBoss ? db.client.findMany({ where: { orgId: scope.orgId, archivedAt: null }, orderBy: { name: "asc" }, select: { id: true, name: true } }) : Promise.resolve([]),
   ]);
   const repName = new Map(reps.map((r) => [r.id, r.name]));
   const trIds = await withTranscript(calls.map((c) => c.id));

@@ -37,7 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
   const links = !stripeEnabled() ? { starter: paymentLink("starter", me?.email || "", org.id), agency: paymentLink("agency", me?.email || "", org.id), premium: paymentLink("premium", me?.email || "", org.id) } : null;
   const portal = portalLink();
   const plan = PLANS[org.plan as PlanId] || PLANS.trial;
-  const repCount = await db.client.count({ where: { orgId: org.id } });
+  const repCount = await db.client.count({ where: { orgId: org.id, archivedAt: null } });
   const order = (PAID_PLANS as readonly string[]).indexOf(org.plan);
   const subId = org.stripeSubscriptionId || "";
   const offered = !!subId && !subId.startsWith("sub_"); // accès offert ou activé à la main

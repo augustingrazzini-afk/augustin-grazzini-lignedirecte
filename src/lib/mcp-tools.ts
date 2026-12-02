@@ -191,7 +191,7 @@ async function historiqueProspect(c: Ctx, a: Args): Promise<Out> {
 
 async function listerClients(c: Ctx): Promise<Out> {
   const since = new Date(Date.now() - 7 * 864e5);
-  const clients = await db.client.findMany({ where: { orgId: c.orgId }, orderBy: { name: "asc" }, select: { id: true, name: true } });
+  const clients = await db.client.findMany({ where: { orgId: c.orgId, archivedAt: null }, orderBy: { name: "asc" }, select: { id: true, name: true } });
   if (!clients.length) return { text: "Aucun client dans cet espace." };
   const [calls, tasks] = await Promise.all([
     db.call.groupBy({ by: ["clientId"], where: { orgId: c.orgId, startedAt: { gte: since } }, _count: { _all: true } }),

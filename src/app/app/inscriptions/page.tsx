@@ -5,7 +5,8 @@ import { db } from "@/lib/db";
 import { isAdminOrg } from "@/lib/admin";
 import { SOURCE_LABEL } from "@/lib/providers";
 import { PageTop } from "@/components/Shell";
-import { adminSetSubscription } from "@/app/actions";
+import { adminAccessLink, adminSetSubscription } from "@/app/actions";
+import { CopyButton } from "@/components/client/CallActions";
 
 export const metadata = { title: "Inscriptions" };
 export const dynamic = "force-dynamic";
@@ -19,6 +20,9 @@ export default async function Page() {
   if (!isAdminOrg(scope.orgId)) notFound();
   const now = Date.now();
   const errors = await db.errorLog.findMany({ orderBy: { createdAt: "desc" }, take: 30 });
+  const links = await db.accessLink.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
+  const linkOrgs = new Map((await db.organization.findMany({ where: { id: { in: links.map((l) => l.orgId!).filter(Boolean) } }, select: { id: true, name: true } })).map((o) => [o.id, o.name]));
+  const app = (process.env.APP_URL || "https://trustpipe.fr").replace(/\/$/, "");
   const [orgs, users24, users7, usersAll, feedback, visits] = await Promise.all([
     db.organization.findMany({
       where: { id: { not: "demo_trustpipe" } }, orderBy: { createdAt: "desc" }, take: 300,
@@ -55,6 +59,27 @@ export default async function Page() {
   return (
     <>
       <PageTop title="Inscriptions" subtitle="Qui s'inscrit, qui connecte un outil, qui paie. Visible par vous seul." />
+      <div className="card" style={{ marginBottom: 16 }} id="liens-offerts">
+        <h2>Liens d&apos;accès offert</h2>
+        <p className="sub">Un lien par client : il crée son compte, arrive sur son Pilotage vide et invite ses commerciaux. Aucun paiement. Chaque lien ne sert qu&apos;une fois.</p>
+        <form action={adminAccessLink} className="row" style={{ gap: 10, flexWrap: "wrap", alignItems: "flex-end", margin: "8px 0 14px" }}>
+          <label style={{ flex: "1 1 220px" }}>Pour qui<input className="input" name="label" placeholder="Ex. : Inoopa" /></label>
+          <label>Formule offerte<select className="select" name="plan" defaultValue="premium"><option value="premium">Premium</option><option value="agency">Essentiel</option><option value="starter">Découverte</option></select></label>
+          <button className="btn primary">Créer un lien</button>
+        </form>
+        {links.length ? <div className="list">{links.map((l) => {
+          const url = `${app}/offert/${l.code}`;
+          const state = l.revokedAt ? "Désactivé" : l.usedAt ? `Utilisé le ${d(l.usedAt)}${l.orgId && linkOrgs.get(l.orgId) ? ` · espace « ${linkOrgs.get(l.orgId)} »` : ""}` : "Pas encore utilisé";
+          return (
+            <div key={l.id} className="item" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
+              <span className="who">{l.label || "Sans nom"} <span className="small muted">· {({ premium: "Premium", agency: "Essentiel", starter: "Découverte" } as Record<string, string>)[l.plan] || l.plan} · {state}</span>
+                {!l.usedAt && !l.revokedAt && <span className="small" style={{ display: "block", wordBreak: "break-all", fontFamily: "var(--f-mono)" }}>{url}</span>}</span>
+              {!l.usedAt && !l.revokedAt && <span className="row" style={{ gap: 6 }}><CopyButton text={url} label="Copier le lien" />
+                <form action={adminAccessLink}><input type="hidden" name="revoke" value={l.id} /><button className="btn sm danger">Désactiver</button></form></span>}
+            </div>
+          );
+        })}</div> : <p className="muted small" style={{ margin: 0 }}>Aucun lien pour l&apos;instant.</p>}
+      </div>
       <div className="grid g-3">
         {tiles.map(([t, n, s]) => <div key={t} className="card"><p className="muted small" style={{ margin: 0 }}>{t}</p><div style={{ fontFamily: "var(--f-display)", fontSize: 34, fontWeight: 700 }}>{n}</div><p className="muted small" style={{ margin: 0 }}>{s}</p></div>)}
       </div>

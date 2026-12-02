@@ -42,7 +42,7 @@ export async function CallDetail({ scope, base, id, readOnly = false }: { scope:
   const audio = !plan.premium || c.durationSec <= 0 ? null : c.recordingUrl?.startsWith("/demo/audio/") ? c.recordingUrl: c.recordingKey ? await presignRead(c.recordingKey) : c.recordingUrl && needsRelay(c.provider) ? signedAudioPath(c.id) : recLink;
   // Secours si la lecture échoue ici : la page d'écoute de l'outil (jamais une adresse interne de relais).
   const recFallback = recLink && !/^https:\/\/api[.-]/.test(recLink) && recLink !== audio ? recLink : null;
-  const clients = scope.kind === "org" ? await db.client.findMany({ where: { orgId: scope.orgId }, orderBy: { name: "asc" } }) : [];
+  const clients = scope.kind === "org" ? await db.client.findMany({ where: { orgId: scope.orgId, archivedAt: null }, orderBy: { name: "asc" } }) : [];
   const trText = tr.map((l) => `${l.ts ? `[${l.ts}] ` : ""}${l.s ? l.s + " : " : ""}${l.t}`).join("\n");
   const clientParam = scope.kind === "client" ? scope.clientId : null;
   const debrief = c.kind === "meeting" ? (c.debrief as unknown as Debrief | null) : null;

@@ -6,7 +6,7 @@ import { Mascot } from "./Mascot";
 import { PRO_EMAIL_MESSAGE, isPersonalEmail } from "@/lib/pro-email";
 
 /** Inscription, puis écran « Vérifiez votre boîte mail » (au lieu d'un simple message). */
-export function SignupForm() {
+export function SignupForm({ offert }: { offert?: string } = {}) {
   const [state, run, pending] = useActionState<FormState, FormData>(signup, null);
   const [editing, setEditing] = useState(false);
   const last = useRef<FormData | null>(null);
@@ -30,7 +30,7 @@ export function SignupForm() {
         <ol>
           <li>Ouvrez l&apos;email « Trustpipe : confirmez votre adresse email »</li>
           <li>Cliquez sur <b>Confirmer mon email</b></li>
-          <li>Choisissez votre formule : 7 jours d&apos;essai, carte débitée seulement ensuite</li>
+          <li>{offert ? <>Nommez votre entreprise : votre Pilotage s&apos;ouvre, sans carte bancaire</> : <>Choisissez votre formule : 7 jours d&apos;essai, carte débitée seulement ensuite</>}</li>
         </ol>
         {webmail && <a className="btn primary" href={webmail.href} target="_blank" rel="noopener noreferrer">{webmail.label} ↗</a>}
         <p className="muted small">Rien reçu après 2 minutes ? Regardez dans les spams ou les promotions.</p>
@@ -47,6 +47,7 @@ export function SignupForm() {
 
   return (
     <form action={(f) => { last.current = f; setEditing(false); run(f); }} className="form">
+      {offert && <input type="hidden" name="offert" value={offert} />}
       <label className="full">Email professionnel<input className="input" type="email" name="email" required autoComplete="email" autoFocus inputMode="email" placeholder="prenom@votre-entreprise.fr" value={typed} onChange={(e) => setTyped(e.target.value)} aria-invalid={personal || undefined} />
         {personal && <span className="small" style={{ color: "var(--rose)" }}>{PRO_EMAIL_MESSAGE}</span>}</label>
       <label className="full">Mot de passe
