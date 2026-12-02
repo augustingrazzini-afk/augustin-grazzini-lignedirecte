@@ -81,7 +81,7 @@ export default async function Page() {
           <summary><b>Espace brouillon</b> <span className="muted small">· {nb(drafts.length, "fiche archivée", "fiches archivées")} : cachées des écrans, rien n&apos;est supprimé</span></summary>
           <div className="list" style={{ marginTop: 10 }}>{drafts.map((c) => (
             <div key={c.id} className="item" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
-              <span className="who">{c.name}<span className="small muted"> · {nb(c._count.calls, "appel")} · archivé le {c.archivedAt!.toLocaleDateString("fr-FR")}</span></span>
+              <span className="who"><Link href={`/app/clients/${c.id}`}>{c.name}</Link><span className="small muted"> · {nb(c._count.calls, "appel")} · archivé le {c.archivedAt!.toLocaleDateString("fr-FR")}</span></span>
               <form action={archiveClient}><input type="hidden" name="clientId" value={c.id} /><input type="hidden" name="restore" value="1" /><button className="btn sm">Restaurer</button></form>
             </div>))}</div>
         </details>

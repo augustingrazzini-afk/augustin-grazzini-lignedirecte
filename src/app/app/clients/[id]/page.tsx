@@ -5,7 +5,7 @@ import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
 import { fmt } from "@/lib/format";
 import { SOURCE_LABEL } from "@/lib/providers";
-import { addListRules, addRule, archiveClient, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
+import { addListRules, addRule, archiveClient, enableShareLink, deleteClient, deleteRule, disableShareLink, inviteClientUser, removeClientUser, saveOffer, updateRep } from "@/app/actions";
 import { CopyButton } from "@/components/client/CallActions";
 import { PageTop } from "@/components/Shell";
 import { ActionForm } from "@/components/client/ActionForm";
@@ -128,6 +128,20 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </div>
         </div>
         <div className="stack">
+          <div className="card share-card"><h2>Lien de suivi client</h2>
+            <p className="sub">Un lien à envoyer à votre client (ou à un prospect) : il suit en direct les appels, les conversations et les rendez-vous de {rep.name}, sans compte et sans mot de passe. Lecture seule : il ne peut rien modifier.</p>
+            {shareUrl ? <>
+              <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+                <input className="input" readOnly value={shareUrl} style={{ flex: "1 1 260px", minWidth: 0, fontFamily: "var(--f-mono)", fontSize: 13 }} />
+                <CopyButton text={shareUrl} label="Copier le lien" />
+                <a className="btn sm" href={shareUrl} target="_blank" rel="noopener noreferrer">Voir comme le client</a>
+              </div>
+              <div className="row" style={{ gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                <form action={enableShareLink}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn sm">Nouveau lien (l&apos;ancien ne marche plus)</Btn></form>
+                <form action={disableShareLink}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn sm danger">Désactiver</Btn></form>
+              </div>
+            </> : <form action={enableShareLink}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn primary">Créer le lien de suivi</Btn></form>}
+          </div>
           <div className="card"><h2>Fiche</h2>
             <ActionForm action={updateRep} submit="Enregistrer" hidden={{ clientId: rep.id }}>
               <label>Nom<input className="input" name="name" required defaultValue={rep.name} /></label>
@@ -139,12 +153,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <ActionForm action={saveOffer} submit="Enregistrer" hidden={{ clientId: rep.id }}><textarea className="input full" name="offer" rows={3} defaultValue={rep.offer} /></ActionForm>
           </div>
           <AlertSettings digest={false} slack={rep.slackWebhook} clientId={rep.id} canSlack />
-          {shareUrl && <div className="card"><h2>Lien de lecture</h2><p className="sub">Un ancien lien de suivi en lecture seule est encore actif pour {rep.name}.</p>
-            <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-              <input className="input" readOnly value={shareUrl} style={{ flex: "1 1 260px", minWidth: 0, fontFamily: "var(--f-mono)", fontSize: 13 }} />
-              <CopyButton text={shareUrl} label="Copier" />
-              <form action={disableShareLink}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn sm danger">Désactiver</Btn></form>
-            </div></div>}
           {scope.role === "owner" && <div className="card"><h2>Archiver ou retirer</h2><p className="sub">Brouillon : la fiche disparaît des écrans, tout est gardé (appels, règles, accès) et se restaure en un clic. Retirer : ses appels restent, non attribués, et son accès est supprimé.</p>
             <form action={archiveClient}><input type="hidden" name="clientId" value={rep.id} />{rep.archivedAt && <input type="hidden" name="restore" value="1" />}<Btn className="btn">{rep.archivedAt ? "Restaurer" : "Mettre dans l'espace brouillon"}</Btn></form><form action={deleteClient}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn danger">Retirer {rep.name}</Btn></form></div>}
         </div>
