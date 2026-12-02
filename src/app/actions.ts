@@ -6,6 +6,7 @@ import { PRO_EMAIL_MESSAGE, isPersonalEmail } from "@/lib/pro-email";
 import { domainReceivesMail } from "@/lib/pro-email-server";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { after } from "next/server";
+import type { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { isEmail, loginWithPassword, normEmail, resetPasswordWithToken, safeRedirect, sendMagicLink } from "@/lib/auth";
@@ -347,6 +348,36 @@ export async function archiveClient(f: FormData) {
   await db.client.updateMany({ where: { id: clientId, orgId: scope.orgId }, data: { archivedAt: back ? null : new Date() } });
   revalidatePath("/app", "layout");
   redirect(back ? `/app/clients/${clientId}` : "/app/clients");
+}
+
+/**
+ * Le commercial (ou le patron) choisit les listes de son outil que l'entreprise voit. Les appels déjà remontés
+ * hors de ce choix (ceux de ses autres clients) sont retirés de cet espace ; la suite ne remonte que ce choix.
+ */
+export async function setShareLists(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const u = await requireUser();
+    const integ = await db.integration.findUnique({ where: { id: s(f, "integrationId", 40) }, select: { id: true, orgId: true, clientId: true, settings: true } });
+    if (!integ?.clientId) return { error: "Outil introuvable." };
+    const member = await db.clientMember.count({ where: { clientId: integ.clientId, userId: u.id } });
+    const owner = await db.membership.count({ where: { orgId: integ.orgId, userId: u.id } });
+    if (!member && !owner) return { error: "Accès refusé." };
+    const lists = [...new Set(f.getAll("list").map((v) => String(v).trim().slice(0, 200)).filter(Boolean))].slice(0, 200);
+    const workspaces = [...new Set(f.getAll("workspace").map((v) => String(v).trim().slice(0, 120)).filter(Boolean))].slice(0, 50);
+    if (!lists.length && !workspaces.length) return { error: "Cochez au moins une liste à partager." };
+    const share = { lists, workspaces };
+    const settings = { ...((integ.settings && typeof integ.settings === "object" ? integ.settings : {}) as Record<string, unknown>), share };
+    await db.integration.update({ where: { id: integ.id }, data: { settings: settings as Prisma.InputJsonValue, lastSyncAt: null } });
+    const { inShare } = await import("@/lib/ingest");
+    const mine = await db.call.findMany({ where: { integrationId: integ.id }, select: { id: true, listName: true, workspace: true } });
+    const out = mine.filter((c) => !inShare(c, share)).map((c) => c.id);
+    for (let i = 0; i < out.length; i += 500) await db.call.deleteMany({ where: { id: { in: out.slice(i, i + 500) } } });
+    const { syncIntegration } = await import("@/lib/sync");
+    after(() => syncIntegration(integ.id, { full: true }).catch(() => {}));
+    revalidatePath("/", "layout");
+    return { ok: `C'est enregistré : ${nb(lists.length + workspaces.length, "élément partagé", "éléments partagés")}.${out.length ? ` ${nb(out.length, "appel d'une autre liste retiré", "appels d'autres listes retirés")} de cet espace.` : ""} Les appels arrivent dans une minute.` };
+  } catch (e) { return fail(e); }
 }
 
 export async function deleteRule(f: FormData) {

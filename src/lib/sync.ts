@@ -199,3 +199,16 @@ export async function toolLists(orgId: string): Promise<{ name: string; group?: 
   }));
   return out;
 }
+
+/** Listes de l'outil d'UN branchement (celui d'un commercial), lues en direct : pour choisir ce que l'entreprise voit. */
+export async function integrationLists(integrationId: string): Promise<{ name: string; group?: string }[] | null> {
+  const integ = await db.integration.findUnique({ where: { id: integrationId } });
+  if (!integ) return null;
+  const p = getProvider(integ.provider);
+  if (!p.listNames) return null;
+  const creds = open<Record<string, string>>(integ.credentials);
+  try {
+    return await Promise.race([p.listNames(creds), new Promise<never>((_, no) => setTimeout(() => no(new Error("délai")), 6000))]);
+  } catch (e) { console.error("listes", integ.id, e instanceof Error ? e.message : e); return []; }
+  finally { await saveCreds(integ.id, creds); }
+}

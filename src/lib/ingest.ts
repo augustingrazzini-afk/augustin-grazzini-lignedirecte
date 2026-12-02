@@ -57,6 +57,27 @@ export function contactKey(provider: string, c: { firstName?: string; lastName?:
 
 type Target = { orgId: string; provider: string; integrationId?: string | null; clientId?: string | null };
 
+/**
+ * Listes partagées par un commercial qui a branché son propre outil : il choisit ce que l'entreprise voit
+ * (des listes, ou un espace entier de l'outil). « pending » : pas encore choisi, rien ne remonte.
+ */
+export type ShareScope = { lists: string[]; workspaces: string[] };
+export function shareScopeOf(settings: unknown): ShareScope | null {
+  const s = (settings && typeof settings === "object" ? (settings as Record<string, any>).share : null) as ShareScope | null;
+  return s && Array.isArray(s.lists) && Array.isArray(s.workspaces) ? s : null;
+}
+export const inShare = (c: { listName?: string | null; workspace?: string | null }, s: ShareScope) =>
+  s.workspaces.some((w) => !!c.workspace && loose(w) === loose(c.workspace)) || s.lists.some((l) => !!c.listName && loose(l) === loose(c.listName));
+
+/** Outil branché par un commercial et capable de lister ses listes : le choix est obligatoire avant que rien ne remonte. */
+async function shareFilter(t: Target): Promise<ShareScope | "pending" | null> {
+  if (!t.clientId || !t.integrationId) return null;
+  const { getProvider } = await import("./providers");
+  if (!getProvider(t.provider).listNames) return null;
+  const integ = await db.integration.findUnique({ where: { id: t.integrationId }, select: { settings: true } });
+  return shareScopeOf(integ?.settings) ?? "pending";
+}
+
 /** Un rendez-vous compte une fois par prospect : fenêtre pendant laquelle un nouvel appel « rendez-vous » est un suivi. */
 const SAME_MEETING_DAYS = 30;
 const RE_RESCHED = /(report[ée]|d[ée]cal[ée]|replanifi|recal[ée]|d[ée]plac[ée]|reprogramm)/i;
@@ -78,6 +99,8 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
     db.clientRule.findMany({ where: { orgId: t.orgId } }),
     db.client.findMany({ where: { orgId: t.orgId }, select: { id: true, name: true, agency: true } }),
   ]);
+  const share = await shareFilter(t);
+  if (share === "pending") return { created: 0, updated: 0, unchanged: calls.length };
   const known = new Map((await db.call.findMany({
     where: { orgId: t.orgId, provider: t.provider, externalId: { in: calls.map((c) => c.externalId).filter(Boolean) } },
     select: { id: true, externalId: true, aiStatus: true, clientId: true, syncHash: true, meetingManual: true },
@@ -85,8 +108,10 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
   let created = 0, updated = 0, unchanged = 0;
   for (const c of calls) {
     if (!c.externalId) continue;
-    const clientId = routeClient(c, t.provider, rules, t.clientId, reps);
     const existing = known.get(c.externalId);
+    // Seulement les listes que le commercial a choisi de partager ; un complément (transcription) ne vaut que pour un appel déjà gardé.
+    if (share && (opts.partial ? !existing : !inShare(c, share))) continue;
+    const clientId = routeClient(c, t.provider, rules, t.clientId, reps);
     const hash = opts.partial ? undefined : callHash(c, clientId);
     if (existing && hash && existing.syncHash === hash) { unchanged++; continue; }
     const hasTr = (c.transcript?.length || 0) > 0;

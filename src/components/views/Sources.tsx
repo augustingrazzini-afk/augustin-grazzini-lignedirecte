@@ -15,6 +15,7 @@ import { oneClickReady } from "@/lib/mcp";
 import { CsvImport } from "../client/CsvImport";
 import { ManualAdd } from "../client/ManualAdd";
 import { CopyButton } from "../client/CallActions";
+import { SharePicker } from "./SharePicker";
 
 export async function Sources({ scope }: { scope: Scope }) {
   const canListen = (await planOf(scope.orgId)).premium;
@@ -29,6 +30,7 @@ export async function Sources({ scope }: { scope: Scope }) {
   const CH: Record<string, string> = { call: "appels", email: "email", linkedin: "LinkedIn" };
   const providers: ProviderInfo[] = providerList.filter((p) => ["minari", "skipcall", "lemlist", "aircall", "ringover", "justcall", "allo", "dialpad", "close", "salesloft", "apollo", "gong", "custom", "webhook"].includes(p.id)).map((p) => ({ id: p.id, label: p.label, beta: p.beta, help: `${p.help} Canaux : ${p.channels.map((c) => CH[c]).join(", ")}.`, channels: p.channels, fields: p.credentialFields }));
   const app = process.env.APP_URL || "http://localhost:3000";
+  const orgName = (await db.organization.findUnique({ where: { id: scope.orgId }, select: { name: true } }))?.name || "l'entreprise";
   return (
     <div className="stack">
       {integrations.length > 0 && (
@@ -43,6 +45,7 @@ export async function Sources({ scope }: { scope: Scope }) {
                 <span className="who">{i.label}{i.client && scope.kind === "org" && <span> · branché par {i.client.name}</span>}</span>
                 <span>{i.status === "error" ? <span className="pill bad">Erreur</span> : <span className="pill win">Actif</span>}</span>
                 <span className="sum" style={{ WebkitLineClamp: 3 }}>{i._count.calls} appels · {universal ? "dernier envoi" : "dernière synchro"} {ago(i.lastSyncAt)}{i.lastError ? ` · ${i.lastError}` : ""}{p.beta ? " · intégration bêta" : ""}</span>
+                {i.clientId && <div style={{ gridColumn: "1/-1" }}><SharePicker integrationId={i.id} orgName={orgName} mine={scope.kind === "client"} /></div>}
                 <span className="tags" style={{ gridColumn: "1/-1" }}>
                   <details style={{ flex: "1 1 280px" }} open={universal && i._count.calls + i._count.activities === 0}><summary className="muted small" style={{ cursor: "pointer" }}>{universal ? "URL à brancher dans Zapier, Make ou n8n" : "URL de webhook (temps réel)"}</summary>
                     <div className="row" style={{ marginTop: 8 }}><span className="code" style={{ flex: 1 }}>{hook}</span><CopyButton text={hook} /></div>

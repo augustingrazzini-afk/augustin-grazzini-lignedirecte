@@ -51,7 +51,7 @@ export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude
       ? [
           { href: `${base}/settings`, label: "Réglages", icon: "settings" },
           { href: `${base}/billing`, label: "Abonnement", icon: "billing" },
-          ...(admin ? [{ href: `${base}/inscriptions`, label: "Inscriptions", icon: "clients" }] : []),
+          ...(admin ? [{ href: `${base}/inscriptions#liens-offerts`, label: "Liens offerts", icon: "sources" }, { href: `${base}/inscriptions`, label: "Inscriptions", icon: "clients" }] : []),
         ]
       : []),
   ];
