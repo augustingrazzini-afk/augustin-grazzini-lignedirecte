@@ -388,3 +388,4 @@ footer a:hover { color: #fff; }
 .tp-link:hover .tp-shot { transform: perspective(1400px) rotateY(-3deg) translateY(-4px); }
 .tp-shot { transition: transform .3s; }
 @media (max-width: 900px) { .tp-link:hover .tp-shot { transform: none; } }
+.say p b { font-weight: 600; color: #fff; }

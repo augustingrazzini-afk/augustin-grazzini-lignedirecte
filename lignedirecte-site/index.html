@@ -51,13 +51,13 @@
       <div>
         <span class="kicker mono">LigneDirecte · Agence de prospection téléphonique B2B</span>
         <h1><span class="thin">On décroche.</span>Vous recevez des rendez-vous<span class="dot">.</span></h1>
-        <p class="lead">Un SDR dédié appelle vos prospects, passe le standard et place des <b>rendez-vous qualifiés</b> avec les décideurs, directement dans votre agenda. On appelle les <b>PME, ETI et grands comptes</b>. Lancé <b>sous 24 à 48 h</b>. Payé <b>au rendez-vous qualifié</b>, pas à l'heure.</p>
+        <p class="lead">Un SDR dédié appelle vos prospects, accroche les décideurs et place des <b>rendez-vous qualifiés</b> directement dans votre agenda. On appelle les <b>PME, ETI et grands comptes</b>. Lancé <b>sous 24 à 48 h</b>. Payé <b>au rendez-vous qualifié</b>, pas à l'heure.</p>
         <div class="ctas">
           <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
             Réserver 30 minutes
           </a>
-          <a class="btn btn-line" href="#standard">Écouter l'appel ↓</a>
+          <a class="btn btn-line" href="#accroche">Écouter l'appel ↓</a>
         </div>
       </div>
 
@@ -87,16 +87,17 @@
     </div>
   </section>
 
-  <!-- 00:04 · Le standard -->
-  <section class="chap" id="standard">
+  <!-- 00:04 · L'accroche -->
+  <section class="chap" id="accroche">
     <div class="wrap">
-      <span class="stamp mono rv"><b>00:04</b> Le standard</span>
-      <h2 class="rv">Le standard filtre. <span class="thin">Nous, on passe.</span></h2>
+      <span class="stamp mono rv"><b>00:04</b> L'accroche</span>
+      <h2 class="rv">30 secondes pour accrocher. <span class="thin">Le reste, c'est de l'écoute.</span></h2>
       <div class="std">
         <div class="transcript">
-          <div class="say them rv"><span class="who mono">Standard · 00:04</span><p>« Bonjour, c'est à quel sujet ? »</p></div>
-          <div class="say us rv"><span class="who mono">Votre SDR · 00:07</span><p>« Je souhaite parler deux minutes à M. Morel de sa prospection. S'il n'est pas concerné, je ne rappelle plus. »</p></div>
-          <div class="say them rv"><span class="who mono">Standard · 00:15</span><p>« Ne quittez pas, je vous le passe. »</p></div>
+          <div class="say us rv"><span class="who mono">Votre SDR · 00:04</span><p>« Bonjour M. Morel, Léa de chez Atlas. Je vous appelle à froid : donnez-moi 30 secondes, et si ça ne vous parle pas, vous raccrochez. Ça vous va ? »</p></div>
+          <div class="say them rv"><span class="who mono">Décideur · 00:11</span><p>« Allez-y, je vous écoute. »</p></div>
+          <div class="say us rv"><span class="who mono">Votre SDR · 00:13</span><p>« Je parle chaque semaine à des directeurs financiers qui perdent des heures à relancer leurs impayés. <b>Comment ça se passe chez vous aujourd'hui ?</b> »</p></div>
+          <div class="say them rv"><span class="who mono">Décideur · 00:24</span><p>« Justement, c'est un vrai sujet en ce moment… »</p></div>
           <div class="say us win rv"><span class="who mono">Votre SDR · 01:52</span><p>« Parfait, jeudi 10 h. Je vous envoie l'invitation. »</p></div>
         </div>
         <aside class="notes rv d2" aria-label="Ce que vous obtenez">
@@ -341,7 +342,7 @@
   function ringing() { $("pno").querySelector(".l").textContent = "Refuser"; phone.classList.remove("live", "missed"); wc.textContent = "Appel entrant"; clearInterval(tick); }
   $("pyes").addEventListener("click", function () {
     live();
-    setTimeout(function () { $("standard").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 700);
+    setTimeout(function () { $("accroche").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 700);
   });
   $("pno").addEventListener("click", function () {
     if (phone.classList.contains("live")) { ringing(); return; }
