@@ -114,7 +114,9 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
     const existing = known.get(c.externalId);
     // Seulement les listes que le commercial a choisi de partager ; un complément (transcription) ne vaut que pour un appel déjà gardé.
     if (share && (opts.partial ? !existing : !inShare(c, share))) continue;
-    const clientId = routeClient(c, t.provider, rules, t.clientId, reps);
+    // Un appel déjà rangé chez un commercial y reste (rangé à la main, ou avant un changement de règle) : seul un appel
+    // nouveau ou encore non rangé suit les règles. L'outil branché par le commercial lui-même passe toujours en premier.
+    const clientId = t.clientId ?? existing?.clientId ?? routeClient(c, t.provider, rules, null, reps);
     const hash = opts.partial ? undefined : callHash(c, clientId);
     if (existing && hash && existing.syncHash === hash) { unchanged++; continue; }
     const hasTr = (c.transcript?.length || 0) > 0;
@@ -165,7 +167,7 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
     if (existing) {
       saved = await db.call.update({
         where: { id: existing.id },
-        data: { ...data, clientId: clientId ?? existing.clientId, ...(hasTr && existing.aiStatus !== "done" && existing.aiStatus !== "processing" ? { aiStatus: needsAi } : {}) },
+        data: { ...data, clientId, ...(hasTr && existing.aiStatus !== "done" && existing.aiStatus !== "processing" ? { aiStatus: needsAi } : {}) },
       });
       updated++;
     } else {

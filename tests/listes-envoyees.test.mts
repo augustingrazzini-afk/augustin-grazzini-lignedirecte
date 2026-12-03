@@ -41,3 +41,19 @@ test("envoyer une liste : règle créée, prospects chiffrés, appels de la list
   await sendCallList(org.id, rep.id, "inoopa – courtiers", rows);
   assert.equal(await db.clientRule.count({ where: { orgId: org.id } }), 1);
 });
+
+test("un appel déjà rangé chez quelqu'un ne change pas de fiche à la synchro suivante", async () => {
+  const { upsertCalls } = await import("../src/lib/ingest");
+  const org = await db.organization.create({ data: { name: `garde_${Date.now()}`, plan: "premium", subscriptionStatus: "active", trialEndsAt: new Date() } });
+  orgs.push(org.id);
+  const gus = await db.client.create({ data: { orgId: org.id, name: "Gus" } }), lionel = await db.client.create({ data: { orgId: org.id, name: "Lionel" } });
+  const t = { orgId: org.id, provider: "minari" };
+  const c = { externalId: "k1", startedAt: new Date(), durationSec: 90, status: "connected", connected: true, meetingBooked: false, listName: "SANTE_EHPAD" };
+  await upsertCalls(t, [c]);
+  await db.call.updateMany({ where: { orgId: org.id }, data: { clientId: gus.id } }); // rangé à la main chez Gus
+  await db.clientRule.create({ data: { orgId: org.id, clientId: lionel.id, field: "list", value: "SANTE_EHPAD" } });
+  await upsertCalls(t, [{ ...c, durationSec: 95 }]); // l'outil renvoie l'appel (nuit)
+  assert.equal((await db.call.findFirst({ where: { orgId: org.id } }))!.clientId, gus.id);
+  await upsertCalls(t, [{ ...c, externalId: "k2" }]); // un nouvel appel de la liste suit la règle
+  assert.equal((await db.call.findFirst({ where: { orgId: org.id, externalId: "k2" } }))!.clientId, lionel.id);
+});
