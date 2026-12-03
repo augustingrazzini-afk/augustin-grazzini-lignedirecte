@@ -32,3 +32,9 @@ test("l'espace de l'outil range toutes ses listes chez le commercial du même no
   // Une règle explicite passe avant, et la règle « espace » marche même si le nom diffère.
   assert.equal(routeClient(c("x", "ENTREPIRSE SOLIVIA") as any, "minari", [rule("workspace", "entrepirse solivia", "mystere")] as any, null, reps), "mystere");
 });
+
+test("même licence pour deux personnes : la liste l'emporte sur le nom du commercial", () => {
+  const rules = [rule("rep", "Augustin Grazzini", "augustin"), rule("list", "SANTE_EHPAD", "lionel")];
+  assert.equal(routeClient({ ...call("SANTE_EHPAD"), repName: "Augustin Grazzini" } as any, "minari", rules as any), "lionel");
+  assert.equal(routeClient({ ...call("Autre liste"), repName: "Augustin Grazzini" } as any, "minari", rules as any), "augustin");
+});

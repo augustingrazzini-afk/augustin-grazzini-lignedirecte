@@ -14,7 +14,10 @@ const loose = (s?: string) => norm(s).normalize("NFD").replace(/[\u0300-\u036f]/
 export type RepName = { id: string; name: string; agency: string };
 export function routeClient(call: NormalizedCall, provider: string, rules: ClientRule[], fixedClientId?: string | null, reps: RepName[] = []): string | null {
   if (fixedClientId) return fixedClientId;
-  for (const r of rules) {
+  // Les règles de liste passent avant le nom du commercial dans l'outil : quand plusieurs personnes appellent avec la même
+  // licence (même nom), c'est la liste qui dit pour qui est l'appel.
+  const RANK: Record<string, number> = { list: 0, list_contains: 1, campaign: 1, workspace: 2, tag: 3, company: 4, number: 4, rep: 5 };
+  for (const r of [...rules].sort((a, b) => (RANK[a.field] ?? 9) - (RANK[b.field] ?? 9))) {
     if (r.provider && r.provider !== provider) continue;
     const v = norm(r.value);
     if (!v) continue;
