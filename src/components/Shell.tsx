@@ -100,7 +100,8 @@ export function Shell({ base, orgName, clientName, spaces = [], lastSync, claude
           <Suspense fallback={children}><NavStage>{children}</NavStage></Suspense>
         </main>
       </div>
-      <LiveRefresh />
+      {/* Lien de suivi et espace du commercial : rafraîchis toutes les 20 s (les appels arrivent en continu de l'outil) */}
+      <LiveRefresh every={share || clientName ? 20 : 45} />
       {widget && <HelpWidget clientId={widget.clientId} isClient={!isOrg} aiReady={widget.aiReady} shareToken={widget.shareToken} />}
     </div>
   );
