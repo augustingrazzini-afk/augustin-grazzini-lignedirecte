@@ -149,6 +149,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <label>Nom<input className="input" name="name" required defaultValue={rep.name} /></label>
               <label>Statut<select className="select" name="kind" defaultValue={rep.kind}><option value="interne">Interne (salarié)</option><option value="freelance">Freelance</option><option value="agence">Agence de prospection</option></select></label>
               <label className="full">Société <span className="muted small">(freelance ou agence)</span><input className="input" name="agency" defaultValue={rep.agency} /></label>
+              <label className="full">Nom affiché au client <span className="muted small">(sur le lien de suivi ; vide = le nom ci-dessus)</span><input className="input" name="publicName" defaultValue={rep.publicName} placeholder={rep.name} /></label>
             </ActionForm>
           </div>
           <div className="card"><h2>Ce qu&apos;il vend</h2><p className="sub">Facultatif, si {rep.name} vend une offre différente de la vôtre : l&apos;IA s&apos;en sert pour ses briefs et l&apos;assistant.</p>

@@ -206,7 +206,7 @@ export async function updateRep(_: FormState, f: FormData): Promise<FormState> {
     const name = s(f, "name", 80);
     if (name.length < 2) return { error: "Indiquez le nom du commercial." };
     const kind = ["interne", "freelance", "agence"].includes(s(f, "kind", 20)) ? s(f, "kind", 20) : "interne";
-    await db.client.updateMany({ where: { id: s(f, "clientId", 40), orgId: scope.orgId }, data: { name, kind, agency: kind === "interne" ? "" : s(f, "agency", 80) } });
+    await db.client.updateMany({ where: { id: s(f, "clientId", 40), orgId: scope.orgId }, data: { name, kind, agency: kind === "interne" ? "" : s(f, "agency", 80), publicName: s(f, "publicName", 80) } });
     revalidatePath("/app", "layout");
     return { ok: "Enregistré." };
   } catch (e) { return fail(e); }

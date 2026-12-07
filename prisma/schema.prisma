@@ -106,6 +106,7 @@ model Client {
   @@index([orgId])
   archivedAt DateTime? // espace brouillon : caché des écrans, rien n'est supprimé
   callLists  CallList[]
+  publicName String    @default("") // nom montré au client sur le lien de suivi (sinon : name)
 }
 
 model ClientMember {
