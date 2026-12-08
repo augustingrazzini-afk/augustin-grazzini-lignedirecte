@@ -71,7 +71,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.015em; }
 .hero { position: relative; padding: 84px 0 40px; text-align: center; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset: -140px 0 auto 0; height: 760px; z-index: -1;
   background: radial-gradient(52% 60% at 50% 0%, rgba(45,91,255,.16), transparent 70%), radial-gradient(30% 40% at 14% 30%, rgba(110,142,255,.14), transparent 70%), radial-gradient(30% 40% at 86% 26%, rgba(45,91,255,.1), transparent 70%); }
-.hero h1 { max-width: 15ch; margin: 22px auto 0; }
+.hero h1 { max-width: 16ch; margin: 0 auto; }
 .hero .lead { max-width: 40em; margin: 24px auto 0; font-size: 19px; color: var(--muted); }
 .hero .lead b { color: var(--ink); font-weight: 500; }
 .hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
