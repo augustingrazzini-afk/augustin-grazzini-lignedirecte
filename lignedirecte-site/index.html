@@ -6,7 +6,7 @@
   <title>LigneDirecte (Ligne Directe) · Agence de prospection téléphonique B2B</title>
   <meta name="description" content="LigneDirecte (Ligne Directe), agence de prospection téléphonique B2B, décroche le téléphone pour vous et place des rendez-vous qualifiés avec vos décideurs B2B : PME, ETI et grands comptes. Un SDR dédié, lancé sous 24 à 48 h. Facturé au taux horaire et au rendez-vous qualifié.">
   <meta name="google-site-verification" content="8qofnkHhxP4s-Fl_5Mbpl_h1yflaWNJdCBmiSwIoG7A">
-  <meta name="theme-color" content="#0A1230">
+  <meta name="theme-color" content="#F5F8FA">
   <link rel="canonical" href="https://lignedirecte.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -21,8 +21,8 @@
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebSite", "name": "LigneDirecte", "alternateName": ["Ligne Directe", "Ligne Directe Prospection"], "url": "https://lignedirecte.io/", "inLanguage": "fr"}, {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "LigneDirecte", "alternateName": ["Ligne Directe", "Ligne Directe Prospection", "LigneDirecte Prospection"], "url": "https://lignedirecte.io/", "logo": "https://lignedirecte.io/img/logo.png", "image": "https://lignedirecte.io/og.png", "email": "augustingrazzini@lignedirecte.io", "telephone": "+33656885358", "description": "LigneDirecte (Ligne Directe) est une agence de prospection téléphonique B2B externalisée : un SDR dédié appelle les PME, ETI et grands comptes et place des rendez-vous qualifiés ; la prestation est facturée au taux horaire et au rendez-vous qualifié.", "serviceType": "Prospection téléphonique B2B externalisée", "areaServed": ["FR", "BE"], "address": {"@type": "PostalAddress", "streetAddress": "93 boulevard Jeanne d'Arc", "addressLocality": "Marseille", "postalCode": "13005", "addressCountry": "FR"}, "founder": {"@type": "Person", "name": "Augustin Grazzini", "jobTitle": "Fondateur", "sameAs": ["https://www.linkedin.com/in/augustin-grazzini-460837254"]}}]
@@ -30,272 +30,289 @@
 </head>
 <body>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="LigneDirecte, accueil"><img src="/img/logo-blanc.png" alt="LigneDirecte" width="760" height="115"></a>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="/" aria-label="LigneDirecte, accueil"><img src="/img/logo.png" alt="LigneDirecte" width="760" height="115"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#methode">Méthode</a>
+      <a href="#suivi">Suivi</a>
+      <a href="#differences">Différences</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions</a>
+    </nav>
     <div class="right">
-      <span class="status mono"><i></i>SDR en ligne</span>
-      <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Prendre 30 min</a>
+      <a class="tel" href="tel:+33656885358">06 56 88 53 58</a>
+      <a class="btn btn-dark btn-sm" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Réserver 30 min</a>
     </div>
   </div>
 </header>
 
-<!-- Durée de l'appel, qui avance avec la lecture -->
-<div class="rail" id="rail" aria-hidden="true">
-  <span class="lbl">Appel en cours</span>
-  <span class="bar"><b id="railbar"></b></span>
-  <span class="t" id="railt">00:00</span>
-</div>
-
 <main>
-  <!-- 00:00 · Appel entrant -->
+  <!-- Accueil -->
   <section class="hero">
     <div class="wrap">
-      <div>
-        <span class="kicker mono">LigneDirecte · Agence de prospection téléphonique B2B</span>
-        <h1><span class="thin">On décroche.</span>Vous recevez des rendez-vous<span class="dot">.</span></h1>
-        <p class="lead">Un SDR dédié appelle vos prospects, accroche les décideurs et place des <b>rendez-vous qualifiés</b> directement dans votre agenda. On appelle les <b>PME, ETI et grands comptes</b>. Lancé <b>sous 24 à 48 h</b>. Facturé <b>au taux horaire et au rendez-vous qualifié</b>.</p>
-        <div class="ctas">
-          <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            Réserver 30 minutes
-          </a>
-          <a class="btn btn-line" href="#accroche">Écouter l'appel ↓</a>
-        </div>
+      <span class="tag"><i></i>LigneDirecte · Agence de prospection téléphonique B2B</span>
+      <h1>On décroche. Vous recevez <span class="blue">des rendez-vous.</span></h1>
+      <p class="lead">Nous prenons en charge toute votre prospection téléphonique, <b>du fichier jusqu'au rendez-vous qualifié</b> posé dans l'agenda de vos équipes. Lancé sous 24 à 48 h.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span>Réserver un échange de 30 min</a>
+        <a class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
       </div>
+      <div class="checks">
+        <span><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Top 1 % des cold callers</span>
+        <span><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>100 % des appels depuis la France</span>
+        <span><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Reporting en direct sur Trustpipe</span>
+      </div>
+    </div>
 
-      <div class="phone" id="phone">
-        <div class="screen">
-          <span class="who-calls" id="wc">Appel entrant</span>
-          <div class="avatar"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></div>
-          <div class="name">Votre prochain client</div>
-          <div class="sub">via LigneDirecte</div>
-          <div class="timer" id="ptimer">00:00</div>
-          <div class="msg" id="pmsg"><b>Appel manqué.</b>Vos concurrents, eux, ont décroché.<br><button class="btn btn-blue recall" id="recall" type="button">Rappeler</button></div>
-          <div class="actions">
-            <button class="act no" id="pno" type="button" aria-label="Refuser l'appel">
-              <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-              <span class="l">Refuser</span>
-            </button>
-            <button class="act yes" id="pyes" type="button" aria-label="Décrocher">
-              <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Décrocher</span>
-            </button>
-          </div>
+    <div class="stage">
+      <a class="shot" href="#suivi" aria-label="Voir le suivi en direct">
+        <div class="chrome"><i></i><i></i><i></i><span>trustpipe.fr</span></div>
+        <img src="/img/trustpipe-suivi.jpg" alt="Le suivi en direct de la mission sur Trustpipe : rendez-vous pris, appels passés, taux de décroché" width="1440" height="900">
+      </a>
+      <div class="float f1" aria-hidden="true"><span class="dot"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></span><span><b>RDV qualifié posé</b><span>Jeudi 10 h · DAF, industrie</span></span></div>
+      <div class="float f2" aria-hidden="true"><span class="dot"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg></span></span><span><b>Appel en cours</b><span>Ligne directe · 02:14</span></span></div>
+      <p class="cap">Exemple avec des données fictives</p>
+    </div>
+
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat rv"><strong>100 %</strong><span>Téléphone. Le cold call est notre métier, pas un canal parmi d'autres.</span></div>
+        <div class="stat rv d1"><strong>Top 1 %</strong><span>Des cold callers. Seuls les meilleurs travaillent sur nos missions.</span></div>
+        <div class="stat rv d2"><strong>100 %</strong><span>B2B. Nous n'appelons que des entreprises et leurs décideurs.</span></div>
+        <div class="stat rv d3"><strong>24 à 48 h</strong><span>Entre votre demande et le début du lancement de votre SDR.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le problème -->
+  <section class="block" id="enjeu">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag"><i></i>Votre enjeu</span>
+        <h2>La prospection, c'est un deuxième métier.</h2>
+        <p>Et ce n'est pas celui de vos équipes.</p>
+      </div>
+      <div class="grid3">
+        <article class="card rv"><span class="n">01</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="m16 19 2 2 4-4" /> </svg></span></div><h3>Des experts, pas des téléprospecteurs</h3><p>Vos équipes sont faites pour vendre et délivrer, pas pour passer leurs journées au téléphone. Chaque heure de prospection est une heure de moins pour vos clients.</p></article>
+        <article class="card rv d1"><span class="n">02</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> </svg></span></div><h3>Des décideurs sur-sollicités</h3><p>Un dirigeant reçoit des dizaines de mails et de messages LinkedIn par jour. Il ne répond qu'à ce qui est concret et immédiat.</p></article>
+        <article class="card rv d2"><span class="n">03</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg></span></div><h3>Une fenêtre de tir courte</h3><p>Il y a un bon moment pour appeler chaque entreprise. Après, un concurrent est passé avant vous.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi le téléphone -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark rv">
+        <span class="tag"><i></i>Pourquoi le téléphone</span>
+        <h2 style="margin-top:18px">Le téléphone reste le chemin le plus court vers un décideur.</h2>
+        <div class="trio">
+          <div><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg></span></div><h3>Le mail</h3><p>Un décideur reçoit des dizaines de sollicitations par jour. Les mails finissent archivés sans être lus.</p></div>
+          <div><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span></div><h3>L'appel</h3><p>En 30 secondes, on capte l'attention, on comprend le contexte et on adapte le discours.</p></div>
+          <div class="on"><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></div><h3>Le rendez-vous</h3><p>Au téléphone, la conversation se termine par une date dans l'agenda, pas par « on se recontacte ».</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 00:04 · L'accroche -->
-  <section class="chap" id="accroche">
+  <!-- Méthode -->
+  <section class="block" id="methode" style="padding-top:0">
     <div class="wrap">
-      <span class="stamp mono rv"><b>00:04</b> L'accroche</span>
-      <h2 class="rv">30 secondes pour accrocher. <span class="thin">Le reste, c'est de l'écoute.</span></h2>
-      <div class="std">
-        <div class="transcript">
-          <div class="say us rv"><span class="who mono">Votre SDR · 00:04</span><p>« Bonjour M. Morel, Léa de chez Atlas. Je vous appelle à froid : donnez-moi 30 secondes, et si ça ne vous parle pas, vous raccrochez. Ça vous va ? »</p></div>
-          <div class="say them rv"><span class="who mono">Décideur · 00:11</span><p>« Allez-y, je vous écoute. »</p></div>
-          <div class="say us rv"><span class="who mono">Votre SDR · 00:13</span><p>« Je parle chaque semaine à des directeurs financiers qui perdent des heures à relancer leurs impayés. <b>Comment ça se passe chez vous aujourd'hui ?</b> »</p></div>
-          <div class="say them rv"><span class="who mono">Décideur · 00:24</span><p>« Justement, c'est un vrai sujet en ce moment… »</p></div>
-          <div class="say us win rv"><span class="who mono">Votre SDR · 01:52</span><p>« Parfait, jeudi 10 h. Je vous envoie l'invitation. »</p></div>
-        </div>
-        <aside class="notes rv d2" aria-label="Ce que vous obtenez">
-          <div class="h mono"><span>Notes de l'appel</span><span>LigneDirecte</span></div>
-          <ul>
-            <li><b>Taux horaire + rendez-vous qualifiés.</b><span>Les heures d'appel au taux horaire, et chaque rendez-vous qualifié en plus. Tout est détaillé sur la facture.</span></li>
-            <li><b>Un SDR rien que pour vous.</b><span>Formé à votre offre et à vos clients, il appelle en votre nom avec un discours validé par vous.</span></li>
-            <li><b>Tout est écoutable.</b><span>Chaque appel est visible en direct sur Trustpipe, résumé, avec les objections entendues. Vous voyez le travail, pas seulement le résultat.</span></li>
-          </ul>
-        </aside>
+      <div class="head rv">
+        <span class="tag"><i></i>Notre méthode</span>
+        <h2>Cinq étapes, du fichier jusqu'au rendez-vous.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><span class="n">01</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg></span></div><h3>Ciblage</h3><p>Un fichier construit avec vous, à partir des signaux qui montrent qu'une entreprise a besoin de vous maintenant.</p></div>
+        <div class="step rv d1"><span class="n">02</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span></div><h3>Lignes directes</h3><p>Le numéro du décideur, pas celui de l'accueil.</p></div>
+        <div class="step rv d2"><span class="n">03</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /> </svg></span></div><h3>Appels</h3><p>Le top 1 % des cold callers au téléphone, depuis la France, avec un discours validé par vous.</p></div>
+        <div class="step on rv d3"><span class="n">04</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></div><h3>RDV qualifiés</h3><p>Posés directement dans l'agenda de vos équipes.</p></div>
+        <div class="step rv d4"><span class="n">05</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="18" x2="18" y1="20" y2="10" /> <line x1="12" x2="12" y1="20" y2="4" /> <line x1="6" x2="6" y1="20" y2="14" /> </svg></span></div><h3>Suivi</h3><p>Reporting en direct, brief avant chaque rendez-vous et ajustements.</p></div>
+      </div>
+      <div class="versus">
+        <div class="card no rv"><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /> <line x1="22" x2="2" y1="2" y2="22" /> </svg></span></div><h3>Sans ligne directe</h3><ul>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>Un barrage à passer à chaque appel</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>« Il est en réunion, je lui transmets »</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>Un message qui n'arrive jamais</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>Des dizaines d'appels pour une conversation</li></ul></div>
+        <div class="card yes rv d1"><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg></span></div><h3>Avec la ligne directe</h3><ul>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Le décideur décroche lui-même</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>La conversation démarre en quelques secondes</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Le rendez-vous se pose pendant l'appel</li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Plus de conversations pour le même temps d'appel</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- 00:37 · Les objections -->
-  <section class="chap" id="objections">
+  <!-- Objections -->
+  <section class="block" id="objections" style="padding-top:0">
     <div class="wrap">
-      <span class="stamp mono rv"><b>00:37</b> Les objections</span>
-      <h2 class="rv">« Envoyez-moi un mail. » <span class="thin">On connaît la suite.</span></h2>
-      <p class="intro rv">Chaque objection a sa réponse, et chaque réponse finit par une question ouverte : le prospect parle, on écoute, le rendez-vous suit. Avant le premier appel, on les écrit avec vous pour votre marché. Retournez les cartes.</p>
+      <div class="head rv">
+        <span class="tag"><i></i>Au téléphone</span>
+        <h2>« Envoyez-moi un mail. » On connaît la suite.</h2>
+        <p>Chaque objection a sa réponse, et chaque réponse finit par une question ouverte : le prospect parle, on écoute, le rendez-vous suit. Retournez les cartes.</p>
+      </div>
       <div class="objs">
-        <button class="obj rv" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 1</span><span class="q">« Envoyez-moi plutôt un mail. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien. »<em class="aside">(En général, le prospect sourit.)</em></span></span>
-          </span>
-        </button>
-        <button class="obj rv d1" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 2</span><span class="q">« On a déjà un prestataire. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b> »</span></span>
-          </span>
-        </button>
-        <button class="obj rv d2" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 3</span><span class="q">« Pas de budget cette année. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b> »</span></span>
-          </span>
-        </button>
-        <button class="obj rv d3" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 4</span><span class="q">« Rappelez-moi dans six mois. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b> »</span></span>
-          </span>
-        </button>
-        <button class="obj rv" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 5</span><span class="q">« Ça ne m'intéresse pas. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b> »</span></span>
-          </span>
-        </button>
-        <button class="obj rv d1" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 6</span><span class="q">« Je n'ai pas le temps. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b> »</span></span>
-          </span>
-        </button>
-        <button class="obj rv d2" type="button" aria-pressed="false">
-          <span class="in">
-            <span class="f"><span class="mono blue">Objection n° 7</span><span class="q">« Ce n'est pas moi qui décide. »</span><span class="hint mono">Retourner ↻</span></span>
-            <span class="b"><span class="mono">Ce qu'on répond</span><span class="r">« Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b> »</span></span>
-          </span>
-        </button>
+        <button class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 1</span><span class="q">« Envoyez-moi plutôt un mail. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien. »</span><em class="aside">(En général, le prospect sourit.)</em><span></span></span></span></button>
+        <button class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 2</span><span class="q">« On a déjà un prestataire. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b> »</span></span></span></button>
+        <button class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 3</span><span class="q">« Pas de budget cette année. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b> »</span></span></span></button>
+        <button class="obj rv d3" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 4</span><span class="q">« Rappelez-moi dans six mois. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b> »</span></span></span></button>
+        <button class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 5</span><span class="q">« Ça ne m'intéresse pas. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b> »</span></span></span></button>
+        <button class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 6</span><span class="q">« Je n'ai pas le temps. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b> »</span></span></span></button>
+        <button class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 7</span><span class="q">« Ce n'est pas moi qui décide. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce qu'on répond</span><span class="r">« Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b> »</span></span></span></button>
       </div>
     </div>
   </section>
 
-  <!-- 01:12 · La méthode -->
-  <section class="chap" id="methode">
-    <div class="wrap">
-      <span class="stamp mono rv"><b>01:12</b> La méthode</span>
-      <h2 class="rv">De votre demande <span class="thin">à votre agenda rempli.</span></h2>
-      <div class="track" id="track">
-        <span class="fill"></span>
-        <div class="stop rv"><span class="pt"></span><span class="when mono">Jour 0 · 30 min</span><h3>Vous nous appelez</h3><p>Votre cible, le nombre de rendez-vous visé, votre équipe. On vous dit franchement si on peut vous aider.</p></div>
-        <div class="stop rv d1"><span class="pt"></span><span class="when mono">Sous 24 à 48 h</span><h3>Le lancement démarre</h3><p>Votre SDR est désigné et commence l'onboarding : votre offre, vos clients types, vos arguments.</p></div>
-        <div class="stop rv d2"><span class="pt"></span><span class="when mono">3 à 7 jours</span><h3>Le plan d'appel</h3><p>Script, réponses aux objections, critères de qualification. On part de vos fichiers de prospection, ou on vous les trouve (facturés à part).</p></div>
-        <div class="stop rv d3"><span class="pt"></span><span class="when mono">Chaque jour</span><h3>Ça sonne chez vos prospects</h3><p>Appels sur plusieurs lignes, décideurs joints, rendez-vous posés dans votre agenda avec le contexte de l'appel.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01:30 · Le suivi (Trustpipe) -->
-  <section class="chap" id="suivi">
-    <div class="wrap tp">
-      <div class="copy">
-        <span class="stamp mono rv"><b>01:30</b> Le suivi</span>
-        <h2 class="rv">Ne nous croyez pas sur parole. <span class="thin">Regardez.</span></h2>
-        <p class="rv">Chaque appel passé pour vous arrive en direct dans <b>Trustpipe</b>, notre outil de suivi. Vous voyez le travail de votre SDR au moment où il raccroche.</p>
-        <ul class="tp-list rv">
-          <li>Un lien de suivi en direct, sans compte à créer</li>
-          <li>Chaque appel résumé, avec l'enregistrement et la transcription</li>
-          <li>Les objections entendues et les rendez-vous posés, jour après jour</li>
+  <!-- RDV qualifié -->
+  <section class="block" id="rdv" style="padding-top:0">
+    <div class="wrap split">
+      <div class="copy rv">
+        <span class="tag"><i></i>Le rendez-vous qualifié</span>
+        <h2>Pas de débat en fin de mois.</h2>
+        <p>Avant le premier appel, nous écrivons avec vous ce qui compte comme un bon rendez-vous.</p>
+        <ul class="ticks">
+          <li><span class="ck"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span><b>Le bon décideur</b><span>Celui qui signe, ou son bras droit, présent au rendez-vous.</span></span></li>
+          <li><span class="ck"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span><b>La bonne entreprise</b><span>Taille, secteur et situation conformes à votre cible.</span></span></li>
+          <li><span class="ck"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span><b>Un vrai besoin</b><span>Un sujet exprimé pendant l'appel, pas une simple curiosité.</span></span></li>
+          <li><span class="ck"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span><b>Un créneau confirmé</b><span>Le rendez-vous est dans l'agenda, invitation acceptée.</span></span></li>
         </ul>
-        <a class="btn btn-line tp-btn rv" href="https://trustpipe.fr" target="_blank" rel="noopener"><img src="/img/trustpipe-mark.svg" alt="" width="22" height="22">Découvrir trustpipe.fr</a>
       </div>
-      <a class="tp-link rv d2" href="https://trustpipe.fr" target="_blank" rel="noopener" aria-label="Ouvrir trustpipe.fr"><figure class="tp-shot">
-        <div class="tp-bar"><i></i><i></i><i></i><span class="mono">trustpipe.fr</span></div>
-        <img src="/img/trustpipe-suivi.jpg" alt="Le lien de suivi Trustpipe : rendez-vous pris, appels passés, taux de décroché, dernières conversations et objections, en direct" width="1440" height="900" loading="lazy">
-        <figcaption class="mono">Exemple avec des données fictives</figcaption>
-      </figure></a>
+      <div class="brief rv d2">
+        <div class="bh"><b>Brief avant le rendez-vous</b><span>Illustratif</span></div>
+        <dl>
+          <div class="row"><dt>Entreprise</dt><dd>[Nom] · Industrie · 180 salariés</dd></div>
+          <div class="row"><dt>Interlocuteur</dt><dd>[Prénom Nom], DAF</dd></div>
+          <div class="row"><dt>Situation</dt><dd>Un prestataire en place, peu satisfait</dd></div>
+          <div class="row"><dt>Besoin</dt><dd>Comparer avant le renouvellement de mars</dd></div>
+          <div class="row"><dt>Objection</dt><dd>« On a déjà quelqu'un », levée pendant l'appel</dd></div>
+          <div class="row"><dt>Rendez-vous</dt><dd>[Date] · 30 min · visio</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <!-- 01:48 · Le décideur -->
-  <section class="chap" id="decideur">
+  <!-- Suivi : Trustpipe -->
+  <section class="block" id="suivi" style="padding-top:0">
+    <div class="wrap split">
+      <a class="shot rv" href="https://trustpipe.fr" target="_blank" rel="noopener" aria-label="Ouvrir trustpipe.fr">
+        <div class="chrome"><i></i><i></i><i></i><span>trustpipe.fr</span></div>
+        <img src="/img/trustpipe-suivi.jpg" alt="Le lien de suivi Trustpipe : rendez-vous pris, appels passés, taux de décroché, équipe qui appelle" width="1440" height="900" loading="lazy">
+      </a>
+      <div class="copy rv d2">
+        <span class="tag"><i></i>Le suivi</span>
+        <h2>Ne nous croyez pas sur parole. Regardez.</h2>
+        <p>Trustpipe est notre plateforme de reporting. Vous y suivez la mission en direct, sans attendre un fichier Excel en fin de mois.</p>
+        <ul class="tp-list">
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></span><b>L'activité en direct</b><span>Appels, décideurs joints et rendez-vous posés, au fil de l'eau.</span></li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg></span><b>Les meilleurs créneaux</b><span>Les jours et heures où vos cibles décrochent le plus.</span></li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><b>Chaque appel résumé</b><span>Enregistrement, transcription et objections entendues.</span></li>
+          <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /> </svg></span><b>Partagé avec vos équipes</b><span>Un lien de suivi, sans compte à créer.</span></li>
+        </ul>
+        <a class="btn btn-line tp-btn" href="https://trustpipe.fr" target="_blank" rel="noopener"><img src="/img/trustpipe-mark.svg" alt="" width="22" height="22">Découvrir trustpipe.fr</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparatif -->
+  <section class="block" id="differences" style="padding-top:0">
     <div class="wrap">
-      <span class="stamp mono rv"><b>01:48</b> Le décideur</span>
-      <h2 class="rv">On ne parle pas à l'accueil. <span class="thin">On parle à celui qui signe.</span></h2>
-      <div class="dir">
-        <div class="cols rv">
-          <h3>Qui décroche</h3>
-          <div class="book">
-            <div class="row"><span class="ini">D</span><span class="nm">Dirigeants<small>CEO, fondateurs, directeurs généraux</small></span><span class="ok mono">● joint</span></div>
-            <div class="row"><span class="ini">F</span><span class="nm">Finance<small>DAF, contrôleurs de gestion</small></span><span class="ok mono">● joint</span></div>
-            <div class="row"><span class="ini">I</span><span class="nm">Informatique<small>DSI, responsables des systèmes</small></span><span class="ok mono">● joint</span></div>
-            <div class="row"><span class="ini">O</span><span class="nm">Opérations<small>Supply chain, production, achats</small></span><span class="ok mono">● joint</span></div>
-            <div class="row"><span class="ini">C</span><span class="nm">Commerce<small>Directeurs commerciaux et marketing</small></span><span class="ok mono">● joint</span></div>
-          </div>
-        </div>
-        <div class="cols rv d2">
-          <h3>Les entreprises qu'on appelle</h3>
-          <div class="youare"><span>PME</span><span>ETI</span><span>Grands comptes</span></div>
-          <figure class="founder" style="margin:48px 0 0">
-            <p>« Concrètement, on décroche le téléphone pour nos clients et on leur ramène des rendez-vous qualifiés avec les bons décideurs. Et vous voyez chaque heure que vous payez. »</p>
-            <figcaption class="sig"><img class="me" src="/img/augustin.jpg" alt="Augustin Grazzini" width="240" height="240"><span><b>Augustin Grazzini</b><span>Fondateur de LigneDirecte</span></span></figcaption>
-          </figure>
-        </div>
+      <div class="head rv">
+        <span class="tag"><i></i>Nos différences</span>
+        <h2>Recruter en interne, ou passer par LigneDirecte.</h2>
+      </div>
+      <div class="cmp rv">
+        <div class="r hd"><div></div><div>En interne</div><div><img src="/img/mark-blanc.png" alt="" width="256" height="256">Avec LigneDirecte</div></div>
+        <div class="r"><div>Démarrage</div><div>Plusieurs mois : sourcing, entretiens, préavis</div><div>Lancement sous 24 à 48 h</div></div>
+        <div class="r"><div>Coût</div><div>Un salaire chargé, que les rendez-vous arrivent ou non</div><div>Un taux horaire + les rendez-vous qualifiés obtenus</div></div>
+        <div class="r"><div>Niveau</div><div>Un profil junior, à former</div><div>Le top 1 % des cold callers</div></div>
+        <div class="r"><div>Visibilité</div><div>Un tableau Excel en fin de mois</div><div>Chaque appel en direct sur Trustpipe</div></div>
+        <div class="r"><div>Risque</div><div>Turnover, période d'essai, management</div><div>Une mission test, puis on décide ensemble</div></div>
       </div>
     </div>
   </section>
 
-  <!-- 02:14 · Le rendez-vous / la facture -->
-  <section class="chap" id="offre">
-    <div class="wrap bill">
-      <div class="copy">
-        <span class="stamp mono rv"><b>02:14</b> Le rendez-vous</span>
-        <h2 class="rv">Une facture <span class="thin">qu'on lit en dix secondes.</span></h2>
-        <p class="rv">Des frais de lancement une seule fois, puis chaque mois deux choses : les heures d'appel au taux horaire, et un prix fixe par rendez-vous qualifié, selon votre cible (une PME ne se décroche pas comme un grand compte). On fixe les deux ensemble après 30 minutes d'échange, et ils ne bougent plus.</p>
-        <a class="btn btn-blue rv" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Recevoir ma proposition</a>
-      </div>
-      <div class="receipt rv d2" role="img" aria-label="Exemple de facture LigneDirecte : heures d'appel au taux horaire, rendez-vous qualifiés à prix fixe, absents injoignables à 0 euro.">
-        <div class="rh"><img src="/img/logo.png" alt="" width="760" height="115"><span class="meta">FACTURE TYPE<br>fin de mois · HT</span></div>
-        <div class="ln"><span>Lancement du SDR (une fois)</span><span class="d"></span><span class="v">sur devis</span></div>
-        <div class="sep"></div>
-        <div class="ln"><span>RDV qualifié · DAF, industrie</span><span class="d"></span><span class="v">prix fixe</span></div>
-        <div class="ln"><span>RDV qualifié · DSI, logistique</span><span class="d"></span><span class="v">prix fixe</span></div>
-        <div class="ln"><span>RDV qualifié · CEO, ETI</span><span class="d"></span><span class="v">prix fixe</span></div>
-        <div class="ln"><span>RDV non honoré, injoignable</span><span class="d"></span><span class="v zero">0,00 €</span></div>
-        <div class="ln"><span>Heures d'appel</span><span class="d"></span><span class="v">taux horaire</span></div>
-        <div class="ln"><span>Outils d'appel</span><span class="d"></span><span class="v">inclus</span></div>
-        <div class="ln"><span>Fichiers de prospection</span><span class="d"></span><span class="v">sur devis</span></div>
-        <div class="ln"><span>Suivi en direct (Trustpipe)</span><span class="d"></span><span class="v">inclus</span></div>
-        <div class="sep"></div>
-        <div class="tot"><span>TOTAL</span><b>Heures + RDV qualifiés.</b></div>
-        <span class="stampx">Heures + RDV qualifiés</span>
-        <div class="foot">Exemple illustratif. Prix réels dans votre proposition.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02:31 · Messagerie -->
-  <section class="chap" id="questions">
+  <!-- Mission test -->
+  <section class="block" id="mission" style="padding-top:0">
     <div class="wrap">
-      <span class="stamp mono rv"><b>02:31</b> Messagerie</span>
-      <h2 class="rv">Vos questions, <span class="thin">nos réponses.</span></h2>
-      <div class="chat rv">
-        <details><summary>C'est quoi, un rendez-vous « qualifié » ?</summary><div class="ans">Un rendez-vous accepté par un décideur (ou son bras droit) qui correspond aux critères écrits ensemble au lancement : taille, secteur, fonction, besoin. Pas de surprise.<small>LigneDirecte · lu</small></div></details>
-        <details><summary>Et si le prospect ne vient pas ?</summary><div class="ans">On essaie d'abord de le repositionner. S'il reste injoignable, le rendez-vous n'est pas facturé.<small>LigneDirecte · lu</small></div></details>
-        <details><summary>On démarre quand ?</summary><div class="ans">Le lancement démarre 24 à 48 h après votre demande, puis prend 3 à 7 jours selon votre offre. Les appels suivent tout de suite.<small>LigneDirecte · lu</small></div></details>
-        <details><summary>Combien ça coûte ?</summary><div class="ans">Deux parts : un taux horaire pour le temps d'appel, et un prix fixe par rendez-vous qualifié, qui dépend de la cible (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Les deux sont fixés après 30 minutes d'échange et écrits dans la proposition. Si vous n'avez pas de fichiers de prospection, on peut vous les trouver : ils sont facturés à part.<small>LigneDirecte · lu</small></div></details>
-        <details><summary>Je peux écouter les appels ?</summary><div class="ans">Oui. Sur Trustpipe, vous voyez en direct tous les appels passés pour vous, avec l'enregistrement, un résumé et les objections entendues.<small>LigneDirecte · lu</small></div></details>
-        <details><summary>Faut-il s'engager longtemps ?</summary><div class="ans">On en parle selon votre volume. L'idée : que vous restiez parce que les rendez-vous arrivent, pas à cause d'un contrat.<small>LigneDirecte · lu</small></div></details>
+      <div class="head rv">
+        <span class="tag"><i></i>Travailler ensemble</span>
+        <h2>Une mission test de deux mois pour juger sur pièces.</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl rv"><span class="when">Semaine 1</span><h3>Brief</h3><p>Votre offre, vos meilleurs clients, votre définition du rendez-vous qualifié.</p></div>
+        <div class="tl rv d1"><span class="when">Semaine 2</span><h3>Fichier et discours</h3><p>Ciblage par signaux, lignes directes, script validé avec vous.</p></div>
+        <div class="tl on rv d2"><span class="when">Semaines 3 à 8</span><h3>Appels</h3><p>Les premiers rendez-vous arrivent dans l'agenda de vos équipes.</p></div>
+        <div class="tl rv d3"><span class="when">Fin du mois 2</span><h3>Bilan</h3><p>On regarde les résultats et on décide ensemble de la suite.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 02:47 · À vous -->
-  <section class="chap" id="contact">
-    <div class="wrap dial">
-      <div class="copy">
-        <span class="stamp mono rv"><b>02:47</b> À vous</span>
-        <h2 class="rv">À vous <span class="thin">de composer.</span></h2>
-        <p class="rv">30 minutes pour savoir combien de rendez-vous on peut vous apporter. Vous repartez avec une estimation honnête, même si on ne travaille pas ensemble.</p>
-        <div class="ctas rv">
-          <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Réserver un créneau</a>
-          <a class="btn btn-line" href="mailto:augustingrazzini@lignedirecte.io">Écrire un email</a>
-        </div>
+  <!-- Tarifs -->
+  <section class="block" id="tarifs" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag"><i></i>Tarifs</span>
+        <h2>Un taux horaire + les rendez-vous qualifiés.</h2>
+        <p>Les montants sont fixés ensemble, selon la cible et le volume, et écrits dans la proposition.</p>
       </div>
-      <div class="pad rv d2">
-        <div class="disp" aria-label="06 56 88 53 58"><span id="disp"></span><span class="caret"></span></div>
-        <div class="lab mono">Augustin · LigneDirecte</div>
-        <div class="keys" aria-hidden="true">
-          <span class="key" data-k="1">1<small>&nbsp;</small></span><span class="key" data-k="2">2<small>ABC</small></span><span class="key" data-k="3">3<small>DEF</small></span>
-          <span class="key" data-k="4">4<small>GHI</small></span><span class="key" data-k="5">5<small>JKL</small></span><span class="key" data-k="6">6<small>MNO</small></span>
-          <span class="key" data-k="7">7<small>PQRS</small></span><span class="key" data-k="8">8<small>TUV</small></span><span class="key" data-k="9">9<small>WXYZ</small></span>
-          <span class="key">*<small>&nbsp;</small></span><span class="key" data-k="0">0<small>+</small></span><span class="key">#<small>&nbsp;</small></span>
+      <div class="price rv">
+        <div class="p"><span class="lbl">Taux horaire</span><div class="val">Défini ensemble</div><p>Les heures d'appel de votre SDR dédié, les outils d'appel et le pilotage de la mission.</p></div>
+        <div class="plus" aria-hidden="true">+</div>
+        <div class="p main"><span class="lbl">Par rendez-vous qualifié</span><div class="val">Défini ensemble</div><p>Uniquement les rendez-vous qui correspondent à la définition validée ensemble.</p></div>
+      </div>
+      <ul class="notes rv">
+        <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span>Les no-shows d'un mois sont déduits de la facture du mois suivant.</li>
+        <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span>Les fichiers de prospection sont facturés à part : on part des vôtres, ou on vous les trouve.</li>
+        <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span>Des frais de lancement, une seule fois, pour former votre SDR à votre offre.</li>
+      </ul>
+      <div class="center rv"><a class="btn btn-dark" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Recevoir ma proposition</a></div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <figure class="quote rv" style="margin:0 auto">
+        <p>« Concrètement, on décroche le téléphone pour nos clients et on leur ramène des rendez-vous qualifiés avec les bons décideurs. Et vous voyez chaque heure que vous payez. »</p>
+        <figcaption class="sig"><img src="/img/augustin.jpg" alt="Augustin Grazzini" width="240" height="240"><span><b>Augustin Grazzini</b><span>Fondateur de LigneDirecte</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag"><i></i>Questions fréquentes</span>
+        <h2>Ce qu'on nous demande avant de démarrer.</h2>
+      </div>
+      <div class="faq rv">
+        <details><summary>C'est quoi, un rendez-vous « qualifié » ?</summary><p>Un rendez-vous accepté par un décideur (ou son bras droit) qui correspond aux critères écrits ensemble avant le premier appel : taille, secteur, fonction, besoin. Pas de débat en fin de mois.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un taux horaire pour le temps d'appel, et un prix fixe par rendez-vous qualifié, qui dépend de la cible (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Les deux sont fixés après 30 minutes d'échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
+        <details><summary>Et si le prospect ne vient pas au rendez-vous ?</summary><p>On essaie d'abord de le repositionner sur un autre créneau. Les no-shows d'un mois sont déduits de la facture du mois suivant.</p></details>
+        <details><summary>On démarre quand ?</summary><p>Le lancement démarre 24 à 48 h après votre demande. Brief la première semaine, fichier et discours la deuxième, puis les appels.</p></details>
+        <details><summary>D'où appelez-vous ?</summary><p>100 % depuis la France, par des cold callers français. Rien n'est délocalisé.</p></details>
+        <details><summary>Qui appelez-vous ?</summary><p>Des PME, des ETI et des grands comptes, et uniquement leurs décideurs : dirigeants, DAF, DSI, directeurs des opérations, des achats ou commerciaux.</p></details>
+        <details><summary>Je peux écouter les appels ?</summary><p>Oui. Sur Trustpipe, vous voyez en direct tous les appels passés pour vous, avec l'enregistrement, un résumé et les objections entendues.</p></details>
+        <details><summary>Comment on commence ?</summary><p>Par une mission test de deux mois. À la fin, on regarde les résultats et on décide ensemble de la suite.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel final -->
+  <section class="block" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark final rv">
+        <span class="tag"><i></i>Prochaine étape</span>
+        <h2>Laissez-nous remplir l'agenda de vos équipes.</h2>
+        <p>Un échange de 30 minutes sur vos cibles et vos meilleurs clients. Dans la foulée, vous recevez la proposition de mission test, avec les montants.</p>
+        <div class="ctas">
+          <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span>Réserver un créneau</a>
+          <a class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
+          <a class="btn btn-line" href="mailto:augustingrazzini@lignedirecte.io"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg></span>Écrire un email</a>
         </div>
-        <a class="callpill" href="tel:+33656885358" aria-label="Appeler le 06 56 88 53 58"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
       </div>
     </div>
   </section>
@@ -303,10 +320,11 @@
 
 <footer>
   <div class="wrap">
-    <img src="/img/logo-blanc.png" alt="LigneDirecte" width="760" height="115">
+    <img src="/img/logo.png" alt="LigneDirecte" width="760" height="115">
     <nav aria-label="Liens du pied de page">
       <a href="mailto:augustingrazzini@lignedirecte.io">augustingrazzini@lignedirecte.io</a>
       <a href="tel:+33656885358">06 56 88 53 58</a>
+      <a href="https://trustpipe.fr" target="_blank" rel="noopener">Trustpipe</a>
       <a href="/mentions-legales">Mentions légales</a>
     </nav>
     <span>© <span id="y">2026</span> LigneDirecte (Ligne Directe), agence de prospection téléphonique B2B · Marseille</span>
@@ -315,71 +333,15 @@
 
 <script>
 (function () {
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var $ = function (id) { return document.getElementById(id); };
-  var fmt = function (s) { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
-  $("y").textContent = new Date().getFullYear();
-
-  // En-tête + durée de l'appel qui avance avec la lecture (00:00 → 02:47).
-  var top = $("top"), rail = $("rail"), railt = $("railt"), railbar = $("railbar");
-  function onScroll() {
-    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    top.classList.toggle("scrolled", y > 10);
-    rail.classList.toggle("on", y > innerHeight * 0.6);
-    var p = max > 0 ? Math.min(1, y / max) : 0;
-    railt.textContent = fmt(p * 167);
-    railbar.style.height = (p * 100) + "%";
-  }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  // Le téléphone : décrocher, refuser, rappeler.
-  var phone = $("phone"), wc = $("wc"), pt = $("ptimer"), tick = null;
-  function live() {
-    phone.classList.remove("missed"); phone.classList.add("live"); wc.textContent = "En ligne"; $("pno").querySelector(".l").textContent = "Raccrocher";
-    var s = 0; pt.textContent = "00:00"; clearInterval(tick);
-    tick = setInterval(function () { s++; pt.textContent = fmt(s); }, 1000);
-  }
-  function ringing() { $("pno").querySelector(".l").textContent = "Refuser"; phone.classList.remove("live", "missed"); wc.textContent = "Appel entrant"; clearInterval(tick); }
-  $("pyes").addEventListener("click", function () {
-    live();
-    setTimeout(function () { $("accroche").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 700);
-  });
-  $("pno").addEventListener("click", function () {
-    if (phone.classList.contains("live")) { ringing(); return; }
-    clearInterval(tick); phone.classList.add("missed"); wc.textContent = "Il y a un instant";
-  });
-  $("recall").addEventListener("click", ringing);
-
-  // Cartes d'objections à retourner.
+  document.getElementById("y").textContent = new Date().getFullYear();
   document.querySelectorAll(".obj").forEach(function (b) {
     b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
   });
-
-  // Clavier : le numéro se compose tout seul quand on arrive.
-  var num = "06 56 88 53 58", disp = $("disp"), typed = false;
-  function dial() {
-    if (typed) return; typed = true;
-    if (reduce) { disp.textContent = num; return; }
-    var i = 0;
-    (function step() {
-      if (i >= num.length) return;
-      var c = num[i++]; disp.textContent += c;
-      var k = document.querySelector('.key[data-k="' + c + '"]');
-      if (k) { k.classList.add("hit"); setTimeout(function () { k.classList.remove("hit"); }, 180); }
-      setTimeout(step, c === " " ? 90 : 210);
-    })();
-  }
-
-  // Apparitions au défilement.
-  var els = document.querySelectorAll(".rv, #track, .pad");
-  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); dial(); return; }
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in"); io.unobserve(en.target);
-      if (en.target.classList.contains("pad")) setTimeout(dial, 400);
-    });
-  }, { rootMargin: "0px 0px -10% 0px" });
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>
