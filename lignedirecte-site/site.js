@@ -230,7 +230,7 @@
           var r1 = since / 1.1; if (r1 < 1) { ctx.strokeStyle = "rgba(18,183,106," + (1 - r1) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(pc[0], pc[1], 26 * r1 * pc[2], 26 * r1 * pc[2] * Math.cos(tilt), 0, 0, 6.283); ctx.stroke(); }
           var al = Math.min(1, since * 5) * Math.min(1, (2.6 - since) * 2.5), up = proj(ci.x, ci.y, .55 + Math.min(1, since * 3) * .25);
           ctx.strokeStyle = "rgba(18,183,106," + al * .8 + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(up[0], up[1] + 13); ctx.stroke();
-          pill(up[0], up[1], "RDV posé · " + ci.n, al, true);
+          pill(up[0], up[1], (window.NOEL ? "🎁 " : "") + "RDV posé · " + ci.n, al, true);
         }
       }
       // Marseille : d'où nous appelons

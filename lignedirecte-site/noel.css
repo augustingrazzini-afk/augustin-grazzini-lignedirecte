@@ -1,0 +1,49 @@
+/* LigneDirecte : mode Noël (chargé toute l'année, actif seulement quand noel.js pose la classe .noel) */
+.noel-toggle { position: fixed; left: 14px; bottom: 14px; z-index: 85; border: 0; cursor: pointer; padding: 9px 14px; border-radius: 999px; background: rgba(250,246,239,.9); color: #3B352E; font: 500 12.5px "Geist", system-ui, sans-serif; box-shadow: inset 0 0 0 1px #D6CCBC, 0 8px 20px -12px rgba(42,36,32,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.noel-toggle:hover { background: #fff; }
+.noel-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; pointer-events: none; }
+
+/* Guirlande */
+.noel-garland { position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 45; pointer-events: none; overflow: hidden; }
+.noel-garland svg { display: block; }
+.noel-garland .bulb { animation: bulb 2.4s ease-in-out infinite; }
+.noel-garland .bulb ellipse { filter: drop-shadow(0 0 5px currentColor); stroke: rgba(42,36,32,.25); stroke-width: .6; }
+@keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Bonnets */
+.noel-hat { position: absolute; pointer-events: none; z-index: 5; display: block; filter: drop-shadow(0 2px 2px rgba(42,36,32,.25)); }
+.noel-hat svg { display: block; width: 100%; height: auto; }
+.noel .top .logo { position: relative; display: inline-block; }
+.h-logo { width: 20px; left: -5px; top: -12px; transform: rotate(-18deg); }
+.h-orb { width: 70px; left: 2px; top: -38px; transform: rotate(-16deg); z-index: 6; }
+.noel .quote .sig { position: relative; }
+.h-me { width: 44px; left: -4px; top: -26px; transform: rotate(-18deg); }
+.noel .wordmark span:first-child { position: relative; display: inline-block; }
+.h-word { width: .34em; left: -.14em; top: -.13em; transform: rotate(-18deg); }
+
+/* Neige posée sur le menu et sur les grands blocs */
+.noel .top .bar { position: relative; }
+.noel .top .bar::before, .noel .scene-wrap::before, .noel .brief::before { content: ""; position: absolute; left: 26px; right: 26px; top: -10px; height: 18px; pointer-events: none; z-index: 3;
+  background: linear-gradient(#fff, #fff) 0 100% / 100% 8px no-repeat, radial-gradient(circle at 17px 16px, #fff 12px, transparent 13px) 0 0 / 34px 18px repeat-x, radial-gradient(circle at 12px 15px, #fff 9px, transparent 10px) 17px 3px / 47px 15px repeat-x; border-radius: 9px; filter: drop-shadow(0 1px 0 rgba(42,36,32,.08)); }
+.noel .scene-wrap { position: relative; } .noel .scene-wrap::before { left: 60px; right: 60px; top: -9px; }
+.noel .brief { position: relative; } .noel .brief::before { left: 18px; right: 18px; }
+
+/* Petit mot de saison */
+.noel-kicker { display: inline-block; margin-bottom: 22px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #B42318; font: 500 13.5px "Geist", system-ui, sans-serif; box-shadow: inset 0 0 0 1px #F3B7B0; }
+
+/* Le curseur devient le nez rouge de Rudolph */
+.noel .cur span { background: #E5484D; box-shadow: 0 0 14px rgba(229,72,77,.8); }
+.noel .cur.link span { background: rgba(229,72,77,.25); box-shadow: none; }
+.noel .cur.big span { background: #D92D20; }
+
+/* Le traîneau */
+.noel-sleigh { position: fixed; top: 150px; left: 0; z-index: 44; pointer-events: none; white-space: nowrap; font-size: 30px; line-height: 1; animation: sleigh 26s linear infinite; animation-delay: 3s; transform: translateX(110vw); }
+.noel-sleigh span { display: inline-block; animation: bobs 1.2s ease-in-out infinite; }
+.noel-sleigh i { font-style: normal; font-size: 16px; position: absolute; left: 100%; top: 8px; opacity: 0; animation: spark 1.2s ease-out infinite; }
+.noel-sleigh i:nth-child(2) { top: -4px; margin-left: 26px; animation-delay: .4s; } .noel-sleigh i:nth-child(3) { top: 18px; margin-left: 50px; animation-delay: .8s; }
+@keyframes sleigh { 0% { transform: translate(110vw, 40px) rotate(-4deg); } 22% { transform: translate(40vw, -30px) rotate(-7deg); } 42%, 100% { transform: translate(-60vw, 30px) rotate(-3deg); } }
+@keyframes bobs { 50% { transform: translateY(-5px); } }
+@keyframes spark { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(24px, 8px) scale(1.2); } }
+
+@media (max-width: 640px) { .h-orb { width: 56px !important; left: 2px !important; top: -31px !important; } .noel-sleigh { font-size: 22px; top: 120px; } .noel-toggle { font-size: 11.5px; padding: 8px 11px; } .noel-kicker { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .noel-garland .bulb { animation: none; } }
