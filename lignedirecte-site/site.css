@@ -632,3 +632,4 @@ body { overflow-x: clip; }
 .step.on { background: var(--action); } .price .p.main { background: var(--action); } .tl.on { background: var(--blue); }
 .mani p span { color: rgba(42,36,32,.14); }
 @media (min-width: 1280px) { .prog { background: rgba(110,101,90,.22); } }
+.prog { display: none !important; }
