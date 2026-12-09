@@ -61,76 +61,121 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  // ===== Démonstration : nous appelons, nous convainquons, vous recevez =====
-  var demo = $("demo"); if (!demo) return;
-  var lines = $("dlines"), wave = $("dwave"), bubs = $("dbubs"), who = $("dwho"), timer = $("dtimer"), cal = $("dcal"), rdv = $("drdv"), calls = $("dcalls");
+  // ===== La scène : nous appelons un décideur, la voix passe sur la ligne, le rendez-vous part dans l'agenda =====
+  var sc = $("scene"); if (!sc) return;
+  var svg = $("scsvg"), beam = $("scbeam"), glow = $("scglow"), decoys = $("scdecoys"), orb = $("scorb"), cap = $("sccap"),
+      box = $("scbubs"), list = $("sclist"), cnt = $("scn"), callsEl = $("sccalls");
   var P = [
     ["CM", "Claire Martin", "DAF · Industrie"], ["JR", "Julien Roche", "DSI · Logistique"], ["NB", "Nadia Benali", "CEO · Éditeur SaaS"],
     ["ML", "Marc Lefèvre", "Dir. des opérations"], ["SD", "Sophie Durand", "Dir. des achats"], ["TP", "Thomas Petit", "DG · ETI industrielle"],
-    ["LG", "Laura Garcia", "Dir. commerciale"], ["AB", "Antoine Bernard", "CFO · Services"], ["EM", "Emma Moreau", "DSI · Distribution"],
-    ["HC", "Hugo Caron", "CEO · PME"], ["IR", "Inès Renard", "Dir. supply chain"], ["PV", "Paul Vidal", "DG · Négoce"]
+    ["LG", "Laura Garcia", "Dir. commerciale"], ["AB", "Antoine Bernard", "CFO · Services"]
   ];
-  var T = [
-    [["us", "Bonjour, je vous appelle à froid : 30 secondes ?"], ["them", "Allez-y, je vous écoute."], ["us", "Parfait, jeudi 10 h. Je vous envoie l'invitation."]],
-    [["us", "Comment ça se passe chez vous aujourd'hui ?"], ["them", "Justement, c'est un vrai sujet en ce moment."], ["us", "Je vous propose mardi 14 h 30 avec notre expert."]],
-    [["them", "Envoyez-moi plutôt un mail."], ["us", "Bien sûr ! Votre fruit préféré, pour l'objet du mail ?"], ["them", "(rires) Bon, 15 minutes vendredi alors."]]
+  var POS_D = [[6, 21], [30, 14], [49, 19], [51, 48], [49, 80], [29, 89], [6, 80], [3, 50]], ORB_D = [32, 51];
+  var POS_M = [[15, 15], [50, 12], [85, 15], [90, 35], [84, 56], [16, 56], [10, 35], [50, 60]], ORB_M = [50, 34];
+  var TALK = [
+    ["Allez-y, je vous écoute.", "Jeudi 10 h, parfait."], ["Justement, c'est un vrai sujet.", "Mardi 14 h 30, c'est noté."],
+    ["Bon… je vous donne un quart d'heure.", "Vendredi 11 h, entendu."], ["Envoyez-moi un mail ? (rires) D'accord.", "Mercredi 16 h, ça marche."]
   ];
-  var SLOTS = [[0, 0, "10:00"], [1, 1, "14:30"], [3, 0, "09:15"], [2, 2, "16:00"], [4, 0, "11:00"], [1, 0, "09:30"], [3, 2, "15:00"]];
-  var ST = { dial: "Compose…", ring: "Sonne…", vm: "Messagerie", no: "Absent", ok: "Décroché", won: "RDV posé" };
+  var WHEN = ["Jeu. 10:00", "Mar. 14:30", "Ven. 11:00", "Mer. 16:00", "Lun. 09:15", "Jeu. 15:00"];
+  var ST = { ring: "Sonne…", talk: "En ligne", won: "RDV posé", vm: "Messagerie" };
+  var mobile = function () { return sc.clientWidth < 700; };
 
-  var i, cells = [];
-  for (i = 0; i < 15; i++) { var c = document.createElement("span"); c.className = "cell"; cal.appendChild(c); cells.push(c); }
-  for (i = 0; i < 34; i++) { var b = document.createElement("i"); b.style.animationDelay = (-(i * 137 % 900)) + "ms"; b.style.setProperty("--h", (30 + (i * 53 % 70)) + "%"); wave.appendChild(b); }
+  var bubs = P.map(function (p) {
+    var b = document.createElement("div"); b.className = "bub2";
+    b.innerHTML = '<span class="av"></span><span class="tx"><b></b><span></span></span><em></em>';
+    b.children[0].textContent = p[0]; b.querySelector("b").textContent = p[1]; b.querySelector(".tx span").textContent = p[2];
+    box.appendChild(b); return b;
+  });
+  function place() {
+    var m = mobile(), pos = m ? POS_M : POS_D, o = m ? ORB_M : ORB_D;
+    bubs.forEach(function (b, k) { b.style.left = pos[k][0] + "%"; b.style.top = pos[k][1] + "%"; b.style.animationDelay = (-k * 0.9) + "s"; });
+    orb.style.left = o[0] + "%"; orb.style.top = o[1] + "%";
+    svg.setAttribute("viewBox", "0 0 " + sc.clientWidth + " " + sc.clientHeight);
+  }
+  place(); addEventListener("resize", place);
 
-  function row(p) {
-    var r = document.createElement("div"); r.className = "ln";
-    r.innerHTML = '<span class="av"></span><span class="nm"><b></b><span></span></span><span class="st"></span>';
-    r.children[0].textContent = p[0]; r.querySelector("b").textContent = p[1]; r.querySelector(".nm span").textContent = p[2];
-    return r;
+  function center(el) { var r = el.getBoundingClientRect(), s = sc.getBoundingClientRect(); return [r.left - s.left + r.width / 2, r.top - s.top + r.height / 2]; }
+  function ends(k) { // de bord de l'orbe au bord de l'avatar
+    var a = center(orb), b = center(bubs[k].firstChild), dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ro = orb.offsetWidth / 2 + 6, rb = bubs[k].firstChild.offsetWidth / 2 + 5;
+    return { x1: a[0] + dx / d * ro, y1: a[1] + dy / d * ro, x2: b[0] - dx / d * rb, y2: b[1] - dy / d * rb, nx: -dy / d, ny: dx / d, len: d - ro - rb };
   }
-  function setSt(r, k) { r.className = "ln s-" + k; r.querySelector(".st").textContent = ST[k]; }
-  function fmt(s) { return "00:" + String(s).padStart(2, "0"); }
-  function fill(n, p) {
-    var s = SLOTS[n % SLOTS.length], cell = cells[s[1] * 5 + s[0]];
-    cell.className = "cell on"; cell.innerHTML = "<b></b><span></span>"; cell.firstChild.textContent = p[0]; cell.lastChild.textContent = s[2];
+  // La ligne : droite pendant la sonnerie, puis elle ondule comme une voix pendant la conversation.
+  function wavePath(e, t, amp, upto) {
+    var n = 48, d = "", lim = Math.round(n * upto);
+    for (var q = 0; q <= lim; q++) {
+      var u = q / n, env = Math.sin(Math.PI * u), o = amp * env * (Math.sin(u * 26 - t * 9) * .6 + Math.sin(u * 11 + t * 5) * .4);
+      d += (q ? "L" : "M") + (e.x1 + (e.x2 - e.x1) * u + e.nx * o).toFixed(1) + " " + (e.y1 + (e.y2 - e.y1) * u + e.ny * o).toFixed(1);
+    }
+    return d;
+  }
+  var cur = null; // état de la ligne en cours
+  function frame(now) {
+    if (cur) {
+      var e = ends(cur.k), t = now / 1000;
+      cur.grow += (1 - cur.grow) * .12; cur.amp += (cur.target - cur.amp) * .08;
+      var d = wavePath(e, t, cur.amp, cur.grow);
+      beam.setAttribute("d", d); glow.setAttribute("d", d);
+    }
+    requestAnimationFrame(frame);
+  }
+  function setB(k, s) { var b = bubs[k]; b.className = "bub2" + (s ? " s-" + s : ""); b.lastChild.textContent = s ? ST[s] : ""; }
+  function say(who, text) { cap.innerHTML = "<span></span><p></p>"; cap.firstChild.textContent = who; cap.lastChild.textContent = "« " + text + " »"; cap.className = "caption on"; }
+  function addItem(p, when) {
+    var li = document.createElement("li"); li.innerHTML = "<i></i><span><b></b><span></span></span>";
+    li.querySelector("b").textContent = when + " · " + p[1]; li.querySelector("span span").textContent = p[2];
+    list.insertBefore(li, list.firstChild); while (list.children.length > 4) list.removeChild(list.lastChild);
   }
 
-  if (reduce) { // version fixe, sans animation
-    [0, 1, 2, 3].forEach(function (k) { var r = row(P[k]); lines.appendChild(r); setSt(r, k === 1 ? "won" : k === 3 ? "ring" : "vm"); });
-    who.innerHTML = '<span class="av">JR</span><span><b>Julien Roche</b><span>DSI · Logistique</span></span>';
-    T[0].forEach(function (m) { var d = document.createElement("p"); d.className = "bub " + m[0]; d.textContent = m[1]; bubs.appendChild(d); });
-    fill(0, P[0]); fill(1, P[1]); fill(2, P[2]); rdv.textContent = "3"; return;
+  if (reduce) { // image fixe
+    cur = { k: 3, grow: 1, amp: 6, target: 6 }; var e0 = ends(3), d0 = wavePath(e0, 0, 6, 1); beam.setAttribute("d", d0); glow.setAttribute("d", d0);
+    setB(3, "talk"); say("Marc Lefèvre", TALK[0][0]); addItem(P[0], WHEN[0]); addItem(P[1], WHEN[1]); cnt.textContent = "2"; cur = null; return;
   }
+  requestAnimationFrame(frame);
 
   var visible = true, n = 0, total = 0, nCalls = 128;
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(demo);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(sc);
   function wait(ms) { return new Promise(function (res) { (function tick() { (visible && !document.hidden) ? setTimeout(res, ms) : setTimeout(tick, 400); })(); }); }
+  var ORDER = [3, 0, 5, 2, 7, 4, 1, 6];
 
   async function cycle() {
-    var set = [0, 1, 2, 3].map(function (k) { return P[(n * 4 + k) % P.length]; }), win = n % 4, tr = T[n % T.length];
-    lines.innerHTML = ""; var rows = set.map(function (p) { var r = row(p); lines.appendChild(r); setSt(r, "dial"); return r; });
-    await wait(700);
-    rows.forEach(function (r) { setSt(r, "ring"); }); nCalls += 4; calls.textContent = nCalls;
+    var k = ORDER[n % ORDER.length], p = P[k], talk = TALK[n % TALK.length], when = WHEN[n % WHEN.length];
+    // deux autres lignes partent en même temps et tombent sur messagerie
+    var others = [ORDER[(n + 3) % 8], ORDER[(n + 5) % 8]];
+    decoys.innerHTML = "";
+    others.forEach(function (o) {
+      var e = ends(o), l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", e.x1); l.setAttribute("y1", e.y1); l.setAttribute("x2", e.x2); l.setAttribute("y2", e.y2);
+      l.style.strokeDasharray = e.len; l.style.strokeDashoffset = e.len; decoys.appendChild(l);
+      requestAnimationFrame(function () { l.style.strokeDashoffset = 0; }); setB(o, "ring");
+    });
+    orb.classList.add("on"); nCalls += 3; callsEl.textContent = nCalls;
+    beam.setAttribute("class", ""); glow.setAttribute("class", "");
+    cur = { k: k, grow: 0, amp: 0, target: 0 }; setB(k, "ring");
     await wait(1300);
-    for (var k = 0; k < 4; k++) { if (k !== win) { setSt(rows[k], (k + n) % 2 ? "vm" : "no"); await wait(260); } }
-    setSt(rows[win], "ok");
-    who.innerHTML = '<span class="av"></span><span><b></b><span></span></span>';
-    who.children[0].textContent = set[win][0]; who.querySelector("b").textContent = set[win][1]; who.querySelector("span span").textContent = set[win][2];
-    who.classList.add("on"); wave.classList.add("on");
-    var sec = 0, tm = setInterval(function () { if (visible) timer.textContent = fmt(++sec); }, 1000);
-    for (var m = 0; m < tr.length; m++) {
-      await wait(m ? 1500 : 600);
-      var d = document.createElement("p"); d.className = "bub " + tr[m][0]; d.textContent = tr[m][1]; bubs.appendChild(d);
-    }
-    await wait(1300);
-    clearInterval(tm); wave.classList.remove("on"); setSt(rows[win], "won");
-    fill(total, set[win]); total++; rdv.textContent = total; rdv.classList.remove("bump"); void rdv.offsetWidth; rdv.classList.add("bump");
-    await wait(2200);
-    bubs.innerHTML = ""; who.classList.remove("on"); timer.textContent = "00:00";
-    who.innerHTML = '<span class="av">··</span><span><b>En attente d\'un décroché</b><span>Ligne directe du décideur</span></span>';
-    n++;
-    if (total >= SLOTS.length) { await wait(1500); cells.forEach(function (c) { c.className = "cell"; c.innerHTML = ""; }); total = 0; rdv.textContent = "0"; }
-    cycle();
+    others.forEach(function (o) { setB(o, "vm"); }); decoys.setAttribute("class", "out");
+    await wait(500);
+    setB(k, "talk"); cur.target = mobile() ? 6 : 9;
+    await wait(500); say(p[1], talk[0]);
+    await wait(2100); say("Nous", talk[1]);
+    await wait(1900);
+    // rendez-vous posé : la ligne passe au vert, le billet s'envole vers l'agenda
+    cur.target = 0; setB(k, "won"); beam.setAttribute("class", "won"); glow.setAttribute("class", "won"); cap.className = "caption";
+    others.forEach(function (o) { setB(o, ""); }); decoys.innerHTML = ""; decoys.setAttribute("class", "");
+    var a = center(bubs[k].firstChild), s = sc.getBoundingClientRect(), lr = list.getBoundingClientRect(),
+        tx = lr.left - s.left + 24, ty = lr.top - s.top + 20;
+    var tk = document.createElement("div"); tk.className = "ticket"; tk.textContent = when; tk.style.left = a[0] + "px"; tk.style.top = a[1] + "px"; sc.appendChild(tk);
+    var fly = tk.animate([
+      { transform: "translate(-50%,-50%) scale(.4)", opacity: 0 },
+      { transform: "translate(-50%,-50%) scale(1.1)", opacity: 1, offset: .18 },
+      { transform: "translate(calc(-50% + " + (tx - a[0]) * .55 + "px), calc(-50% + " + ((ty - a[1]) * .55 - 46) + "px)) scale(1)", opacity: 1, offset: .62 },
+      { transform: "translate(calc(-50% + " + (tx - a[0]) + "px), calc(-50% + " + (ty - a[1]) + "px)) scale(.7)", opacity: 0 }
+    ], { duration: 1100, easing: "cubic-bezier(.4,.1,.2,1)" });
+    await wait(950);
+    tk.remove(); addItem(p, when); total++; cnt.textContent = total; cnt.classList.remove("bump"); void cnt.offsetWidth; cnt.classList.add("bump");
+    await wait(1500);
+    beam.setAttribute("class", "gone"); glow.setAttribute("class", "gone"); orb.classList.remove("on");
+    await wait(450); cur = null; beam.setAttribute("d", ""); glow.setAttribute("d", ""); setB(k, "");
+    n++; await wait(350); cycle();
   }
   cycle();
 })();
