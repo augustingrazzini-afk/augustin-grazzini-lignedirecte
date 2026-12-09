@@ -102,6 +102,12 @@ export async function CallDetail({ scope, base, id, readOnly = false }: { scope:
             {scope.kind === "org" && !readOnly && <form action={confirmMeeting}><input type="hidden" name="callId" value={c.id} /><input type="hidden" name="value" value="1" /><Btn className="btn sm">C&apos;est un nouveau rendez-vous : le compter</Btn></form>}
           </div></div>
         )}
+        {c.aiMeeting && c.meetingBooked && c.kind === "call" && (
+          <div className="card"><div className="sec"><h4>Rendez-vous détecté dans la conversation</h4>
+            <p className="muted small" style={{ margin: "0 0 10px" }}>Le rendez-vous n&apos;était pas coché dans l&apos;outil d&apos;appel : Trustpipe l&apos;a repéré dans la conversation et l&apos;a compté.</p>
+            {scope.kind === "org" && !readOnly && <form action={confirmMeeting}><input type="hidden" name="callId" value={c.id} /><input type="hidden" name="value" value="0" /><Btn className="btn sm">Ce n&apos;est pas un rendez-vous</Btn></form>}
+          </div></div>
+        )}
         {c.aiMeeting && !c.meetingBooked && c.kind === "call" && (
           <div className="card"><div className="sec"><h4>Rendez-vous détecté par l&apos;IA</h4>
             <p className="muted small" style={{ margin: "0 0 10px" }}>D&apos;après la transcription, un rendez-vous semble avoir été fixé, mais l&apos;outil d&apos;appel ne l&apos;indique pas. Il n&apos;est pas compté dans les chiffres tant qu&apos;il n&apos;est pas confirmé.</p>

@@ -190,6 +190,7 @@ model Call {
   aiSummary     String       @default("") // analyse rédigée par l'IA de Trustpipe (le résumé de l'outil d'appel reste dans summary)
   aiAnalyzedAt  DateTime?
   optOut        Boolean      @default(false) // le prospect a demandé à ne plus être contacté : plus aucune relance
+  meetingCheckedAt DateTime? // conversation relue pour y chercher un rendez-vous pris (une seule fois)
   aiMeeting     Boolean      @default(false) // l'IA pense qu'un RDV a été fixé : à confirmer, ne compte pas dans les chiffres
   objections    String[]     @default([])
   objDetails    Json         @default("[]")
