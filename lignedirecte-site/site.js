@@ -127,6 +127,86 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+  // ===== La carte : la France en points, vue en 3D, et nos appels qui partent de Marseille =====
+  (function () {
+    var cv = $("map"), hero = $("hero"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
+    var FR = [[2.5,51.1],[4.2,49.95],[5.9,49.5],[8.2,49.0],[7.6,47.6],[7.0,47.4],[6.1,46.6],[6.2,46.2],[7.0,45.9],[7.1,45.2],[6.6,44.9],[7.0,44.2],[7.7,43.8],[7.4,43.7],[6.6,43.1],[5.4,43.2],[4.8,43.35],[4.1,43.5],[3.5,43.3],[3.0,42.9],[3.2,42.4],[1.7,42.5],[0.7,42.7],[-0.6,42.9],[-1.8,43.4],[-1.4,44.6],[-1.1,45.5],[-1.2,46.2],[-2.2,46.9],[-2.5,47.3],[-3.6,47.8],[-4.6,48.0],[-4.8,48.4],[-3.9,48.7],[-3.0,48.8],[-2.0,48.65],[-1.6,48.65],[-1.6,49.2],[-1.9,49.7],[-1.2,49.4],[-0.2,49.3],[0.1,49.5],[1.2,50.0],[1.6,50.3],[1.6,50.9]];
+    var CO = [[9.35,43.0],[9.55,42.2],[9.2,41.4],[8.6,41.9],[8.6,42.4],[9.0,42.75]];
+    var CITY = [["Paris",2.35,48.86],["Lyon",4.84,45.76],["Lille",3.06,50.63],["Nantes",-1.55,47.22],["Bordeaux",-0.58,44.84],["Toulouse",1.44,43.6],["Strasbourg",7.75,48.58],["Rennes",-1.68,48.11],["Nice",7.26,43.7],["Bruxelles",4.35,50.85],["Dijon",5.04,47.32],["Clermont-Ferrand",3.08,45.78]];
+    var HOME = [5.37, 43.3], K = Math.cos(46.5 * Math.PI / 180);
+    function xy(lon, lat) { return [(lon - 2.3) * K, -(lat - 46.4)]; }
+    function inside(p, poly) { var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+    var dots = [], home = xy(HOME[0], HOME[1]);
+    for (var lat = 41.3; lat <= 51.2; lat += .17) for (var lon = -5; lon <= 9.7; lon += .25) {
+      var q = [lon + ((Math.round(lat / .17) % 2) ? .125 : 0), lat];
+      if (inside(q, FR) || inside(q, CO)) { var p = xy(q[0], q[1]); dots.push([p[0], p[1], Math.hypot(p[0] - home[0], p[1] - home[1])]); }
+    }
+    var cities = CITY.map(function (c) { var p = xy(c[1], c[2]); return { n: c[0], x: p[0], y: p[1], hit: -9 }; });
+    var rz = -.16, trz = -.16, tilt = .8, ttilt = .8, arcs = [], last = 0, nxt = 0, seen = true;
+    function size() { var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size); if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+    function proj(x, y, h) {
+      var c = Math.cos(rz), s = Math.sin(rz), X = x * c - y * s, Y = x * s + y * c, ct = Math.cos(tilt), st = Math.sin(tilt);
+      var yy = Y * ct - h * st, zz = Y * st + h * ct, f = 15 / (15 - zz * .9), S = Math.min(W / 11.2, H / 8.4);
+      return [W * .52 + X * f * S, H * .54 + yy * f * S, f * Math.min(1, S / 62)];
+    }
+    if (hero && !reduce) hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); trz = -.16 + ((e.clientX - r.left) / r.width - .5) * .45; ttilt = .8 - ((e.clientY - r.top) / r.height - .5) * .25; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(cv);
+    function pill(x, y, text, a, green) {
+      ctx.font = "600 12px Geist, system-ui, sans-serif"; var w = ctx.measureText(text).width + 22;
+      ctx.globalAlpha = a; ctx.fillStyle = green ? "#12B76A" : "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 13, w, 26, 13); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y + .5); ctx.globalAlpha = 1;
+    }
+    function draw(now) {
+      requestAnimationFrame(draw); if (!seen || document.hidden || !W) return;
+      var t = now / 1000; rz += (trz + Math.sin(t * .25) * .06 - rz) * .05; tilt += (ttilt - tilt) * .05;
+      ctx.clearRect(0, 0, W, H);
+      // les points de la carte, balayés par une onde qui part de Marseille
+      var wave = (t * 2.2) % 13;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], p = proj(d[0], d[1], 0), g = Math.max(0, 1 - Math.abs(d[2] - wave) / 1.1);
+        ctx.fillStyle = "rgba(" + (124 + g * 100 | 0) + "," + (151 + g * 80 | 0) + ",255," + (.38 + g * .6) + ")";
+        ctx.beginPath(); ctx.arc(p[0], p[1], (1.35 + g * 1.2) * p[2], 0, 6.283); ctx.fill();
+      }
+      // nouveaux appels
+      if (!reduce && t > nxt) { var c = cities[(last = (last + 1 + (Math.random() * 3 | 0)) % cities.length)]; arcs.push({ c: c, t0: t, d: Math.hypot(c.x - home[0], c.y - home[1]) }); nxt = t + .75 + Math.random() * .6; }
+      // les arcs lumineux
+      ctx.lineCap = "round";
+      for (var k = arcs.length - 1; k >= 0; k--) {
+        var a = arcs[k], dur = .9 + a.d * .16, u = (t - a.t0) / dur, fade = u > 1 ? Math.max(0, 1 - (u - 1) * 1.4) : 1;
+        if (u > 1 && a.c.hit < a.t0) a.c.hit = t;
+        if (fade <= 0) { arcs.splice(k, 1); continue; }
+        var end = Math.min(1, u), N = 34, prev = null;
+        for (var s = 0; s <= N; s++) {
+          var v = end * s / N, q = proj(home[0] + (a.c.x - home[0]) * v, home[1] + (a.c.y - home[1]) * v, Math.sin(Math.PI * v) * a.d * .42);
+          if (prev) { ctx.strokeStyle = "rgba(124,151,255," + (fade * (.08 + .8 * Math.pow(s / N, 2.2))) + ")"; ctx.lineWidth = 1 + 1.6 * s / N; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+          prev = q;
+        }
+        if (u <= 1) { ctx.shadowColor = "#7C97FF"; ctx.shadowBlur = 18; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(prev[0], prev[1], 3.2, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; }
+      }
+      // les villes
+      for (var m = 0; m < cities.length; m++) {
+        var ci = cities[m], pc = proj(ci.x, ci.y, 0), since = t - ci.hit;
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.beginPath(); ctx.arc(pc[0], pc[1], 2.4 * pc[2], 0, 6.283); ctx.fill();
+        if (since >= 0 && since < 2.6) {
+          var r1 = since / 1.1; if (r1 < 1) { ctx.strokeStyle = "rgba(95,240,182," + (1 - r1) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(pc[0], pc[1], 26 * r1 * pc[2], 26 * r1 * pc[2] * Math.cos(tilt), 0, 0, 6.283); ctx.stroke(); }
+          var al = Math.min(1, since * 5) * Math.min(1, (2.6 - since) * 2.5), up = proj(ci.x, ci.y, .55 + Math.min(1, since * 3) * .25);
+          ctx.strokeStyle = "rgba(95,240,182," + al * .6 + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(up[0], up[1] + 13); ctx.stroke();
+          pill(up[0], up[1], "RDV posé · " + ci.n, al, true);
+        }
+      }
+      // Marseille : d'où nous appelons
+      var hp = proj(home[0], home[1], 0), pu = (t * .8) % 1;
+      ctx.strokeStyle = "rgba(124,151,255," + (1 - pu) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(hp[0], hp[1], 34 * pu, 34 * pu * Math.cos(tilt), 0, 0, 6.283); ctx.stroke();
+      ctx.shadowColor = "#2D5BFF"; ctx.shadowBlur = 26; ctx.fillStyle = "#2D5BFF"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 8, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 3, 0, 6.283); ctx.fill();
+      pill(hp[0], hp[1] + 30, "LigneDirecte", 1, false);
+    }
+    requestAnimationFrame(draw);
+    if (reduce) { cities[0].hit = cities[1].hit = performance.now() / 1000 - 1; }
+  })();
+
   // ===== La scène : nous appelons un décideur, la voix passe sur la ligne, le rendez-vous part dans l'agenda =====
   var sc = $("scene"); if (!sc) return;
   var svg = $("scsvg"), beam = $("scbeam"), glow = $("scglow"), decoys = $("scdecoys"), orb = $("scorb"), cap = $("sccap"),

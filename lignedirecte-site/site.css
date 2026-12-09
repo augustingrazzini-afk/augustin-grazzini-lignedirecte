@@ -538,3 +538,38 @@ footer { padding-top: 70px; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .rvh { clip-path: none; transform: none; } .mani { height: auto; padding: 80px 0; } .mani-in { position: static; height: auto; } .grow .run { animation: none; } }
 .giantq.js .run { animation: none; }
 body { overflow-x: clip; }
+
+/* ================= Accueil immersif : plein écran bleu nuit + carte 3D ================= */
+.top { z-index: 50; }
+.hero { margin-top: -76px; padding: 190px 0 0; min-height: 100vh; min-height: 100svh; background: #070C1C; color: #E8EDF5; text-align: left; overflow: hidden; display: flex; align-items: center; border-radius: 0 0 36px 36px; }
+.hero::before { inset: 0; height: auto; z-index: -2; animation: none; background: radial-gradient(48% 60% at 72% 58%, rgba(45,91,255,.42), transparent 70%), radial-gradient(40% 50% at 0% 0%, rgba(45,91,255,.22), transparent 70%); }
+.hero::after { display: none; }
+.hero > .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: 120px; pointer-events: none; }
+.hero > .wrap > * { pointer-events: auto; }
+.hero h1 { color: #fff; margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); max-width: 9.5em; }
+.hero h1 .w { display: block; }
+.grad { background-image: linear-gradient(90deg, #6E8EFF, #B8C6FF 40%, #6E8EFF 80%); }
+.hero .lead { margin: 26px 0 0; max-width: 29em; color: #B4C0D6; }
+.hero .lead b { color: #fff; }
+.hero .ctas { justify-content: flex-start; }
+.hero .btn-dark { background: var(--blue); box-shadow: 0 14px 34px -12px rgba(45,91,255,.95); }
+.hero .btn-dark:hover { background: #1C47E6; }
+.hero .btn-line { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.checks { justify-content: flex-start; color: #93A1B6; } .checks .ico { color: #7C97FF; }
+.map { position: absolute; right: 0; top: 0; width: 58%; height: 100%; z-index: 1; }
+.map-cap { position: absolute; right: 28px; bottom: 22px; z-index: 2; font: 500 11.5px var(--mono); color: #6B7896; }
+.after-hero { padding-top: 10px; }
+.scene-wrap { margin-top: 70px; }
+@media (max-width: 1020px) {
+  .hero { display: block; min-height: 0; padding-top: 150px; }
+  .hero > .wrap { padding-bottom: 0; }
+  .hero h1, .hero .lead { max-width: none; }
+  .map { position: relative; right: auto; display: block; width: 100%; height: 520px; margin-top: 10px; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 120px; border-radius: 0 0 26px 26px; }
+  .hero h1 { font-size: 2.7rem; }
+  .map { height: 400px; }
+  .map-cap { right: 16px; left: 16px; bottom: 14px; text-align: center; }
+}
+@media (min-width: 1280px) { .prog { background: rgba(130,145,180,.22); } }
