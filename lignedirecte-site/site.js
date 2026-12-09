@@ -78,10 +78,47 @@
   }
   onScroll();
 
-  // Cartes d'objections à retourner.
-  document.querySelectorAll(".obj").forEach(function (b) {
-    b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
-  });
+  // Objections : le visiteur joue le prospect, nous répondons en direct.
+  (function () {
+    var duel = $("duel"), src = $("objdata"); if (!duel || !src) return;
+    var O = JSON.parse(src.textContent), thread = $("duthread"), fill = $("dufill"), pct = $("dupct"), tm = $("dutm"), eq = $("dueq");
+    var btns = duel.querySelectorAll(".ob"), busy = false, done = 0, sec = 0, clock = null;
+    function add(cls, htmlText) { var p = document.createElement("p"); p.className = cls; p.innerHTML = htmlText; thread.appendChild(p); thread.scrollTop = thread.scrollHeight; return p; }
+    function pause(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+    async function play(i) {
+      if (busy || btns[i].classList.contains("done")) return; busy = true; duel.classList.add("busy");
+      if (!clock) clock = setInterval(function () { sec++; tm.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }, 1000);
+      btns[i].classList.add("done");
+      var q = add("msg you", ""); q.textContent = "« " + O[i].q + " »";
+      await pause(450);
+      var dots = add("msg us typing", "<i></i><i></i><i></i>"); eq.classList.add("on");
+      await pause(900);
+      dots.className = "msg us"; dots.innerHTML = "";
+      var plain = O[i].r.replace(/<[^>]+>/g, "");
+      if (reduce) dots.innerHTML = "« " + O[i].r + " »";
+      else {
+        for (var c = 1; c <= plain.length; c++) { dots.textContent = "« " + plain.slice(0, c); thread.scrollTop = thread.scrollHeight; await pause(c % 3 ? 16 : 22); }
+        dots.innerHTML = "« " + O[i].r + " »";
+      }
+      if (O[i].a) { await pause(350); var n = add("sys", ""); n.textContent = O[i].a; }
+      eq.classList.remove("on");
+      done++; var v = Math.round(done / O.length * 100); fill.style.transform = "scaleX(" + done / O.length + ")"; pct.textContent = v + " %";
+      if (done === O.length) {
+        await pause(500); clearInterval(clock);
+        var w = add("win", "<b>Rendez-vous posé.</b> Vous aviez sept objections. Nous avions sept questions.<br><button type=\"button\">Rejouer</button>");
+        duel.classList.add("won");
+        w.querySelector("button").addEventListener("click", function () {
+          thread.innerHTML = '<p class="sys">Le téléphone sonne. Vous décrochez. À vous de nous faire raccrocher.</p>';
+          btns.forEach(function (b) { b.classList.remove("done"); }); done = 0; sec = 0; clock = null; tm.textContent = "00:00";
+          fill.style.transform = "scaleX(0)"; pct.textContent = "0 %"; duel.classList.remove("won");
+        });
+      }
+      busy = false; duel.classList.remove("busy");
+    }
+    btns.forEach(function (b, i) { b.addEventListener("click", function () { play(i); }); });
+    // À l'arrivée sur la section, la première objection part toute seule pour montrer le principe.
+    if ("IntersectionObserver" in window) { var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { o.disconnect(); setTimeout(function () { if (!done) play(0); }, 900); } }, { threshold: .45 }); o.observe(duel); }
+  })();
 
   // Halo qui suit la souris sur les cartes claires.
   document.querySelectorAll(".card:not(.yes), .stat, .step:not(.on), .tl:not(.on), .tp-list li, .faq details").forEach(function (c) {
@@ -155,7 +192,7 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(cv);
     function pill(x, y, text, a, green) {
       ctx.font = "600 12px Geist, system-ui, sans-serif"; var w = ctx.measureText(text).width + 22;
-      ctx.globalAlpha = a; ctx.fillStyle = green ? "#12B76A" : "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 13, w, 26, 13); ctx.fill();
+      ctx.globalAlpha = a; ctx.fillStyle = green ? "#12B76A" : "#0A1230"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 13, w, 26, 13); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y + .5); ctx.globalAlpha = 1;
     }
     function draw(now) {
@@ -166,7 +203,7 @@
       var wave = (t * 2.2) % 13;
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i], p = proj(d[0], d[1], 0), g = Math.max(0, 1 - Math.abs(d[2] - wave) / 1.1);
-        ctx.fillStyle = "rgba(" + (124 + g * 100 | 0) + "," + (151 + g * 80 | 0) + ",255," + (.38 + g * .6) + ")";
+        ctx.fillStyle = g > .05 ? "rgba(45,91,255," + (.3 + g * .7) + ")" : "rgba(72,62,52,.34)";
         ctx.beginPath(); ctx.arc(p[0], p[1], (1.35 + g * 1.2) * p[2], 0, 6.283); ctx.fill();
       }
       // nouveaux appels
@@ -180,25 +217,25 @@
         var end = Math.min(1, u), N = 34, prev = null;
         for (var s = 0; s <= N; s++) {
           var v = end * s / N, q = proj(home[0] + (a.c.x - home[0]) * v, home[1] + (a.c.y - home[1]) * v, Math.sin(Math.PI * v) * a.d * .42);
-          if (prev) { ctx.strokeStyle = "rgba(124,151,255," + (fade * (.08 + .8 * Math.pow(s / N, 2.2))) + ")"; ctx.lineWidth = 1 + 1.6 * s / N; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+          if (prev) { ctx.strokeStyle = "rgba(45,91,255," + (fade * (.1 + .9 * Math.pow(s / N, 2.2))) + ")"; ctx.lineWidth = 1 + 1.6 * s / N; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
           prev = q;
         }
-        if (u <= 1) { ctx.shadowColor = "#7C97FF"; ctx.shadowBlur = 18; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(prev[0], prev[1], 3.2, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; }
+        if (u <= 1) { ctx.shadowColor = "#2D5BFF"; ctx.shadowBlur = 16; ctx.fillStyle = "#2D5BFF"; ctx.beginPath(); ctx.arc(prev[0], prev[1], 3.2, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; }
       }
       // les villes
       for (var m = 0; m < cities.length; m++) {
         var ci = cities[m], pc = proj(ci.x, ci.y, 0), since = t - ci.hit;
-        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.beginPath(); ctx.arc(pc[0], pc[1], 2.4 * pc[2], 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#0A1230"; ctx.beginPath(); ctx.arc(pc[0], pc[1], 2.8 * pc[2], 0, 6.283); ctx.fill();
         if (since >= 0 && since < 2.6) {
-          var r1 = since / 1.1; if (r1 < 1) { ctx.strokeStyle = "rgba(95,240,182," + (1 - r1) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(pc[0], pc[1], 26 * r1 * pc[2], 26 * r1 * pc[2] * Math.cos(tilt), 0, 0, 6.283); ctx.stroke(); }
+          var r1 = since / 1.1; if (r1 < 1) { ctx.strokeStyle = "rgba(18,183,106," + (1 - r1) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(pc[0], pc[1], 26 * r1 * pc[2], 26 * r1 * pc[2] * Math.cos(tilt), 0, 0, 6.283); ctx.stroke(); }
           var al = Math.min(1, since * 5) * Math.min(1, (2.6 - since) * 2.5), up = proj(ci.x, ci.y, .55 + Math.min(1, since * 3) * .25);
-          ctx.strokeStyle = "rgba(95,240,182," + al * .6 + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(up[0], up[1] + 13); ctx.stroke();
+          ctx.strokeStyle = "rgba(18,183,106," + al * .8 + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(up[0], up[1] + 13); ctx.stroke();
           pill(up[0], up[1], "RDV posé · " + ci.n, al, true);
         }
       }
       // Marseille : d'où nous appelons
       var hp = proj(home[0], home[1], 0), pu = (t * .8) % 1;
-      ctx.strokeStyle = "rgba(124,151,255," + (1 - pu) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(hp[0], hp[1], 34 * pu, 34 * pu * Math.cos(tilt), 0, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = "rgba(45,91,255," + (1 - pu) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(hp[0], hp[1], 34 * pu, 34 * pu * Math.cos(tilt), 0, 0, 6.283); ctx.stroke();
       ctx.shadowColor = "#2D5BFF"; ctx.shadowBlur = 26; ctx.fillStyle = "#2D5BFF"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 8, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 3, 0, 6.283); ctx.fill();
       pill(hp[0], hp[1] + 30, "LigneDirecte", 1, false);
