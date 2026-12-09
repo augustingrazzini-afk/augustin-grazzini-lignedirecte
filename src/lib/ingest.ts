@@ -116,7 +116,9 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
     if (share && (opts.partial ? !existing : !inShare(c, share))) continue;
     // Un appel déjà rangé chez un commercial y reste (rangé à la main, ou avant un changement de règle) : seul un appel
     // nouveau ou encore non rangé suit les règles. L'outil branché par le commercial lui-même passe toujours en premier.
-    const clientId = t.clientId ?? existing?.clientId ?? routeClient(c, t.provider, rules, null, reps);
+    // Un appel déjà connu garde sa fiche, même s'il revient par un autre branchement du même compte (un commercial qui
+    // rebranche la licence de l'entreprise depuis son espace ne « vole » pas les appels déjà rangés ailleurs).
+    const clientId = existing ? (existing.clientId ?? t.clientId ?? routeClient(c, t.provider, rules, null, reps)) : (t.clientId ?? routeClient(c, t.provider, rules, null, reps));
     const hash = opts.partial ? undefined : callHash(c, clientId);
     if (existing && hash && existing.syncHash === hash) { unchanged++; continue; }
     const hasTr = (c.transcript?.length || 0) > 0;

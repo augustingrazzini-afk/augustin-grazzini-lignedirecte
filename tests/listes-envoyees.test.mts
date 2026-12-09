@@ -57,3 +57,16 @@ test("un appel déjà rangé chez quelqu'un ne change pas de fiche à la synchro
   await upsertCalls(t, [{ ...c, externalId: "k2" }]); // un nouvel appel de la liste suit la règle
   assert.equal((await db.call.findFirst({ where: { orgId: org.id, externalId: "k2" } }))!.clientId, lionel.id);
 });
+
+test("un deuxième branchement du même compte ne prend pas les appels déjà rangés ailleurs", async () => {
+  const { upsertCalls } = await import("../src/lib/ingest");
+  const org = await db.organization.create({ data: { name: `double_${Date.now()}`, plan: "premium", subscriptionStatus: "active", trialEndsAt: new Date() } });
+  orgs.push(org.id);
+  const cm = await db.client.create({ data: { orgId: org.id, name: "Client mystère" } }), kbb = await db.client.create({ data: { orgId: org.id, name: "KBB" } });
+  await db.clientRule.create({ data: { orgId: org.id, clientId: cm.id, field: "workspace", value: "VERDALYS" } });
+  const c = { externalId: "v1", startedAt: new Date(), durationSec: 60, status: "connected", connected: true, meetingBooked: false, listName: "x", workspace: "VERDALYS" };
+  await upsertCalls({ orgId: org.id, provider: "webhook" }, [c]);
+  // Le même compte rebranché par le commercial, depuis sa fiche KBB (outil sans choix de listes) :
+  await upsertCalls({ orgId: org.id, provider: "webhook", integrationId: "autre", clientId: kbb.id }, [{ ...c, durationSec: 70 }]);
+  assert.equal((await db.call.findFirst({ where: { orgId: org.id, externalId: "v1" } }))!.clientId, cm.id);
+});
