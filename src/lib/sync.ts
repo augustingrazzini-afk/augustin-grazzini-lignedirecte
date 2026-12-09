@@ -118,14 +118,19 @@ async function fillDetails(integrationId: string, orgId: string, provider: strin
 
 /** Synchronise une intégration puis analyse aussitôt ses nouveaux appels (webhook, première connexion). */
 export async function syncAndAnalyze(integrationId: string, opts: { full?: boolean } = {}) {
-  const r = await syncIntegration(integrationId, opts);
-  if (!r.skipped) {
-    const integ = await db.integration.findUnique({ where: { id: integrationId }, select: { orgId: true } });
-    // Enregistrements sans transcription : on les transcrit (et on récupère ce qui est prêt) avant l'analyse IA.
-    if (integ) await processTranscriptions({ orgId: integ.orgId, waitMs: 45_000 });
+  // L'analyse (et la détection des rendez-vous pris) tourne même si l'outil a refusé la synchro (limite de requêtes) :
+  // elle porte sur les appels déjà reçus.
+  try {
+    const r = await syncIntegration(integrationId, opts);
+    if (!r.skipped) {
+      const integ = await db.integration.findUnique({ where: { id: integrationId }, select: { orgId: true } });
+      // Enregistrements sans transcription : on les transcrit (et on récupère ce qui est prêt) avant l'analyse IA.
+      if (integ) await processTranscriptions({ orgId: integ.orgId, waitMs: 45_000 });
+    }
+    return r;
+  } finally {
     await analyzeOrg(integrationId);
   }
-  return r;
 }
 
 /** Analyse IA des appels en attente de l'organisation propriétaire de l'intégration. Ne lève jamais d'erreur. */
