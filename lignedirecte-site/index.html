@@ -29,7 +29,8 @@
   </script>
 </head>
 <body>
-<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <header class="top">
   <div class="bar">
@@ -56,7 +57,7 @@
       <p class="lead">Nous prenons en charge toute votre prospection téléphonique, <b>du fichier jusqu'au rendez-vous qualifié</b> posé dans l'agenda de vos équipes. Lancé sous 24 à 48 h.</p>
       <div class="ctas">
         <a class="btn btn-dark" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span>Réserver un échange de 30 min</a>
-        <a class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
+        <a data-cur="Appeler" class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
       </div>
       <div class="checks">
         <span><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span>Top 1 % des cold callers</span>
@@ -95,9 +96,10 @@
   </section>
 
   <!-- Qui nous appelons -->
-  <div class="marq" aria-label="Les décideurs que nous appelons : Dirigeants, DAF, DSI, Directeurs des opérations, Directeurs des achats, Supply chain, Directeurs commerciaux, Directeurs généraux, CFO, Directeurs marketing">
+  <div class="giantq" id="giantq" aria-label="Les décideurs que nous appelons : Dirigeants, DAF, DSI, Directeurs des opérations, Directeurs des achats, Supply chain, Directeurs commerciaux, Directeurs généraux, CFO">
     <span class="lab">Nous appelons</span>
-    <div class="track" aria-hidden="true"><div class="run"><span>Dirigeants</span><i></i><span>DAF</span><i></i><span>DSI</span><i></i><span>Directeurs des opérations</span><i></i><span>Directeurs des achats</span><i></i><span>Supply chain</span><i></i><span>Directeurs commerciaux</span><i></i><span>Directeurs généraux</span><i></i><span>CFO</span><i></i><span>Directeurs marketing</span><i></i><span>Dirigeants</span><i></i><span>DAF</span><i></i><span>DSI</span><i></i><span>Directeurs des opérations</span><i></i><span>Directeurs des achats</span><i></i><span>Supply chain</span><i></i><span>Directeurs commerciaux</span><i></i><span>Directeurs généraux</span><i></i><span>CFO</span><i></i><span>Directeurs marketing</span><i></i></div></div>
+    <div class="grow" aria-hidden="true"><div class="run"><span class="">Dirigeants</span><i></i><span class="o">DAF</span><i></i><span class="">DSI</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">CFO</span><i></i><span class="">Dirigeants</span><i></i><span class="o">DAF</span><i></i><span class="">DSI</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">CFO</span><i></i></div></div>
+    <div class="grow rev" aria-hidden="true"><div class="run"><span class="">CFO</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">DSI</span><i></i><span class="o">DAF</span><i></i><span class="">Dirigeants</span><i></i><span class="">CFO</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">DSI</span><i></i><span class="o">DAF</span><i></i><span class="">Dirigeants</span><i></i></div></div>
   </div>
 
   <!-- Le problème -->
@@ -114,6 +116,11 @@
         <article class="card rv d2"><span class="n">03</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg></span></div><h3>Une fenêtre de tir courte</h3><p>Il y a un bon moment pour appeler chaque entreprise. Après, un concurrent est passé avant vous.</p></article>
       </div>
     </div>
+  </section>
+
+  <!-- Manifeste -->
+  <section class="mani" id="mani" aria-label="Un décideur reçoit des dizaines de mails par jour. Il n'en lit presque aucun. Mais quand son téléphone sonne, il décroche. Nous sommes au bout du fil.">
+    <div class="mani-in"><p aria-hidden="true"><span>Un</span> <span>décideur</span> <span>reçoit</span> <span>des</span> <span>dizaines</span> <span>de</span> <span>mails</span> <span>par</span> <span>jour.</span> <span>Il</span> <span>n'en</span> <span>lit</span> <span>presque</span> <span>aucun.</span> <span>Mais</span> <span>quand</span> <span>son</span> <span>téléphone</span> <span>sonne,</span> <span>il</span> <span>décroche.</span> <span class="b">Nous</span> <span class="b">sommes</span> <span class="b">au</span> <span class="b">bout</span> <span class="b">du</span> <span class="b">fil.</span> </p></div>
   </section>
 
   <!-- Pourquoi le téléphone -->
@@ -133,18 +140,23 @@
 
   <!-- Méthode -->
   <section class="block" id="methode" style="padding-top:0">
-    <div class="wrap">
+    <div class="hpin" id="hpin"><div class="hstick">
+      <div class="wrap">
       <div class="head rv">
         <span class="tag"><i></i>Notre méthode</span>
         <h2>Cinq étapes, du fichier jusqu'au rendez-vous.</h2>
       </div>
-      <div class="steps">
+      </div>
+      <div class="steps" id="hsteps">
         <div class="step rv"><span class="n">01</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg></span></div><h3>Ciblage</h3><p>Un fichier construit avec vous, à partir des signaux qui montrent qu'une entreprise a besoin de vous maintenant.</p></div>
         <div class="step rv d1"><span class="n">02</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span></div><h3>Lignes directes</h3><p>Le numéro du décideur, pas celui de l'accueil.</p></div>
         <div class="step rv d2"><span class="n">03</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /> </svg></span></div><h3>Appels</h3><p>Le top 1 % des cold callers au téléphone, depuis la France, avec un discours validé par vous.</p></div>
-        <div class="step on rv d3"><span class="n">04</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></div><h3>RDV qualifiés</h3><p>Posés directement dans l'agenda de vos équipes.</p></div>
+        <div class="step rv d3"><span class="n">04</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></div><h3>RDV qualifiés</h3><p>Posés directement dans l'agenda de vos équipes.</p></div>
         <div class="step rv d4"><span class="n">05</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="18" x2="18" y1="20" y2="10" /> <line x1="12" x2="12" y1="20" y2="4" /> <line x1="6" x2="6" y1="20" y2="14" /> </svg></span></div><h3>Suivi</h3><p>Reporting en direct, brief avant chaque rendez-vous et ajustements.</p></div>
       </div>
+      <div class="wrap"><div class="hbar" aria-hidden="true"><i id="hfill"></i></div></div>
+    </div></div>
+    <div class="wrap">
       <div class="route rv" id="route" aria-hidden="true">
         <svg viewBox="0 0 1000 250" fill="none">
           <path class="detour" d="M128 168 C 240 168, 300 58, 410 58" stroke="#B6C2D2" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/>
@@ -185,13 +197,13 @@
         <p>Chaque objection a sa réponse, et chaque réponse finit par une question ouverte : le prospect parle, nous écoutons, le rendez-vous suit. Retournez les cartes.</p>
       </div>
       <div class="objs">
-        <button class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 1</span><span class="q">« Envoyez-moi plutôt un mail. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien. »</span><em class="aside">(En général, le prospect sourit.)</em><span></span></span></span></button>
-        <button class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 2</span><span class="q">« On a déjà un prestataire. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b> »</span></span></span></button>
-        <button class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 3</span><span class="q">« Pas de budget cette année. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b> »</span></span></span></button>
-        <button class="obj rv d3" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 4</span><span class="q">« Rappelez-moi dans six mois. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b> »</span></span></span></button>
-        <button class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 5</span><span class="q">« Ça ne m'intéresse pas. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b> »</span></span></span></button>
-        <button class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 6</span><span class="q">« Je n'ai pas le temps. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b> »</span></span></span></button>
-        <button class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 7</span><span class="q">« Ce n'est pas moi qui décide. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 1</span><span class="q">« Envoyez-moi plutôt un mail. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien. »</span><em class="aside">(En général, le prospect sourit.)</em><span></span></span></span></button>
+        <button data-cur="Retourner" class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 2</span><span class="q">« On a déjà un prestataire. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 3</span><span class="q">« Pas de budget cette année. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv d3" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 4</span><span class="q">« Rappelez-moi dans six mois. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 5</span><span class="q">« Ça ne m'intéresse pas. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv d1" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 6</span><span class="q">« Je n'ai pas le temps. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b> »</span></span></span></button>
+        <button data-cur="Retourner" class="obj rv d2" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="k">Objection n° 7</span><span class="q">« Ce n'est pas moi qui décide. »</span><span class="hint">Retourner ↻</span></span><span class="b"><span class="k">Ce que nous répondons</span><span class="r">« Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b> »</span></span></span></button>
       </div>
     </div>
   </section>
@@ -227,7 +239,7 @@
   <!-- Suivi : Trustpipe -->
   <section class="block" id="suivi" style="padding-top:0">
     <div class="wrap split">
-      <a class="shot rv" href="https://trustpipe.fr" target="_blank" rel="noopener" aria-label="Ouvrir trustpipe.fr">
+      <a data-cur="Ouvrir" class="shot rv" href="https://trustpipe.fr" target="_blank" rel="noopener" aria-label="Ouvrir trustpipe.fr">
         <div class="chrome"><i></i><i></i><i></i><span>trustpipe.fr</span></div>
         <img src="/img/trustpipe-suivi.jpg" alt="Le lien de suivi Trustpipe : rendez-vous pris, appels passés, taux de décroché, équipe qui appelle" width="1440" height="900" loading="lazy">
       </a>
@@ -341,7 +353,7 @@
         <p>Un échange de 30 minutes sur vos cibles et vos meilleurs clients. Dans la foulée, vous recevez la proposition de mission test, avec les montants.</p>
         <div class="ctas">
           <a class="btn btn-blue" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span>Réserver un créneau</a>
-          <a class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
+          <a data-cur="Appeler" class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
           <a class="btn btn-line" href="mailto:augustingrazzini@lignedirecte.io"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg></span>Écrire un email</a>
         </div>
       </div>
@@ -350,6 +362,7 @@
 </main>
 
 <footer>
+  <div class="wordmark" id="wordmark" aria-hidden="true"><span>Ligne</span><span>Directe</span><i></i></div>
   <div class="wrap">
     <img src="/img/logo.png" alt="LigneDirecte" width="760" height="115">
     <nav aria-label="Liens du pied de page">

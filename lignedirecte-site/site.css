@@ -466,3 +466,75 @@ html { overflow-x: clip; }
   .ag-n { margin: 8px 0 10px; } .ag-n b { font-size: 44px; }
   .agenda ul { grid-auto-rows: min-content; }
 }
+
+/* ================= Codes des sites créatifs ================= */
+/* La ligne : en haut sur petit écran, à gauche avec le point bleu sur grand écran */
+.prog { transform: scaleX(var(--p, 0)); }
+.prog i { display: none; }
+@media (min-width: 1280px) {
+  .prog { inset: 0 auto 0 26px; width: 2px; height: auto; background: var(--line); transform: none; }
+  .prog::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #2D5BFF, #6E8EFF); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
+  .prog i { display: block; position: absolute; left: -5px; top: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px rgba(45,91,255,.18); }
+}
+
+/* Curseur : le point bleu du logo */
+.cur { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.cur.on { opacity: 1; }
+.cur span { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font: 600 12px var(--sans); color: transparent; white-space: nowrap; overflow: hidden; transition: width .3s cubic-bezier(.2,.9,.3,1.2), height .3s cubic-bezier(.2,.9,.3,1.2), margin .3s cubic-bezier(.2,.9,.3,1.2), background .3s, color .2s; }
+.cur.link span { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(45,91,255,.22); }
+.cur.big span { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--blue); color: #fff; box-shadow: 0 16px 40px -12px rgba(45,91,255,.9); }
+html:not(.has-cur) .cur { display: none; }
+
+/* Manifeste : les mots s'allument */
+.mani { height: 230vh; position: relative; }
+.mani-in { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; padding: 0 24px; }
+.mani p { max-width: 1040px; font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 5.2vw, 4.6rem); line-height: 1.08; letter-spacing: -0.035em; text-align: center; text-wrap: balance; }
+.mani p span { color: rgba(10,18,48,.13); transition: color .35s ease; }
+.mani p span.lit { color: var(--ink); }
+.mani p span.b.lit { color: var(--blue); }
+
+/* Méthode : défilement horizontal épinglé */
+.hbar { display: none; }
+@media (min-width: 1021px) and (prefers-reduced-motion: no-preference) {
+  .hpin { height: 320vh; }
+  .hstick { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; }
+  .hstick .head { margin-bottom: 44px; }
+  #hsteps { display: flex; gap: 20px; width: max-content; padding: 0 max(24px, calc((100vw - var(--max)) / 2 + 24px)); will-change: transform; }
+  #hsteps .step { width: min(440px, 34vw); min-height: 330px; padding: 34px 32px; opacity: 1 !important; transform: none !important; transition: background .45s, box-shadow .45s, scale .45s cubic-bezier(.2,.9,.3,1.1); position: relative; overflow: hidden; }
+  #hsteps .step .n { font-size: 15px; }
+  #hsteps .step h3 { font-size: 2rem; letter-spacing: -0.03em; margin-bottom: 12px; }
+  #hsteps .step p { font-size: 17px; }
+  #hsteps .step .ic { width: 56px; height: 56px; border-radius: 16px; margin: 26px 0 30px; } #hsteps .step .ic .ico { width: 26px; height: 26px; }
+  #hsteps .step.on { scale: 1.03; box-shadow: 0 40px 80px -40px rgba(45,91,255,.7); }
+  .hbar { display: block; height: 3px; border-radius: 3px; background: var(--line); margin-top: 44px; overflow: hidden; }
+  .hbar i { display: block; height: 100%; background: linear-gradient(90deg, #2D5BFF, #6E8EFF); transform-origin: 0 50%; transform: scaleX(0); }
+  #methode > .wrap { margin-top: 24px; }
+}
+
+/* Bandeau géant */
+.marq { display: none; }
+.giantq { margin-top: 90px; overflow: hidden; padding: 8px 0 14px; }
+.giantq .lab { display: block; max-width: var(--max); margin: 0 auto 18px; padding: 0 24px; font: 500 12.5px var(--mono); color: var(--blue); }
+.grow { overflow: hidden; }
+.grow .run { display: flex; align-items: center; gap: 34px; width: max-content; will-change: transform; animation: gq 60s linear infinite; }
+.grow.rev .run { animation-direction: reverse; }
+@keyframes gq { to { transform: translateX(-50%); } }
+.grow .run span { font-family: var(--display); font-weight: 500; font-size: clamp(54px, 8.6vw, 128px); line-height: 1.08; letter-spacing: -0.04em; color: var(--ink); white-space: nowrap; }
+.grow .run span.o { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.grow .run i { width: clamp(14px, 1.6vw, 22px); height: clamp(14px, 1.6vw, 22px); border-radius: 50%; background: var(--blue); flex: none; }
+
+/* Titres dévoilés derrière un masque */
+.rvh { clip-path: inset(0 0 100% 0); transform: translateY(.45em); transition: clip-path .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.rvh.in { clip-path: inset(-10% -5% -15% -5%); transform: none; }
+
+/* Pied de page : le nom en géant */
+.wordmark { max-width: 1400px; margin: 0 auto 40px; padding: 0 24px; display: flex; align-items: baseline; justify-content: center; font-family: var(--display); font-size: clamp(56px, 16.5vw, 250px); line-height: .9; letter-spacing: -0.055em; color: var(--ink); user-select: none; }
+.wordmark span:first-child { font-weight: 300; }
+.wordmark span:nth-child(2) { font-weight: 700; }
+.wordmark i { width: .16em; height: .16em; border-radius: 50%; background: var(--blue); margin-left: .05em; flex: none; }
+footer { padding-top: 70px; overflow: hidden; }
+
+@media (max-width: 640px) { .mani { height: 200vh; } .giantq { margin-top: 56px; } .giantq .lab { padding: 0 16px; } .wordmark { padding: 0 12px; margin-bottom: 28px; } }
+@media (prefers-reduced-motion: reduce) { .rvh { clip-path: none; transform: none; } .mani { height: auto; padding: 80px 0; } .mani-in { position: static; height: auto; } .grow .run { animation: none; } }
+.giantq.js .run { animation: none; }
+body { overflow-x: clip; }

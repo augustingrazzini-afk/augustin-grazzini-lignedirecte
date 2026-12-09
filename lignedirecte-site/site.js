@@ -5,12 +5,78 @@
   var y = $("y"); if (y) y.textContent = new Date().getFullYear();
 
   // Barre de progression de lecture : « la ligne » en haut de page.
-  var prog = $("prog");
+  var prog = $("prog"), fx = [];
   function onScroll() {
-    var max = document.documentElement.scrollHeight - innerHeight;
-    if (prog) prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+    var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    if (prog) prog.style.setProperty("--p", p);
+    for (var q = 0; q < fx.length; q++) fx[q]();
   }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function prg(el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); }
+
+  // Manifeste : les mots s'allument un à un pendant qu'on descend.
+  var mani = $("mani");
+  if (mani) {
+    var ws = mani.querySelectorAll("p span");
+    if (reduce) ws.forEach(function (w) { w.classList.add("lit"); });
+    else fx.push(function () {
+      var r = mani.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / Math.max(1, r.height - innerHeight * .55))), n = Math.round(p * ws.length);
+      for (var k = 0; k < ws.length; k++) ws[k].classList.toggle("lit", k < n);
+    });
+  }
+
+  // Méthode : la section se fige et les cinq étapes défilent à l'horizontale.
+  var hpin = $("hpin"), hsteps = $("hsteps"), hfill = $("hfill");
+  if (hpin && hsteps) {
+    var cards = hsteps.children;
+    fx.push(function () {
+      if (innerWidth < 1021 || reduce) { hsteps.style.transform = ""; return; }
+      var p = prg(hpin), shift = Math.max(0, hsteps.scrollWidth - innerWidth);
+      hsteps.style.transform = "translate3d(" + (-p * shift) + "px,0,0)";
+      if (hfill) hfill.style.transform = "scaleX(" + p + ")";
+      var act = Math.min(cards.length - 1, Math.floor(p * cards.length * .999));
+      for (var k = 0; k < cards.length; k++) cards[k].classList.toggle("on", k === act);
+    });
+    if (innerWidth < 1021 || reduce) cards[3].classList.add("on");
+  }
+
+  // Bandeau géant : deux lignes en sens opposés, qui accélèrent avec le défilement.
+  var gq = $("giantq");
+  if (gq && !reduce) {
+    gq.classList.add("js");
+    var runs = gq.querySelectorAll(".run"), off = 0, lastY = scrollY, vel = 0;
+    (function loop() {
+      var dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .1; off += .6 + Math.abs(vel) * .5;
+      for (var k = 0; k < runs.length; k++) { var half = runs[k].scrollWidth / 2, x = off * (k ? .8 : 1) % half; runs[k].style.transform = "translate3d(" + (k ? x - half : -x) + "px,0,0) skewX(" + Math.max(-8, Math.min(8, vel * (k ? .25 : -.25))) + "deg)"; }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Titres : chaque titre se dévoile en montant derrière un masque.
+  document.querySelectorAll("section h2, .wordmark").forEach(function (t) { t.classList.add("rvh"); });
+
+  // Curseur : le point bleu du logo suit la souris et annonce l'action.
+  var dot = $("cur");
+  if (dot && fine && !reduce) {
+    document.documentElement.classList.add("has-dot");
+    var cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, lab = dot.firstChild;
+    addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; dot.classList.add("on"); });
+    document.addEventListener("pointerleave", function () { dot.classList.remove("on"); });
+    document.addEventListener("pointerover", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-dot], a, button, summary") : null;
+      dot.classList.toggle("big", !!(t && t.hasAttribute("data-dot"))); dot.classList.toggle("link", !!(t && !t.hasAttribute("data-dot")));
+      lab.textContent = t && t.hasAttribute("data-dot") ? t.getAttribute("data-dot") : "";
+    });
+    (function follow() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; dot.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"; requestAnimationFrame(follow); })();
+    // Boutons aimantés
+    document.querySelectorAll(".hero .btn, .final .btn, .top .btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * .22 + "px," + (e.clientY - r.top - r.height / 2) * .3 + "px)"; });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+  onScroll();
 
   // Cartes d'objections à retourner.
   document.querySelectorAll(".obj").forEach(function (b) {
@@ -48,7 +114,7 @@
   }
 
   // Apparitions au défilement.
-  var els = document.querySelectorAll(".rv, [data-count]");
+  var els = document.querySelectorAll(".rv, .rvh, [data-count]");
   if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); }
   else {
     var io = new IntersectionObserver(function (entries) {
