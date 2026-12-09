@@ -162,21 +162,25 @@
       <div class="wrap"><div class="hbar" aria-hidden="true"><i id="hfill"></i></div></div>
     </div></div>
     <div class="wrap">
-      <div class="route rv" id="route" aria-hidden="true">
-        <svg viewBox="0 0 1000 250" fill="none">
-          <path class="detour" d="M128 168 C 240 168, 300 58, 410 58" stroke="#B6C2D2" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/>
-          <g class="std"><rect x="410" y="30" width="190" height="56" rx="16" fill="#fff" stroke="#E1E7EE" stroke-width="1.5"/><text x="505" y="54" text-anchor="middle" class="t1">Le standard</text><text x="505" y="73" text-anchor="middle" class="t2">« Il est en réunion »</text>
-            <circle cx="622" cy="58" r="13" fill="#FEE4E2"/><path d="M617 53l10 10M627 53l-10 10" stroke="#D92D20" stroke-width="2.4" stroke-linecap="round"/></g>
-          <path class="direct-bg" d="M128 178 H 872" stroke="#DCE5FF" stroke-width="6" stroke-linecap="round"/>
-          <path class="direct" d="M128 178 H 872" stroke="#2D5BFF" stroke-width="6" stroke-linecap="round"/>
-          <circle class="pulse" r="9" fill="#2D5BFF"><animateMotion dur="2.6s" repeatCount="indefinite" path="M128 178 H 872"/></circle>
-          <g class="pill"><rect x="428" y="196" width="144" height="34" rx="17" fill="#2D5BFF"/><text x="500" y="218" text-anchor="middle" class="t3">La ligne directe</text></g>
-          <circle cx="90" cy="178" r="40" fill="#0B1426"/><image href="/img/mark-blanc.png" x="64" y="152" width="52" height="52"/>
-          <text x="90" y="244" text-anchor="middle" class="t1">Nous</text>
-          <circle cx="910" cy="178" r="40" fill="#2D5BFF"/><path d="M896 186v-2a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v2M910 170a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" transform="translate(0 6)" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="910" y="244" text-anchor="middle" class="t1">Le décideur</text>
-          <g class="won"><rect x="826" y="92" width="168" height="36" rx="18" fill="#12B76A"/><text x="910" y="115" text-anchor="middle" class="t3">Rendez-vous posé</text></g>
-        </svg>
+      <div class="lanes rv" id="route" aria-label="Par le standard, l'appel est arrêté à chaque barrage et le message n'arrive jamais. Par la ligne directe, nous joignons le décideur et le rendez-vous est posé.">
+        <div class="lane no" aria-hidden="true">
+          <div class="lk"><span>Trajet 1</span><b>Par le standard</b></div>
+          <div class="rail">
+            <span class="node"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span>
+            <div class="track"><i class="gate g1"><b>Accueil</b></i><i class="gate g2"><b>Assistante</b></i><i class="gate g3"><b>« En réunion »</b></i><em class="ball"></em></div>
+            <span class="node end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          </div>
+          <div class="res"><b>Bloqué.</b><span>Le message n'arrive jamais.</span></div>
+        </div>
+        <div class="lane yes" aria-hidden="true">
+          <div class="lk"><span>Trajet 2</span><b>Par la ligne directe</b></div>
+          <div class="rail">
+            <span class="node"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span>
+            <div class="track"><em class="ball"></em></div>
+            <span class="node end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          </div>
+          <div class="res"><b>Rendez-vous posé.</b><span>Le décideur décroche lui-même.</span></div>
+        </div>
       </div>
       <div class="versus">
         <div class="card no rv"><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /> <line x1="22" x2="2" y1="2" y2="22" /> </svg></span></div><h3>Sans ligne directe</h3><ul>
