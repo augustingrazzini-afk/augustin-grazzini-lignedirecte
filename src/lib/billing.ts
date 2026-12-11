@@ -19,7 +19,7 @@ export const PAID_PLANS = ["starter", "agency", "premium"] as const;
  * Rythmes de paiement : au mois, au trimestre (environ 10 % de moins) ou à l'année (2 mois offerts).
  * `PLAN_PRICES` donne le montant HT prélevé à chaque échéance, par utilisateur.
  */
-export const PERIODS = { month: { label: "Mensuel", months: 1, each: "par mois", note: "" }, quarter: { label: "Trimestriel", months: 3, each: "par trimestre", note: "environ 10 % de moins" }, year: { label: "Annuel", months: 12, each: "par an", note: "2 mois offerts" } } as const;
+export const PERIODS = { month: { label: "Mensuel", months: 1, each: "par mois", note: "" }, quarter: { label: "Trimestriel", months: 3, each: "par trimestre", note: "−10 %" }, year: { label: "Annuel", months: 12, each: "par an", note: "2 mois offerts" } } as const;
 export type Period = keyof typeof PERIODS;
 export const PERIOD_IDS = ["month", "quarter", "year"] as const;
 export const PLAN_PRICES: Record<"starter" | "agency" | "premium", Record<Period, number>> = {

@@ -180,7 +180,7 @@
 .st-pr .best { background: var(--o); color: var(--ink); }
 .st-pr h3 { font-family: var(--disp); font-weight: 700; font-size: 22px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }
 .st-pr h3 small { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; border: 1px solid currentColor; padding: 4px 8px; }
-.st-amt { font-family: var(--disp); font-weight: 900; font-size: clamp(40px, 3.6vw, 56px); letter-spacing: -.05em; margin: 22px 0 4px; white-space: nowrap; line-height: 1; }
+.st-amt { font-family: var(--disp); font-weight: 900; font-size: clamp(38px, 3.3vw, 52px); letter-spacing: -.05em; margin: 22px 0 4px; white-space: nowrap; line-height: 1; }
 .st-amt span { display: block; margin-top: 10px; font-size: 13px; font-weight: 500; letter-spacing: 0; }
 .st-pr ul { list-style: none; margin: 24px 0 28px; padding: 0; font-size: 16px; flex: 1; }
 .st-pr li { padding: 10px 0; border-bottom: 1px solid rgba(128, 120, 110, .3); display: flex; justify-content: space-between; gap: 12px; }
@@ -456,11 +456,18 @@
 .st-br.st-sub small { font-size: 12px; }
 .st-br.st-sub .st-rdvn { font-size: 18px; }
 .st-logo .tp-tm { font-size: .5em; font-weight: 700; margin-left: -8px; line-height: 1; font-family: Inter, Arial, sans-serif; align-self: center; position: relative; top: -.6em; }
-.st-period { display: inline-flex; flex-wrap: wrap; margin-top: 28px; border: 1px solid var(--line2); }
-.st-period button { padding: 12px 18px; font-family: var(--mono, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: inherit; border: 0; cursor: pointer; }
+.st-period { display: inline-grid; grid-template-columns: repeat(3, auto); margin-top: 28px; border: 1px solid var(--line2); }
+.st-period button { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; font-family: var(--mono, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: inherit; border: 0; cursor: pointer; white-space: nowrap; }
 .st-period button + button { border-left: 1px solid var(--line2); }
 .st-period button[aria-pressed="true"] { background: var(--o); color: var(--ink); font-weight: 700; }
-.st-period small { font-size: 10px; opacity: .8; }
+.st-period small { font-size: 10px; letter-spacing: .04em; text-transform: none; font-weight: 700; padding: 3px 7px; border-radius: 99px; background: var(--o); color: var(--ink); }
+.st-period button[aria-pressed="true"] small { background: var(--ink); color: var(--o); }
+.st-unit { font-size: 14px; line-height: 1.4; margin-top: 8px; }
+.st-unit em { display: block; font-style: normal; opacity: .7; font-size: 13px; }
+@media (max-width: 640px) {
+  .st-period { display: grid; width: 100%; }
+  .st-period button { flex-direction: column; gap: 6px; padding: 12px 6px; }
+}
 .st-period + .st-pr { margin-top: 16px; }
 
 /* Téléphone : orange franc, aucune teinte rouge (comme dans l'application) */
@@ -470,6 +477,6 @@
 
 .studio .st-seats { margin: 0 0 22px; }
 .studio .st-seats span { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
-.studio .st-seat-total { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--o); margin: -6px 0 14px; }
+.studio .st-seat-total { font-size: 14px; color: var(--o); margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(128,120,110,.3); }
 .studio .st-pr .best .st-seat-total { color: var(--ink); }
 .studio .st-seats { margin: 14px 0 22px; display: flex; }

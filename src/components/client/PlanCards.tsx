@@ -10,7 +10,7 @@ export function PeriodToggle({ value, onChange, className = "seg" }: { value: Pe
     <div className={`${className} period-toggle`} role="group" aria-label="Rythme de paiement">
       {PERIOD_IDS.map((p) => (
         <button key={p} type="button" aria-pressed={p === value} aria-current={p === value ? "true" : undefined} onClick={() => onChange(p)}>
-          {PERIODS[p].label}{PERIODS[p].note && <small> · {PERIODS[p].note}</small>}
+          <span>{PERIODS[p].label}</span>{PERIODS[p].note && <small>{PERIODS[p].note}</small>}
         </button>
       ))}
     </div>
@@ -33,7 +33,7 @@ const total = (id: "starter" | "agency" | "premium", period: Period, seats: numb
 
 /** Ce qui est prélevé à chaque échéance, en clair. */
 export const billedLine = (id: Card["id"], period: Period) =>
-  period === "month" ? "HT par utilisateur / mois" : `HT par utilisateur / mois · soit ${euros(PLAN_PRICES[id][period])} € HT ${PERIODS[period].each}`;
+  period === "month" ? "HT par utilisateur et par mois" : `HT par utilisateur et ${PERIODS[period].each}, soit ${euros(perMonth(id, period))} € par mois`;
 
 /** Les 3 formules à la souscription, avec le choix du rythme de paiement. Essentiel est mise en avant. */
 export function PlanCards({ cards, canBuy, checkout, seats: initial = 1 }: { cards: Card[]; canBuy: boolean; checkout: boolean; seats?: number }) {
@@ -50,7 +50,7 @@ export function PlanCards({ cards, canBuy, checkout, seats: initial = 1 }: { car
               {link ? Array.from(new URL(link).searchParams).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)
                 : <><input type="hidden" name="action" value="checkout" /><input type="hidden" name="plan" value={c.id} /></>}
               <div className="plan-top"><h2>{c.name}</h2><span className={`pill${best ? " win" : " mute"}`}>{c.tag}</span></div>
-              <div className="amt" style={{ whiteSpace: "nowrap" }}>{euros(perMonth(c.id, period))} €</div>
+              <div className="amt" style={{ whiteSpace: "nowrap" }}>{euros(PLAN_PRICES[c.id][period])} €</div>
               <div className="muted small" style={{ margin: "-4px 0 4px" }}>{billedLine(c.id, period)}</div>
               <div className="seat-total">{seats} {seats > 1 ? "utilisateurs" : "utilisateur"} : <b>{total(c.id, period, seats)} € HT</b> {PERIODS[period].each}</div>
               <ul>
@@ -79,8 +79,9 @@ export function SitePrices({ cards, start }: { cards: Omit<Card, "links">[]; sta
         {cards.map((c) => (
           <div key={c.id} className={c.id === "agency" ? "best" : c.id === "starter" ? "low" : ""}>
             <h3>{c.name}<small>{c.tag.toUpperCase()}</small></h3>
-            <div className="st-amt">{euros(perMonth(c.id, period))}€<span>{period === "month" ? "HT PAR UTILISATEUR / MOIS" : `HT PAR UTILISATEUR / MOIS · ${euros(PLAN_PRICES[c.id][period])} € HT ${PERIODS[period].each.toUpperCase()}`}</span></div>
-            <div className="st-seat-total">{seats} {seats > 1 ? "UTILISATEURS" : "UTILISATEUR"} : {total(c.id, period, seats)} € HT {PERIODS[period].each.toUpperCase()}</div>
+            <div className="st-amt">{euros(PLAN_PRICES[c.id][period])}€</div>
+            <div className="st-unit">HT par utilisateur et {PERIODS[period].each}{period !== "month" && <em>soit {euros(perMonth(c.id, period))} € par mois</em>}</div>
+            <div className="st-seat-total">{seats} {seats > 1 ? "utilisateurs" : "utilisateur"} : <b>{total(c.id, period, seats)} € HT</b> {PERIODS[period].each}</div>
             <ul>
               {c.yes.map((t) => <li key={t}>{t}</li>)}
               {c.no.map((t) => <li key={t} className="no">{t}</li>)}
