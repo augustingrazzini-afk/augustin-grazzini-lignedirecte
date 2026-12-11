@@ -72,12 +72,12 @@ test("classement : par rendez-vous, « Non attribués » toujours en dernier, ta
 test("formules : limites de commerciaux et fonctions IA", () => {
   const { maxClients, hasPremium, hasAi, PAID_PLANS, PLANS } = billing;
   assert.deepEqual([...PAID_PLANS], ["starter", "agency", "premium"]);
-  assert.deepEqual(PAID_PLANS.map((p) => PLANS[p].price), [29.99, 79.99, 139.99]);
-  // Prix fixe par formule : le nombre de commerciaux dépend de la formule, pas d'une quantité payée.
-  assert.equal(maxClients({ plan: "starter", seats: 1 }), 2, "Découverte : 2 commerciaux");
-  assert.equal(maxClients({ plan: "agency", seats: 1 }), 10, "Essentiel : 10 commerciaux");
-  assert.equal(maxClients({ plan: "agency", seats: 50 }), 10);
-  assert.equal(maxClients({ plan: "premium", seats: 1 }), Infinity, "Premium : commerciaux illimités");
+  assert.deepEqual(PAID_PLANS.map((p) => PLANS[p].price), [24.99, 49.99, 94.99]);
+  // Prix par utilisateur : autant de commerciaux que d'utilisateurs payés ; accès offert ou manuel : sans limite.
+  assert.equal(maxClients({ plan: "starter", seats: 1, stripeSubscriptionId: "sub_x" }), 1);
+  assert.equal(maxClients({ plan: "agency", seats: 7, stripeSubscriptionId: "sub_x" }), 7);
+  assert.equal(maxClients({ plan: "premium", seats: 30, stripeSubscriptionId: "sub_x" }), 30);
+  assert.equal(maxClients({ plan: "agency", seats: 1, stripeSubscriptionId: "offert_x" }), Infinity, "accès offert : sans limite");
   assert.equal(maxClients({ plan: "solo", seats: 1 }), 3, "anciennes formules conservées");
   assert.deepEqual(["starter", "agency", "premium", "trial", "solo"].map((p) => [hasAi({ plan: p }), hasPremium({ plan: p })]),
     [[false, false], [true, false], [true, true], [true, true], [true, true]]);
@@ -88,6 +88,7 @@ test("Stripe : chaque prix retrouve sa formule", () => {
   assert.equal(planForPrice(price("trustpipe_decouverte_mensuel_eur")), "starter");
   assert.equal(planForPrice(price("trustpipe_equipe_mensuel_eur")), "agency");
   assert.equal(planForPrice(price("trustpipe_premium_mensuel_eur")), "premium");
+  assert.equal(planForPrice(price("trustpipe_essentiel_utilisateur_mensuel_eur")), "agency", "nouveau prix par utilisateur");
   assert.equal(planForPrice(price(null, "premium")), "premium");
   assert.equal(planForPrice(price(null)), null);
 });
@@ -134,12 +135,12 @@ test("webhook Stripe (liens de paiement) : la formule payée est activée", asyn
     assert.equal(r1.status, 200);
     let o = await db.organization.findUniqueOrThrow({ where: { id: o2.id } });
     assert.deepEqual([o.plan, o.subscriptionStatus, o.stripeSubscriptionId], ["starter", "active", `sub_${tag}`], "formule activée après paiement");
-    assert.equal(billing.maxClients(o), 2, "Découverte : 2 commerciaux (prix fixe, la quantité ne compte plus)");
+    assert.equal(billing.maxClients(o), o.seats, "Découverte : autant de commerciaux que d'utilisateurs payés");
     // Passage en Premium depuis le portail Stripe.
     await send({ id: "evt_2", object: "event", type: "customer.subscription.updated", data: { object: { object: "subscription", id: `sub_${tag}`, customer: `cus_${tag}`, status: "active", cancel_at_period_end: false, cancel_at: null, items: { data: [{ quantity: 3, price: { id: "price_p", lookup_key: "trustpipe_premium_mensuel_eur", metadata: {} } }] } } } });
     o = await db.organization.findUniqueOrThrow({ where: { id: o2.id } });
     assert.deepEqual([o.plan, o.subscriptionStatus], ["premium", "active"]);
-    assert.equal(billing.maxClients(o), Infinity, "Premium : commerciaux illimités");
+    assert.equal(billing.maxClients(o), 3, "Premium : 3 utilisateurs payés dans le portail = 3 commerciaux");
   } finally {
     await db.organization.delete({ where: { id: o2.id } });
   }

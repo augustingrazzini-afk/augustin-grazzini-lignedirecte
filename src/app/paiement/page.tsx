@@ -39,8 +39,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           <div className="banner">Le propriétaire de l&apos;espace « {org.name} » doit choisir la formule. Revenez ensuite sur cette page.</div>
         ) : (
 <div style={{ marginTop: 22 }}>
-            <PlanPicker email={u.email} orgId={org.id} />
-            <p className="muted small" style={{ marginTop: 14 }}>Prix fixe par mois pour toute votre équipe : 2 commerciaux en Découverte, 10 en Essentiel, illimités en Premium. Vous changez de formule quand vous voulez.</p>
+            <PlanPicker email={u.email} orgId={org.id} seats={await db.client.count({ where: { orgId: org.id, archivedAt: null } })} />
+            <p className="muted small" style={{ marginTop: 14 }}>Prix par utilisateur (chaque commercial suivi). Sur la page de paiement, indiquez combien de commerciaux vous suivez ; vous en ajoutez ou en retirez quand vous voulez, et changez de formule à tout moment.</p>
           </div>
         )}
         <p className="muted small" style={{ marginTop: 18 }}>🔒 Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte. <Link href="/cgv">Conditions générales</Link></p>

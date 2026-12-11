@@ -1,7 +1,7 @@
 import { Btn } from "@/components/client/Btn";
 import { requireOrgScope } from "@/lib/access";
 import { db } from "@/lib/db";
-import { PAID_PLANS, PERIODS, PLANS, PLAN_CAP, PLAN_FEATURES, PLAN_PRICES, isPeriod, type Period, type PlanId, euros } from "@/lib/billing";
+import { PAID_PLANS, PERIODS, PLANS, PLAN_FEATURES, PLAN_PRICES, isPeriod, type Period, type PlanId, euros } from "@/lib/billing";
 import { paymentLink, portalLink, stripe, stripeEnabled } from "@/lib/stripe";
 import { currentUser, orgOf } from "@/lib/session";
 import { PlanPicker } from "@/components/PlanPicker";
@@ -45,7 +45,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
   const trialEnd = org.trialEndsAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
   // Montant de chaque échéance, selon le rythme choisi (mensuel, trimestriel, annuel).
   const period: Period = isPeriod(org.billingPeriod) ? org.billingPeriod : "month";
-  const due = org.plan in PLAN_PRICES ? PLAN_PRICES[org.plan as keyof typeof PLAN_PRICES][period] : plan.price;
+  // Prix par utilisateur × nombre d'utilisateurs de l'abonnement.
+  const unit = org.plan in PLAN_PRICES ? PLAN_PRICES[org.plan as keyof typeof PLAN_PRICES][period] : plan.price;
+  const seatsPaid = Math.max(1, org.seats);
+  const due = Math.round(unit * seatsPaid * 100) / 100;
   const statusLine = offered ? "Accès offert"
     : org.subscriptionStatus === "trialing" ? `Essai jusqu'au ${trialEnd}${subId.startsWith("sub_") ? ` · premier prélèvement de ${euros(due)} € HT le ${trialEnd}` : ""}`
     : org.subscriptionStatus === "active" ? `Actif · ${euros(due)} € HT ${PERIODS[period].each}${period === "month" ? ", sans engagement" : ""}`
@@ -72,7 +75,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
           <div className="head"><div><h2>Votre formule : {plan.name}</h2><p className="sub">{statusLine}</p></div>{!offered && <span className="pill win">{STATUS[org.subscriptionStatus] || org.subscriptionStatus}</span>}</div>
           <ul className="muted" style={{ margin: "4px 0 16px", paddingLeft: 20, lineHeight: 1.7 }}>
             {(org.plan in PLAN_FEATURES ? PLAN_FEATURES[org.plan as keyof typeof PLAN_FEATURES].yes : features()).map((f) => <li key={f}>{f}</li>)}
-            {["starter", "agency", "premium"].includes(org.plan) && <li>Prix fixe : <b>{euros(due)} € HT {PERIODS[period].each}</b>, {Number.isFinite(plan.maxClients) ? `jusqu'à ${plan.maxClients} commerciaux` : "commerciaux illimités"}. {Number.isFinite(plan.maxClients) ? <>Pour en suivre plus, <a href="#changer">changez de formule</a> ci-dessous.</> : null}</li>}
+            {["starter", "agency", "premium"].includes(org.plan) && !offered && <li id="utilisateurs"><b>{seatsPaid} {seatsPaid > 1 ? "utilisateurs" : "utilisateur"} × {euros(unit)} € = {euros(due)} € HT {PERIODS[period].each}</b>. Vous suivez {repCount} {repCount > 1 ? "commerciaux" : "commercial"}. Pour en ajouter ou en retirer : « Gérer mon abonnement », puis changez la quantité.</li>}
           </ul>
           {owner && !offered && (links ? (
             org.cancelRequestedAt ? <>
@@ -104,17 +107,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
           <p className="sub">Passez à l&apos;une des deux autres formules quand vous voulez, sans engagement. Vous suivez actuellement {repCount} {repCount > 1 ? "commerciaux" : "commercial"}.</p>
           <div className="grid g-3e plans" style={{ marginTop: 12 }}>
             {PAID_PLANS.map((id, i) => {
-              const p = PLANS[id], cur = id === org.plan, up = i > order, cap = PLAN_CAP[id], tooSmall = repCount > cap;
+              const p = PLANS[id], cur = id === org.plan, up = i > order;
               // Abonnement Stripe en cours : le changement se fait dans l'espace Stripe. Accès offert : on souscrit la formule choisie.
               const href = !cur ? (offered || !portal ? paymentLink(id, me?.email || "", org.id) : portal) : null;
               return (
                 <div key={id} className={`card price${cur ? " lp-best" : ""}`}>
                   <div className="plan-top"><h2>{p.name}</h2>{cur && <span className="pill win">Votre formule</span>}</div>
                   <div className="amt" style={{ whiteSpace: "nowrap", fontSize: 30 }}>{euros(p.price)} €</div>
-                  <div className="muted small" style={{ margin: "-4px 0 8px" }}>HT / mois (moins cher au trimestre et à l&apos;année) · {Number.isFinite(cap) ? `jusqu'à ${cap} commerciaux` : "commerciaux illimités"}</div>
+                  <div className="muted small" style={{ margin: "-4px 0 8px" }}>HT par utilisateur / mois (moins cher au trimestre et à l&apos;année)</div>
                   <ul>{PLAN_FEATURES[id].yes.slice(1, 5).map((t) => <li key={t}>{t}</li>)}</ul>
                   {/* Les deux autres formules sont toujours proposées, au-dessus comme en dessous. */}
-                  {!cur && tooSmall && <p className="muted small" style={{ margin: "0 0 8px" }}>Cette formule suit {cap} commerciaux : vous en suivez {repCount}, vous ne pourrez plus en ajouter tant que vous serez au-dessus.</p>}
                   {cur ? <span className="muted small">C&apos;est votre formule actuelle.</span>
                     : href ? <a className={`btn${up ? " primary" : ""}`} href={href} target="_blank" rel="noopener noreferrer">{up ? `Passer en ${p.name} ↑` : `Passer en ${p.name} ↓`}</a>
                     : stripeEnabled() ? <form action="/api/billing" method="post"><input type="hidden" name="action" value="checkout" /><input type="hidden" name="plan" value={id} /><button className={`btn${up ? " primary" : ""}`}>{up ? `Passer en ${p.name} ↑` : `Passer en ${p.name} ↓`}</button></form>
@@ -127,7 +129,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
         </div>
       )}
 
-      {!subscribed && <PlanPicker email={me?.email || ""} orgId={org.id} canBuy={owner} />}
+      {!subscribed && <PlanPicker email={me?.email || ""} orgId={org.id} canBuy={owner} seats={repCount} />}
       {!subscribed && <p className="muted small mt">🔒 Paiement sécurisé par Stripe, sans engagement : résiliable à tout moment depuis cette page.</p>}
       {!owner && <p className="muted small mt">Seul le propriétaire de l&apos;espace peut gérer l&apos;abonnement.</p>}
     </>

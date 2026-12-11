@@ -1141,3 +1141,11 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 /* Cases à cocher des listes : la case à gauche du nom, pas au-dessus (les formulaires empilent leurs champs par défaut) */
 .form .pick-groups label, .pick-groups label { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; font-weight: 400; }
 .form .pick-groups label > span { display: block; }
+
+/* Prix par utilisateur : choix du nombre d'utilisateurs et total */
+.seat-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.seat-pick span { margin-right: 4px; }
+.seat-pick button { width: 32px; height: 32px; border: 1px solid var(--stroke-2, #D3C6B1); border-radius: 8px; background: var(--surface, #F8F1E5); font-size: 18px; line-height: 1; cursor: pointer; color: var(--ink); }
+.seat-pick input { width: 58px; height: 32px; text-align: center; border: 1px solid var(--stroke-2, #D3C6B1); border-radius: 8px; font: inherit; font-weight: 700; color: var(--ink); background: #fff; -moz-appearance: textfield; }
+.seat-pick input::-webkit-outer-spin-button, .seat-pick input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.seat-total { font-size: 13px; margin: 0 0 10px; color: var(--ink); }

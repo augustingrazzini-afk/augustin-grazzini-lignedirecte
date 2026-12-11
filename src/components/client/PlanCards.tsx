@@ -17,16 +17,31 @@ export function PeriodToggle({ value, onChange, className = "seg" }: { value: Pe
   );
 }
 
+/** Choix du nombre d'utilisateurs (commerciaux suivis), avec + et −. */
+export function SeatPicker({ value, onChange, className = "" }: { value: number; onChange: (n: number) => void; className?: string }) {
+  const set = (n: number) => onChange(Math.min(500, Math.max(1, Math.round(n) || 1)));
+  return (
+    <div className={`seat-pick ${className}`}>
+      <span>Nombre d&apos;utilisateurs</span>
+      <button type="button" aria-label="Un utilisateur de moins" onClick={() => set(value - 1)}>−</button>
+      <input type="number" min={1} max={500} value={value} onChange={(e) => set(Number(e.target.value))} aria-label="Nombre d'utilisateurs" />
+      <button type="button" aria-label="Un utilisateur de plus" onClick={() => set(value + 1)}>+</button>
+    </div>
+  );
+}
+const total = (id: "starter" | "agency" | "premium", period: Period, seats: number) => euros(Math.round(PLAN_PRICES[id][period] * seats * 100) / 100);
+
 /** Ce qui est prélevé à chaque échéance, en clair. */
 export const billedLine = (id: Card["id"], period: Period) =>
-  period === "month" ? "HT / mois, pour toute votre équipe" : `HT / mois · soit ${euros(PLAN_PRICES[id][period])} € HT ${PERIODS[period].each}`;
+  period === "month" ? "HT par utilisateur / mois" : `HT par utilisateur / mois · soit ${euros(PLAN_PRICES[id][period])} € HT ${PERIODS[period].each}`;
 
 /** Les 3 formules à la souscription, avec le choix du rythme de paiement. Essentiel est mise en avant. */
-export function PlanCards({ cards, canBuy, checkout }: { cards: Card[]; canBuy: boolean; checkout: boolean }) {
+export function PlanCards({ cards, canBuy, checkout, seats: initial = 1 }: { cards: Card[]; canBuy: boolean; checkout: boolean; seats?: number }) {
   const [period, setPeriod] = useState<Period>("month");
+  const [seats, setSeats] = useState(Math.max(1, initial));
   return (
     <>
-      <div style={{ display: "flex", justifyContent: "center", margin: "0 0 16px" }}><PeriodToggle value={period} onChange={setPeriod} /></div>
+      <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", margin: "0 0 16px" }}><PeriodToggle value={period} onChange={setPeriod} /><SeatPicker value={seats} onChange={setSeats} /></div>
       <div className="grid g-3e plans">
         {cards.map((c) => {
           const best = c.id === "agency", link = c.links[period];
@@ -36,12 +51,14 @@ export function PlanCards({ cards, canBuy, checkout }: { cards: Card[]; canBuy: 
                 : <><input type="hidden" name="action" value="checkout" /><input type="hidden" name="plan" value={c.id} /></>}
               <div className="plan-top"><h2>{c.name}</h2><span className={`pill${best ? " win" : " mute"}`}>{c.tag}</span></div>
               <div className="amt" style={{ whiteSpace: "nowrap" }}>{euros(perMonth(c.id, period))} €</div>
-              <div className="muted small" style={{ margin: "-4px 0 10px" }}>{billedLine(c.id, period)}</div>
+              <div className="muted small" style={{ margin: "-4px 0 4px" }}>{billedLine(c.id, period)}</div>
+              <div className="seat-total">{seats} {seats > 1 ? "utilisateurs" : "utilisateur"} : <b>{total(c.id, period, seats)} € HT</b> {PERIODS[period].each}</div>
               <ul>
                 {c.yes.map((t) => <li key={t}>{t}</li>)}
                 {c.no.map((t) => <li key={t} className="plan-no">{t}</li>)}
               </ul>
               {canBuy && <button className={`btn${best ? " primary" : ""}`} disabled={!link && !checkout}>Essayer {c.name} 7 jours</button>}
+              {canBuy && link && <p className="muted small" style={{ margin: "8px 0 0" }}>Indiquez {seats} {seats > 1 ? "utilisateurs" : "utilisateur"} sur la page de paiement (modifiable ensuite).</p>}
             </form>
           );
         })}
@@ -53,14 +70,17 @@ export function PlanCards({ cards, canBuy, checkout }: { cards: Card[]; canBuy: 
 /** Grille des tarifs du site public, avec le même choix de rythme. */
 export function SitePrices({ cards, start }: { cards: Omit<Card, "links">[]; start: string }) {
   const [period, setPeriod] = useState<Period>("month");
+  const [seats, setSeats] = useState(3);
   return (
     <>
       <PeriodToggle value={period} onChange={setPeriod} className="st-period" />
+      <SeatPicker value={seats} onChange={setSeats} className="st-seats" />
       <div className="st-pr">
         {cards.map((c) => (
           <div key={c.id} className={c.id === "agency" ? "best" : c.id === "starter" ? "low" : ""}>
             <h3>{c.name}<small>{c.tag.toUpperCase()}</small></h3>
-            <div className="st-amt">{euros(perMonth(c.id, period))}€<span>{period === "month" ? "HT / MOIS, TOUTE L'ÉQUIPE" : `HT / MOIS · ${euros(PLAN_PRICES[c.id][period])} € HT ${PERIODS[period].each.toUpperCase()}`}</span></div>
+            <div className="st-amt">{euros(perMonth(c.id, period))}€<span>{period === "month" ? "HT PAR UTILISATEUR / MOIS" : `HT PAR UTILISATEUR / MOIS · ${euros(PLAN_PRICES[c.id][period])} € HT ${PERIODS[period].each.toUpperCase()}`}</span></div>
+            <div className="st-seat-total">{seats} {seats > 1 ? "UTILISATEURS" : "UTILISATEUR"} : {total(c.id, period, seats)} € HT {PERIODS[period].each.toUpperCase()}</div>
             <ul>
               {c.yes.map((t) => <li key={t}>{t}</li>)}
               {c.no.map((t) => <li key={t} className="no">{t}</li>)}

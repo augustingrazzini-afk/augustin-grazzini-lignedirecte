@@ -44,8 +44,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ a
       <PageTop title="Commerciaux" subtitle="Vos commerciaux internes, freelances et agences : chaque appel leur est attribué automatiquement" />
       {Number.isFinite(max) && reps.length >= max && (
         <div className="banner" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
-          <span><b>Votre formule {plan.name} couvre {max} commerciaux, tous utilisés.</b> Pour en suivre plus, passez à la formule supérieure.</span>
-          <Link className="btn primary" href="/app/billing#changer">Changer de formule</Link>
+          <span><b>Votre abonnement compte {max} {max > 1 ? "utilisateurs" : "utilisateur"}, tous utilisés.</b> Pour suivre un commercial de plus, ajoutez un utilisateur à votre abonnement.</span>
+          <Link className="btn primary" href="/app/billing#utilisateurs">Ajouter des utilisateurs</Link>
         </div>
       )}
       {added && (() => { const r = reps.find((x) => x.id === added); return r ? <div className="banner ok" style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>

@@ -44,7 +44,7 @@ export const stripe = () => (s ??= new Stripe(process.env.STRIPE_SECRET_KEY!));
 
 type Plan = "solo" | "solo_plus" | "agency" | "premium" | "starter";
 /** Clé de recherche stable des prix : les prix sont retrouvés (ou créés) sur le compte Stripe de la clé, quel qu'il soit. */
-const LOOKUP: Record<Plan, string> = { solo: "trustpipe_solo_mensuel_eur", solo_plus: "trustpipe_solo_illimite_mensuel_eur", agency: "trustpipe_equipe_mensuel_eur", premium: "trustpipe_premium_mensuel_eur", starter: "trustpipe_decouverte_mensuel_eur" };
+const LOOKUP: Record<Plan, string> = { solo: "trustpipe_solo_mensuel_eur", solo_plus: "trustpipe_solo_illimite_mensuel_eur", agency: "trustpipe_essentiel_utilisateur_mensuel_eur", premium: "trustpipe_premium_utilisateur_mensuel_eur", starter: "trustpipe_decouverte_utilisateur_mensuel_eur" };
 const ENV: Record<Plan, () => string | undefined> = { solo: () => process.env.STRIPE_PRICE_SOLO, solo_plus: () => process.env.STRIPE_PRICE_SOLO_PLUS, agency: () => process.env.STRIPE_PRICE_AGENCY, premium: () => process.env.STRIPE_PRICE_PREMIUM, starter: () => process.env.STRIPE_PRICE_STARTER };
 const cache = new Map<Plan, string>();
 /** Code fiscal Stripe : logiciel SaaS à usage professionnel (exigé par Stripe Tax / Managed Payments). */
@@ -95,8 +95,11 @@ export function periodOf(price: Stripe.Price | undefined | null): Period | null 
   return null;
 }
 
+/** Anciennes clés de prix (prix fixe par formule, avant le 11/12/2026) : toujours reconnues pour les abonnements en cours. */
+const OLD_LOOKUP: Record<string, Plan> = { trustpipe_decouverte_mensuel_eur: "starter", trustpipe_equipe_mensuel_eur: "agency", trustpipe_premium_mensuel_eur: "premium" };
 export function planForPrice(price: Stripe.Price | undefined | null): Plan | null {
   if (!price) return null;
+  if (price.lookup_key && OLD_LOOKUP[price.lookup_key]) return OLD_LOOKUP[price.lookup_key];
   if (price.lookup_key === LOOKUP.starter || price.id === process.env.STRIPE_PRICE_STARTER || price.metadata?.plan === "starter") return "starter";
   if (price.lookup_key === LOOKUP.premium || price.id === process.env.STRIPE_PRICE_PREMIUM || price.metadata?.plan === "premium") return "premium";
   if (price.lookup_key === LOOKUP.agency || price.id === process.env.STRIPE_PRICE_AGENCY || price.metadata?.plan === "agency") return "agency";

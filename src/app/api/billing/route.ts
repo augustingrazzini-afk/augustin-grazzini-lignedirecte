@@ -50,7 +50,8 @@ export async function POST(req: Request) {
   const startTrial = trialDays > 0;
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
-    line_items: [{ price, quantity: 1 }],
+    // Prix par utilisateur : le client indique combien de commerciaux il suit (modifiable ensuite).
+    line_items: [{ price, quantity: Math.max(1, await db.client.count({ where: { orgId: org.id, archivedAt: null } })), adjustable_quantity: { enabled: true, minimum: 1, maximum: 500 } }],
     payment_method_collection: "always",
     ...(startTrial ? { subscription_data: { trial_period_days: trialDays, trial_settings: { end_behavior: { missing_payment_method: "cancel" } }, metadata: { plan } } } : { subscription_data: { metadata: { plan } } }),
     metadata: { plan },

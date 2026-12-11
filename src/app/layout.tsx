@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           { "@context": "https://schema.org", "@type": "WebSite", name: "Trustpipe", alternateName: ["TrustPipe", "Trust Pipe"], url: "https://trustpipe.fr" },
           { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Trustpipe", applicationCategory: "BusinessApplication", operatingSystem: "Web", url: "https://trustpipe.fr", inLanguage: "fr",
             description: "Suivi en direct des appels de prospection de tous vos commerciaux (salariés, freelances, agences), résumés et analysés par l'IA.",
-            offers: { "@type": "Offer", price: "29.99", priceCurrency: "EUR" } },
+            offers: { "@type": "Offer", price: "24.99", priceCurrency: "EUR", description: "Par utilisateur et par mois, HT" } },
         ]) }} />
       </body>
     </html>
