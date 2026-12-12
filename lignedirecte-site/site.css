@@ -841,3 +841,5 @@ section.block { padding: 140px 0; }
 .clients li.lockup { gap: .28em; font-size: clamp(26px, 3.7vw, 52px); }
 .clients li.lockup img { height: 1.05em; width: auto; }
 @media (max-width: 760px) { .clients li.lockup img { height: 44px; } }
+.clients li img.tall { height: clamp(52px, 6vw, 84px); }
+@media (max-width: 760px) { .clients li img.tall { height: 60px; } }
