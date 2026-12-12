@@ -835,3 +835,6 @@ section.block { padding: 140px 0; }
   .clients li { border-left: 0; border-top: 1px solid var(--line); text-align: left; padding: 16px 0; font-size: 40px; }
   .clients li:first-child { border-top: 0; }
 }
+.clients li { display: flex; align-items: center; justify-content: center; }
+.clients li img { height: clamp(40px, 4.6vw, 62px); width: auto; display: block; }
+@media (max-width: 760px) { .clients li { justify-content: flex-start; } .clients li img { height: 44px; } }
