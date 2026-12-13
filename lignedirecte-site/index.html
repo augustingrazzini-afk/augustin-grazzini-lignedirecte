@@ -29,49 +29,23 @@
   </script>
 </head>
 <body>
-<div class="prog" id="prog" aria-hidden="true"><i></i></div>
-<div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <main>
   <!-- Accueil -->
   <section class="hero" id="hero">
     <div class="wrap">
       <img class="hero-logo" src="/img/logo.png" alt="LigneDirecte" width="760" height="115">
-      <p class="kick">LigneDirecte : prospection téléphonique B2B</p>
-      <h1><span class="w w1">Nous décrochons. Vous recevez</span> <span class="w w3 ul">des rendez-vous.<svg class="scribble" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 9, 170 18, 260 13 S 430 7, 520 12 S 585 14, 596 10" /></svg></span></h1>
-      <p class="hstats"><span><b>24 à 48 h</b> <i>pour lancer votre SDR</i></span><span class="dot" aria-hidden="true">·</span><span><b>Top 1 %</b> <i>des cold callers</i></span><span class="dot" aria-hidden="true">·</span><span><b>100 %</b> <i>des appels depuis la France</i></span></p>
+      <p class="kick"><i class="bdot" aria-hidden="true"></i>Prospection téléphonique B2B</p>
+      <h1>Nous décrochons.<br>Vous recevez <em>des rendez-vous.</em></h1>
       <p class="lead">Nous prenons en charge toute votre prospection téléphonique, <b>du fichier jusqu'au rendez-vous qualifié</b> posé dans l'agenda de vos équipes. Lancé sous 24 à 48 h.</p>
       <div class="ctas">
         <a class="btn btn-dark" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span>Réserver un échange de 30 min</a>
         <a data-cur="Appeler" class="btn btn-line" href="tel:+33656885358"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span>06 56 88 53 58</a>
       </div>
-      
     </div>
-
-    <canvas class="map" id="map" aria-hidden="true"></canvas>
-    <span class="map-cap">Animation illustrative · nous appelons 100 % depuis la France</span>
   </section>
 
   <section class="after-hero">
-    <div class="scene-wrap">
-      <div class="scene" id="scene" aria-label="Animation : nous appelons les décideurs sur leur ligne directe, la conversation s'engage, puis le rendez-vous qualifié arrive dans votre agenda">
-        <div class="sc-top"><span class="live"><i></i>En direct</span><span class="count"><b id="sccalls">128</b> appels aujourd'hui</span></div>
-        <svg class="sc-svg" id="scsvg" aria-hidden="true"><defs>
-          <linearGradient id="gb" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2D5BFF"/><stop offset="1" stop-color="#9DB2FF"/></linearGradient>
-          <filter id="glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs><g id="scdecoys"></g><path id="scglow" filter="url(#glow)"/><path id="scbeam"/></svg>
-        <div class="orb" id="scorb"><i></i><i></i><i></i><span><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span></div>
-        <div class="caption" id="sccap"></div>
-        <div id="scbubs"></div>
-        <aside class="agenda" id="scag">
-          <div class="ag-h"><span>Votre agenda</span><span class="ag-live">cette semaine</span></div>
-          <div class="ag-n"><b id="scn">0</b><span>rendez-vous<br>qualifiés</span></div>
-          <ul id="sclist"></ul>
-        </aside>
-      </div>
-      <p class="cap">Animation illustrative, noms fictifs</p>
-    </div>
-
     <div class="wrap">
       <div class="stats">
         <div class="stat rv"><strong><span data-count="100">100</span> %</strong><span>Téléphone. Le cold call est notre métier, pas un canal parmi d'autres.</span></div>
@@ -91,10 +65,9 @@
   </section>
 
   <!-- Qui nous appelons -->
-  <div class="giantq" id="giantq" aria-label="Les décideurs que nous appelons : Dirigeants, DAF, DSI, Directeurs des opérations, Directeurs des achats, Supply chain, Directeurs commerciaux, Directeurs généraux, CFO">
-    <span class="lab">Nous appelons</span>
-    <div class="grow" aria-hidden="true"><div class="run"><span class="">Dirigeants</span><i></i><span class="o">DAF</span><i></i><span class="">DSI</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">CFO</span><i></i><span class="">Dirigeants</span><i></i><span class="o">DAF</span><i></i><span class="">DSI</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">CFO</span><i></i></div></div>
-    <div class="grow rev" aria-hidden="true"><div class="run"><span class="">CFO</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">DSI</span><i></i><span class="o">DAF</span><i></i><span class="">Dirigeants</span><i></i><span class="">CFO</span><i></i><span class="o">Directeurs généraux</span><i></i><span class="">Directeurs commerciaux</span><i></i><span class="o">Supply chain</span><i></i><span class="">Directeurs des achats</span><i></i><span class="o">Directeurs des opérations</span><i></i><span class="">DSI</span><i></i><span class="o">DAF</span><i></i><span class="">Dirigeants</span><i></i></div></div>
+  <div class="wrap whocall">
+    <span class="tag">Nous appelons</span>
+    <p>Dirigeants · Directeurs généraux · DAF · CFO · DSI · Directeurs des opérations · Directeurs des achats · Supply chain · Directeurs commerciaux</p>
   </div>
 
   <!-- Le problème -->
@@ -149,29 +122,8 @@
         <div class="step rv d3"><span class="n">04</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /> </svg></span></div><h3>RDV qualifiés</h3><p>Posés directement dans l'agenda de vos équipes.</p></div>
         <div class="step rv d4"><span class="n">05</span><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="18" x2="18" y1="20" y2="10" /> <line x1="12" x2="12" y1="20" y2="4" /> <line x1="6" x2="6" y1="20" y2="14" /> </svg></span></div><h3>Suivi</h3><p>Reporting en direct, brief avant chaque rendez-vous et ajustements.</p></div>
       </div>
-      <div class="wrap"><div class="hbar" aria-hidden="true"><i id="hfill"></i></div></div>
-    </div></div>
+          </div></div>
     <div class="wrap">
-      <div class="lanes rv" id="route" aria-label="Par le standard, l'appel est arrêté à chaque barrage et le message n'arrive jamais. Par la ligne directe, nous joignons le décideur et le rendez-vous est posé.">
-        <div class="lane no" aria-hidden="true">
-          <div class="lk"><span>Trajet 1</span><b>Par le standard</b></div>
-          <div class="rail">
-            <span class="node"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span>
-            <div class="track"><i class="gate g1"><b>Accueil</b></i><i class="gate g2"><b>Assistante</b></i><i class="gate g3"><b>« En réunion »</b></i><em class="ball"></em></div>
-            <span class="node end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-          </div>
-          <div class="res"><b>Bloqué.</b><span>Le message n'arrive jamais.</span></div>
-        </div>
-        <div class="lane yes" aria-hidden="true">
-          <div class="lk"><span>Trajet 2</span><b>Par la ligne directe</b></div>
-          <div class="rail">
-            <span class="node"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span>
-            <div class="track"><em class="ball"></em></div>
-            <span class="node end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-          </div>
-          <div class="res"><b>Rendez-vous posé.</b><span>Le décideur décroche lui-même.</span></div>
-        </div>
-      </div>
       <div class="versus">
         <div class="card no rv"><div class="ic"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /> <line x1="22" x2="2" y1="2" y2="22" /> </svg></span></div><h3>Sans ligne directe</h3><ul>
           <li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>Un barrage à passer à chaque appel</li>
@@ -193,29 +145,17 @@
       <div class="head rv">
         <span class="tag"><i></i>Au téléphone</span>
         <h2>Essayez de nous raccrocher au nez.</h2>
-        <p>Jouez le prospect : lancez-nous vos objections. Chaque réponse finit par une question ouverte, et c'est elle qui mène au rendez-vous.</p>
+        <p>Les objections que nous entendons tous les jours, et ce que nous répondons. Chaque réponse finit par une question ouverte : c'est elle qui mène au rendez-vous.</p>
       </div>
-      <div class="duel rv" id="duel">
-        <div class="duel-l">
-          <span class="k">Vous êtes le prospect</span>
-          <h3>Choisissez votre objection.</h3>
-          <div class="duel-list">
-            <button class="ob" type="button" data-i="0"><span>01</span>Envoyez-moi plutôt un mail.</button>
-            <button class="ob" type="button" data-i="1"><span>02</span>On a déjà un prestataire.</button>
-            <button class="ob" type="button" data-i="2"><span>03</span>Pas de budget cette année.</button>
-            <button class="ob" type="button" data-i="3"><span>04</span>Rappelez-moi dans six mois.</button>
-            <button class="ob" type="button" data-i="4"><span>05</span>Ça ne m'intéresse pas.</button>
-            <button class="ob" type="button" data-i="5"><span>06</span>Je n'ai pas le temps.</button>
-            <button class="ob" type="button" data-i="6"><span>07</span>Ce n'est pas moi qui décide.</button>
-          </div>
-          <div class="duel-meter"><span>Vers le rendez-vous</span><div class="bar"><i id="dufill"></i></div><b id="dupct">0 %</b></div>
-        </div>
-        <div class="duel-r">
-          <div class="call-h"><span class="av"><img src="/img/mark-blanc.png" alt="" width="256" height="256"></span><span class="id"><b>Votre SDR</b><span>LigneDirecte · en ligne</span></span><span class="eq" id="dueq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tm" id="dutm">00:00</span></div>
-          <div class="thread" id="duthread" aria-live="polite"><p class="sys">Le téléphone sonne. Vous décrochez. À vous de nous faire raccrocher.</p></div>
-        </div>
+      <div class="objlist">
+        <div class="objrow"><p class="oq">« Envoyez-moi plutôt un mail. »</p><p class="oa">Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien. <span class="on">(En général, le prospect sourit.)</span></p></div>
+        <div class="objrow"><p class="oq">« On a déjà un prestataire. »</p><p class="oa">Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b></p></div>
+        <div class="objrow"><p class="oq">« Pas de budget cette année. »</p><p class="oa">Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b></p></div>
+        <div class="objrow"><p class="oq">« Rappelez-moi dans six mois. »</p><p class="oa">Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b></p></div>
+        <div class="objrow"><p class="oq">« Ça ne m&#x27;intéresse pas. »</p><p class="oa">C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b></p></div>
+        <div class="objrow"><p class="oq">« Je n&#x27;ai pas le temps. »</p><p class="oa">Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b></p></div>
+        <div class="objrow"><p class="oq">« Ce n&#x27;est pas moi qui décide. »</p><p class="oa">Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b></p></div>
       </div>
-      <script type="application/json" id="objdata">[{"q": "Envoyez-moi plutôt un mail.", "r": "Bien sûr ! <b>Est-ce que je peux vous demander votre fruit préféré ?</b> Je le mettrai dans l'objet du mail : comme ça, vous reconnaîtrez le mien.", "a": "(En général, le prospect sourit.)"}, {"q": "On a déjà un prestataire.", "r": "Tant mieux, ça veut dire que le sujet compte pour vous. <b>Qu'est-ce qu'il fait bien, et qu'est-ce que vous aimeriez qu'il fasse mieux ?</b>", "a": ""}, {"q": "Pas de budget cette année.", "r": "Je comprends. <b>Si ça rapportait plus que ça ne coûte, comment se prendrait la décision chez vous ?</b>", "a": ""}, {"q": "Rappelez-moi dans six mois.", "r": "Avec plaisir, je le note. <b>Qu'est-ce qui aura changé d'ici là pour que ce soit le bon moment ?</b>", "a": ""}, {"q": "Ça ne m'intéresse pas.", "r": "C'est honnête, merci. Par curiosité, <b>comment trouvez-vous vos nouveaux clients aujourd'hui ?</b>", "a": ""}, {"q": "Je n'ai pas le temps.", "r": "Pas de souci. <b>Quand est-ce qu'on peut prendre le temps ?</b>", "a": ""}, {"q": "Ce n'est pas moi qui décide.", "r": "Merci de me le dire. <b>Qui d'autre participe à ce genre de décision, et comment ça se passe d'habitude ?</b>", "a": ""}]</script>
     </div>
   </section>
 
@@ -385,6 +325,5 @@
   </div>
 </footer>
 
-<script src="/site.js" defer></script>
 </body>
 </html>
