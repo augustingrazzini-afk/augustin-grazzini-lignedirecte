@@ -944,3 +944,11 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 .hero .sub + .lead { margin-top: 26px; }
 @media (max-width: 760px) { .hero h1.roi { font-size: clamp(2.1rem, 9vw, 2.7rem); } .hero .sub { font-size: 20px; } }
 .hero h1.roi { max-width: 17em; font-size: clamp(2.2rem, 4.8vw, 4.6rem); } .hero h1.roi em { white-space: nowrap; } @media (max-width: 760px) { .hero h1.roi { font-size: clamp(1.9rem, 8vw, 2.4rem); } .hero h1.roi em { white-space: normal; } }
+
+/* Sans lignes de séparation */
+.clients, .clients li, .stats, .stat, .stat + .stat, .objlist, .objrow, .cmp, .cmp .hd, .cmp .r, .faq, .faq details,
+.grid3, .grid3 .card, .grid3 .card + .card, .trio, .trio > div, .steps .step, #hsteps .step, .timeline, .tl, .tp-list, .tp-list li,
+.ticks, .ticks li, .brief, .brief .row, .brief .bh, .price .p, .versus .card, .versus .yes, .card, footer, footer * { border: 0 !important; }
+.timeline::before, .tl::before, .timeline::after { display: none !important; }
+.objrow { padding: 22px 0; }
+.cmp .r { padding-top: 14px; padding-bottom: 14px; }
