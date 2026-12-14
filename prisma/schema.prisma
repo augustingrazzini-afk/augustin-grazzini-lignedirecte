@@ -69,6 +69,7 @@ model Organization {
   activities           Activity[]
   tasks                Task[]
   callLists            CallList[]
+  recapSchedules       RecapSchedule[]
 }
 
 model Membership {
@@ -107,6 +108,7 @@ model Client {
 
   @@index([orgId])
   archivedAt DateTime? // espace brouillon : caché des écrans, rien n'est supprimé
+  recapSchedules RecapSchedule[]
   callLists  CallList[]
   publicName String    @default("") // nom montré au client sur le lien de suivi (sinon : name)
 }
@@ -461,6 +463,26 @@ model CallList {
   createdAt    DateTime     @default(now())
   org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   client       Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+}
+
+/// Récap programmé envoyé par email à un client : à qui, quand, quels chiffres, quels appelants, quelles listes.
+model RecapSchedule {
+  id         String       @id @default(cuid())
+  orgId      String
+  clientId   String
+  emails     String // adresses, séparées par des virgules
+  frequency  String       @default("daily") // daily | weekly | monthly
+  weekday    Int          @default(0) // envoi hebdomadaire : 0 = lundi … 6 = dimanche
+  stats      String[]     @default([]) // chiffres à montrer : calls, connected, rate, meetings, talk, rdv
+  reps       String[]     @default([]) // appelants retenus (vide = tous)
+  lists      String[]     @default([]) // listes retenues (vide = toutes)
+  active     Boolean      @default(true)
+  lastSentAt DateTime?
+  createdAt  DateTime     @default(now())
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  client     Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
 
   @@index([clientId])
 }

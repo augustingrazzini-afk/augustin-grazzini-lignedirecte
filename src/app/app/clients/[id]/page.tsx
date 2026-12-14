@@ -13,6 +13,7 @@ import { AlertSettings } from "@/components/AlertSettings";
 import { KIND_LABEL, membersAgg } from "@/components/views/Leaderboard";
 import { toolLists } from "@/lib/sync";
 import { CallLists } from "@/components/views/CallLists";
+import { RecapSchedules } from "@/components/views/RecapSchedules";
 import { nb } from "@/lib/format";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -130,6 +131,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
         <div className="stack">
           <CallLists clientId={rep.id} repName={rep.name} canSend />
+          <RecapSchedules clientId={rep.id} clientName={rep.publicName || rep.name} />
           <div className="card share-card"><h2>Lien de suivi client</h2>
             <p className="sub">Un lien à envoyer à votre client (ou à un prospect) : il suit en direct les appels, les conversations et les rendez-vous de {rep.name}, sans compte et sans mot de passe. Lecture seule : il ne peut rien modifier.</p>
             {shareUrl ? <>

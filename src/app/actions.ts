@@ -757,3 +757,65 @@ export async function finishOnboarding(f: FormData) {
   await db.clientMember.updateMany({ where: { clientId, userId: u.id, onboardedAt: null }, data: { onboardedAt: new Date() } });
   redirect(`/portal/${clientId}`);
 }
+
+/* ---------- Récaps programmés (envoyés à un client : fréquence, chiffres, appelants, listes) ---------- */
+export async function createRecapSchedule(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const { scope } = await writableOrg();
+    const clientId = s(f, "clientId", 40);
+    const client = await db.client.findFirst({ where: { id: clientId, orgId: scope.orgId }, select: { id: true } });
+    if (!client) return { error: "Client introuvable." };
+    const { parseRecapEmails, RECAP_STATS } = await import("@/lib/recap");
+    const { emails, bad } = parseRecapEmails(s(f, "emails", 2000));
+    if (bad.length) return { error: `Adresse invalide : ${bad.slice(0, 3).join(", ")}` };
+    if (!emails.length) return { error: "Indiquez au moins une adresse email." };
+    if ((await db.recapSchedule.count({ where: { clientId } })) >= 20) return { error: "20 récaps programmés au plus par client." };
+    const frequency = ["daily", "weekly", "monthly"].includes(s(f, "frequency", 10)) ? s(f, "frequency", 10) : "daily";
+    const weekday = Math.min(6, Math.max(0, Number(s(f, "weekday", 2)) || 0));
+    const pick = (k: string) => [...new Set(f.getAll(k).map((v) => String(v).trim().slice(0, 120)).filter(Boolean))].slice(0, 200);
+    const ids: string[] = RECAP_STATS.map((x) => x.id);
+    const stats = pick("stats").filter((x) => ids.includes(x));
+    if (!stats.length) return { error: "Cochez au moins un chiffre à envoyer." };
+    await db.recapSchedule.create({ data: { orgId: scope.orgId, clientId, emails: emails.join(", "), frequency, weekday, stats, reps: pick("reps"), lists: pick("lists") } });
+    revalidatePath(`/app/clients/${clientId}`);
+    return { ok: "Récap programmé." };
+  } catch (e) { return fail(e); }
+}
+
+async function ownSchedule(f: FormData) {
+  const { scope } = await writableOrg();
+  const s0 = await db.recapSchedule.findFirst({ where: { id: s(f, "id", 40), orgId: scope.orgId } });
+  if (!s0) throw new Error("Récap introuvable.");
+  return s0;
+}
+
+export async function deleteRecapSchedule(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const r = await ownSchedule(f);
+    await db.recapSchedule.delete({ where: { id: r.id } });
+    revalidatePath(`/app/clients/${r.clientId}`);
+    return { ok: "Supprimé." };
+  } catch (e) { return fail(e); }
+}
+
+export async function toggleRecapSchedule(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const r = await ownSchedule(f);
+    await db.recapSchedule.update({ where: { id: r.id }, data: { active: !r.active } });
+    revalidatePath(`/app/clients/${r.clientId}`);
+    return { ok: r.active ? "En pause." : "Réactivé." };
+  } catch (e) { return fail(e); }
+}
+
+export async function sendRecapScheduleNow(_: FormState, f: FormData): Promise<FormState> {
+  if (await inDemo()) return DEMO_STATE;
+  try {
+    const r = await ownSchedule(f);
+    const { sendSchedule } = await import("@/lib/recap");
+    const n = await sendSchedule(r.id, new Date(), true);
+    return n ? { ok: `Envoyé à ${nb(n, "adresse")}.` } : { error: "L'envoi n'a pas abouti." };
+  } catch (e) { return fail(e); }
+}

@@ -24,3 +24,28 @@ test("récap : le texte de l'email échappe les noms", () => {
   const html = recapHtml("Boîte", "lundi 14 décembre", [call], "https://t.fr/app/calls");
   assert.ok(html.includes("&lt;b&gt;x&lt;/b&gt;") && html.includes("A&amp;B") && !html.includes("<b>x</b>"));
 });
+
+test("récaps programmés : jour d'envoi, période, filtres, chiffres choisis", async () => {
+  const { isDue, periodOf, pickCalls, recapHtml } = await import("../src/lib/recap.ts");
+  const mon = new Date("2026-12-14T05:45:00Z"); // lundi
+  assert.equal(isDue({ frequency: "daily", weekday: 0, lastSentAt: null }, mon), true);
+  assert.equal(isDue({ frequency: "daily", weekday: 0, lastSentAt: new Date("2026-12-14T05:00:00Z") }, mon), false);
+  assert.equal(isDue({ frequency: "weekly", weekday: 0, lastSentAt: null }, mon), true);
+  assert.equal(isDue({ frequency: "weekly", weekday: 2, lastSentAt: null }, mon), false);
+  assert.equal(isDue({ frequency: "monthly", weekday: 0, lastSentAt: null }, mon), false);
+  assert.equal(isDue({ frequency: "monthly", weekday: 0, lastSentAt: null }, new Date("2027-01-01T05:45:00Z")), true);
+  assert.deepEqual([periodOf("weekly", mon).from, periodOf("weekly", mon).to], ["2026-12-07", "2026-12-13"]);
+  const m = periodOf("monthly", new Date("2027-01-01T05:45:00Z"));
+  assert.deepEqual([m.from, m.to], ["2026-12-01", "2026-12-31"]);
+  const calls = [
+    { startedAt: new Date("2026-12-13T10:00:00Z"), repName: "Léa", listName: "A", connected: true, meetingBooked: true, durationSec: 60, prospectName: "P", prospectCompany: "X" },
+    { startedAt: new Date("2026-12-13T11:00:00Z"), repName: "Tom", listName: "A", connected: false, meetingBooked: false, durationSec: 0, prospectName: "Q", prospectCompany: "Y" },
+    { startedAt: new Date("2026-12-12T11:00:00Z"), repName: "Léa", listName: "B", connected: false, meetingBooked: false, durationSec: 0, prospectName: "R", prospectCompany: "Z" },
+  ];
+  assert.equal(pickCalls(calls, { reps: [], lists: [] }, "2026-12-13", "2026-12-13").length, 2);
+  assert.equal(pickCalls(calls, { reps: ["Léa"], lists: [] }, "2026-12-07", "2026-12-13").length, 2);
+  assert.equal(pickCalls(calls, { reps: ["Léa"], lists: ["B"] }, "2026-12-07", "2026-12-13").length, 1);
+  const html = recapHtml("Acme", "13 décembre", calls as never, "https://x", ["meetings"]);
+  assert.match(html, /RDV/);
+  assert.doesNotMatch(html, /Décrochés/);
+});
