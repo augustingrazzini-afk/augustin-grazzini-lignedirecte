@@ -22,9 +22,9 @@ export const stripeEnabled = () => {
 const isStripeLink = (u?: string) => !!u && /^https:\/\/(buy|billing)\.stripe\.com\//.test(u);
 /** Liens de paiement Stripe (adresses publiques) par formule et par rythme : essai de 7 jours, carte obligatoire. */
 const LINKS: Record<string, Record<Period, string>> = {
-  starter: { month: "https://buy.stripe.com/9B600l3Xc4BGgiYakb7bW0l", quarter: "https://buy.stripe.com/bJebJ31P45FKgiYfEv7bW0m", year: "https://buy.stripe.com/9B64gB79od8c2s877Z7bW0n" },
-  agency: { month: "https://buy.stripe.com/fZueVf1P4ecg6Io9g77bW0o", quarter: "https://buy.stripe.com/7sY00lgJYd8ceaQ0JB7bW0p", year: "https://buy.stripe.com/7sY7sN51g3xCc2Ibof7bW0q" },
-  premium: { month: "https://buy.stripe.com/bJe14p79ob049UA1NF7bW0r", quarter: "https://buy.stripe.com/9B69AVctI0lq7Ms77Z7bW0s", year: "https://buy.stripe.com/3cI28tdxMgko0k08c37bW0t" },
+  starter: { month: "https://buy.stripe.com/fZu4gBctIfgk8Qw9g77bW0u", quarter: "https://buy.stripe.com/bJebJ31P45FKgiYfEv7bW0m", year: "https://buy.stripe.com/9B64gB79od8c2s877Z7bW0n" },
+  agency: { month: "https://buy.stripe.com/7sY14p51g5FK0k04ZR7bW0v", quarter: "https://buy.stripe.com/7sY00lgJYd8ceaQ0JB7bW0p", year: "https://buy.stripe.com/7sY7sN51g3xCc2Ibof7bW0q" },
+  premium: { month: "https://buy.stripe.com/3cI3cx1P48RW9UAfEv7bW0w", quarter: "https://buy.stripe.com/9B69AVctI0lq7Ms77Z7bW0s", year: "https://buy.stripe.com/3cI28tdxMgko0k08c37bW0t" },
 };
 export function paymentLink(plan: Plan, email: string, orgId: string, period: Period = "month"): string | null {
   // Actifs seulement si le paiement par lien est configuré sur cet environnement (anciennes formules Solo : plus vendues).
