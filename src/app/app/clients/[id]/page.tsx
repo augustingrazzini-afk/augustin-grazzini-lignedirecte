@@ -155,7 +155,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <div className="card"><h2>Ce qu&apos;il vend</h2><p className="sub">Facultatif, si {rep.name} vend une offre différente de la vôtre : l&apos;IA s&apos;en sert pour ses briefs et l&apos;assistant.</p>
             <ActionForm action={saveOffer} submit="Enregistrer" hidden={{ clientId: rep.id }}><textarea className="input full" name="offer" rows={3} defaultValue={rep.offer} /></ActionForm>
           </div>
-          <AlertSettings digest={false} slack={rep.slackWebhook} clientId={rep.id} canSlack />
+          <AlertSettings digest={false} slack={rep.slackWebhook} clientId={rep.id} canSlack recap={rep.recapEmails} />
           {scope.role === "owner" && <div className="card"><h2>Archiver ou retirer</h2><p className="sub">Brouillon : la fiche disparaît des écrans, tout est gardé (appels, règles, accès) et se restaure en un clic. Retirer : ses appels restent, non attribués, et son accès est supprimé.</p>
             <form action={archiveClient}><input type="hidden" name="clientId" value={rep.id} />{rep.archivedAt && <input type="hidden" name="restore" value="1" />}<Btn className="btn">{rep.archivedAt ? "Restaurer" : "Mettre dans l'espace brouillon"}</Btn></form><form action={deleteClient}><input type="hidden" name="clientId" value={rep.id} /><Btn className="btn danger">Retirer {rep.name}</Btn></form></div>}
         </div>

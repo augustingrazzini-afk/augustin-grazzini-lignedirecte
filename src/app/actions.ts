@@ -610,6 +610,11 @@ export async function saveAlerts(_: FormState, f: FormData): Promise<FormState> 
     const digest = f.get("digest") === "on";
     const slack = s(f, "slack", 300);
     if (slack && !isSlackWebhook(slack)) return { error: "Le lien Slack doit commencer par https://hooks.slack.com/services/…" };
+    const { parseRecapEmails } = await import("@/lib/recap");
+    const recapRaw = s(f, "recap", 2000);
+    const recap = parseRecapEmails(recapRaw);
+    if (recap.bad.length) return { error: `Adresse invalide : ${recap.bad[0]}` };
+    const recapEmails = recap.emails.join(", ");
     if (clientId) {
       const access = u.clientAccess.find((a) => a.clientId === clientId);
       const client = await db.client.findUnique({ where: { id: clientId } });
@@ -617,6 +622,7 @@ export async function saveAlerts(_: FormState, f: FormData): Promise<FormState> 
       if (!access && !isOrg) return { error: "Accès refusé." };
       if (access) await db.clientMember.update({ where: { id: access.id }, data: { digest } });
       if (f.has("slack")) await db.client.update({ where: { id: clientId }, data: { slackWebhook: slack || null } });
+      if (f.has("recap")) await db.client.update({ where: { id: clientId }, data: { recapEmails } });
       revalidatePath("/", "layout");
       return { ok: "Alertes enregistrées." };
     }
@@ -626,6 +632,10 @@ export async function saveAlerts(_: FormState, f: FormData): Promise<FormState> 
     if (f.has("slack")) {
       if (m.role !== "owner") return { error: "Seul le propriétaire peut changer le lien Slack." };
       await db.organization.update({ where: { id: m.orgId }, data: { slackWebhook: slack || null } });
+    }
+    if (f.has("recap")) {
+      if (m.role !== "owner") return { error: "Seul le propriétaire peut changer les adresses du récap." };
+      await db.organization.update({ where: { id: m.orgId }, data: { recapEmails } });
     }
     revalidatePath("/", "layout");
     return { ok: "Alertes enregistrées." };

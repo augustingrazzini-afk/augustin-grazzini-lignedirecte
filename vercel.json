@@ -7,7 +7,7 @@
     },
     {
       "path": "/api/cron/digest",
-      "schedule": "45 5 * * 1-5"
+      "schedule": "45 5 * * *"
     }
   ]
 }

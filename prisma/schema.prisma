@@ -54,6 +54,7 @@ model Organization {
   stripeSubscriptionId String?       @unique
   offer                String        @default("")
   slackWebhook         String? // alertes de relance dans Slack
+  recapEmails          String        @default("") // adresses du récap quotidien des appels (séparées par des virgules)
   cancelRequestedAt    DateTime? // résiliation demandée en un clic (paiement par liens Stripe)
   endedAt              DateTime? // fin de contrat (abonnement résilié) : les données sont supprimées 30 jours après
   purgedAt             DateTime? // données de prospection supprimées (fin de contrat + 30 jours)
@@ -92,6 +93,7 @@ model Client {
   agency       String         @default("") // société du freelance / de l'agence
   offer        String         @default("")
   slackWebhook String?
+  recapEmails  String    @default("") // adresses du récap quotidien des appels de cette fiche
   shareToken   String?        @unique // lien de suivi en direct, lisible sans compte ; null = désactivé
   createdAt    DateTime       @default(now())
   org          Organization   @relation(fields: [orgId], references: [id], onDelete: Cascade)

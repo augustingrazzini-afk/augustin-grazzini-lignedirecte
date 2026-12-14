@@ -46,7 +46,7 @@ export default async function Page() {
           <div className="list" style={{ marginBottom: 14 }}>{org.members.map((m) => <div key={m.id} className="item" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}><span className="who">{m.user.email}</span><span className="pill mute">{m.role === "owner" ? "Propriétaire" : "Membre"}</span></div>)}</div>
           {scope.role === "owner" && <ActionForm action={inviteTeammate} submit="Inviter"><label className="full">Email<input className="input" type="email" name="email" required /></label></ActionForm>}
         </div>
-        <AlertSettings digest={me?.digest ?? true} slack={org.slackWebhook} canSlack={scope.role === "owner"} />
+        <AlertSettings digest={me?.digest ?? true} slack={org.slackWebhook} canSlack={scope.role === "owner"} recap={scope.role === "owner" ? org.recapEmails : undefined} />
         <div className="card"><h2>Vos données</h2><p className="sub">Vos appels vous appartiennent : téléchargez-les quand vous voulez (date, commercial, prospect, résultat, résumé, analyse IA et transcription), au format CSV lisible dans Excel.</p>
           <a className="btn" href="/api/export/calls" download>Exporter tous mes appels (CSV)</a>
           <p className="muted small" style={{ margin: "10px 0 0" }}>Après la fin d&apos;un abonnement, les données sont conservées 30 jours puis supprimées.</p>
