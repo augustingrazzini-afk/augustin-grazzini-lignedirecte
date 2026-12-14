@@ -9,7 +9,7 @@ const { upsertCalls } = await import("../src/lib/ingest");
 const { bookFromConversation } = await import("../src/lib/ai");
 const orgs: string[] = [];
 after(async () => { await db.organization.deleteMany({ where: { id: { in: orgs } } }); await db.$disconnect(); });
-const call = (id: string, day: string, over: Record<string, unknown> = {}) => ({ externalId: id, startedAt: new Date(`2026-12-${day}T10:00:00Z`), durationSec: 180, status: "connected", connected: true, meetingBooked: false, firstName: "Jean", lastName: "Dupont", company: "Acme", phone: "+33612345678", ...over });
+const call = (id: string, day: string, over: Record<string, unknown> = {}) => ({ externalId: id, startedAt: new Date(`2026-12-${day}T10:00:00Z`), durationSec: 180, status: "connected", connected: true, meetingBooked: false, firstName: "Jean", lastName: "Dupont", company: "Acme", phone: "+33612345678", summary: "- Rendez-vous fixé jeudi 10 h en visio.", ...over });
 
 test("rendez-vous repéré dans la conversation : compté, et pas défait par la synchro suivante", async () => {
   const org = await db.organization.create({ data: { name: `rdvia_${Date.now()}`, plan: "premium", subscriptionStatus: "active", trialEndsAt: new Date() } }); orgs.push(org.id);

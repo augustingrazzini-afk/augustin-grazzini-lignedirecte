@@ -13,6 +13,7 @@ export const anthropic = () => (client ??= new Anthropic());
 export const AI_MODEL = MODEL;
 export { aiEnabled } from "./ai-config";
 import { aiEnabled, markAiDown } from "./ai-config";
+import { MEETING_WORDS, hasMeetingWords, meetingText } from "./meeting-words";
 
 export class AiError extends Error {}
 
@@ -117,7 +118,7 @@ ${transcriptText(tr)}
 /* ---------- 1 bis. Rendez-vous pris dans la conversation, même si le commercial ne l'a pas coché dans son outil ---------- */
 const SAME_MEETING_DAYS = 30;
 /** Mots qui laissent penser qu'un rendez-vous a pu être fixé : seuls ces appels sont relus par l'IA (les autres coûtent zéro). */
-const MEETING_HINT = /rendez[- ]?vous|\brdv\b|visio|\bd[ée]mo\b|cr[ée]neau|calendrier|agenda|invitation|\bteams\b|\bzoom\b|google meet|on se (voit|cale|retrouve)|je vous (envoie|bloque|cale)|disponibilit/i;
+const MEETING_HINT = MEETING_WORDS;
 const MEETING_SCHEMA = { type: "object", additionalProperties: false, required: ["meeting_booked", "when"], properties: {
   meeting_booked: { type: "boolean" },
   when: { type: "string", description: "Le jour et l'heure convenus, tels que dits (vide si aucun)" },
@@ -129,8 +130,9 @@ const MEETING_SCHEMA = { type: "object", additionalProperties: false, required: 
  * Protégé contre la synchro suivante (l'outil, lui, dit toujours « pas de rendez-vous »).
  */
 export async function bookFromConversation(callId: string) {
-  const c = await db.call.findUnique({ where: { id: callId }, select: { id: true, orgId: true, contactKey: true, startedAt: true, meetingBooked: true, meetingManual: true } });
+  const c = await db.call.findUnique({ where: { id: callId }, select: { id: true, orgId: true, contactKey: true, startedAt: true, meetingBooked: true, meetingManual: true, summary: true, aiSummary: true, transcript: true } });
   if (!c || c.meetingBooked || c.meetingManual === false) return false; // déjà compté, ou refusé à la main
+  if (!hasMeetingWords(meetingText(c.summary, c.transcript, c.aiSummary))) return false; // pas le vocabulaire d'un rendez-vous posé
   const prior = c.contactKey ? await db.call.findFirst({ where: { orgId: c.orgId, contactKey: c.contactKey, kind: "call", meetingBooked: true, id: { not: c.id },
     startedAt: { gt: new Date(c.startedAt.getTime() - SAME_MEETING_DAYS * 864e5), lt: new Date(c.startedAt.getTime() + SAME_MEETING_DAYS * 864e5) } }, select: { id: true } }) : null;
   await db.call.update({ where: { id: c.id }, data: prior

@@ -20,7 +20,7 @@ test("première synchro : tout est créé ; seconde identique : rien n'est réé
 });
 
 test("un appel corrigé dans l'outil (RDV pris) est mis à jour, les autres non", async () => {
-  assert.deepEqual(await upsertCalls(t, [mk(1), mk(2, { meetingBooked: true, status: "meeting-booked" }), mk(3)]), { created: 0, updated: 1, unchanged: 2 });
+  assert.deepEqual(await upsertCalls(t, [mk(1), mk(2, { meetingBooked: true, status: "meeting-booked", summary: "RDV jeudi 10 h." }), mk(3)]), { created: 0, updated: 1, unchanged: 2 });
   assert.equal((await db.call.findFirstOrThrow({ where: { orgId: org.id, externalId: "x2" } })).meetingBooked, true);
 });
 

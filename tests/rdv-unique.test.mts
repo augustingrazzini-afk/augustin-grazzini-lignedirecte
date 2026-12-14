@@ -50,9 +50,9 @@ test("décision prise à la main (« c'est un nouveau rendez-vous ») : la synch
   await upsertCalls(t, [call("a", "24")]);
   await upsertCalls(t, [call("b", "27")]);
   await db.call.updateMany({ where: { orgId: org.id, externalId: "b" }, data: { meetingBooked: true, meetingManual: true, status: "meeting-booked" } });
-  await upsertCalls(t, [call("b", "27", { summary: "- Résumé modifié dans l'outil." })]);
+  await upsertCalls(t, [call("b", "27", { summary: "- Résumé modifié dans l'outil : rendez-vous maintenu." })]);
   assert.deepEqual(await booked(org.id), ["a:RDV", "b:RDV"]);
   // … et le rendez-vous d'origine n'est pas rétrogradé par la règle inverse
-  await upsertCalls(t, [call("a", "24", { summary: "- Résumé modifié aussi." })]);
+  await upsertCalls(t, [call("a", "24", { summary: "- Résumé modifié aussi, RDV toujours prévu." })]);
   assert.deepEqual(await booked(org.id), ["a:RDV", "b:RDV"]);
 });

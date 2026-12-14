@@ -5,6 +5,7 @@ import { sha256 } from "./crypto";
 import type { NormalizedActivity, NormalizedCall } from "./providers/types";
 import { RE_OPTOUT, closeTasksOnMeeting, draftFromCall, draftFromReply, markOptOut, upsertTask } from "./tasks";
 import { aiEnabled } from "./ai-config";
+import { hasMeetingWords, meetingText } from "./meeting-words";
 
 const norm = (s?: string) => (s || "").trim().toLowerCase();
 /** Comparaison souple : sans accents, et « _ », « - » ou espaces multiples comptent comme un espace. */
@@ -134,6 +135,8 @@ export async function upsertCalls(t: Target, calls: NormalizedCall[], opts: { pa
       });
       if (prior) { booked = false; status = followStatus(c.summary); }
     }
+    // Coché par l'outil, mais ni le résumé ni la transcription ne parlent d'un rendez-vous posé : pas compté.
+    if (booked && isCall && !hasMeetingWords(meetingText(c.summary, c.transcript))) { booked = false; status = "meeting-unverified"; }
     const needsAi = hasTr && !(c.objections?.length) ? "pending" : c.summary || c.objections?.length ? "done" : "none";
     const data: Prisma.CallUncheckedUpdateInput = {
       startedAt: c.startedAt,
