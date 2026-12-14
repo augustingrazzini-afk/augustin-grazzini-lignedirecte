@@ -49,7 +49,7 @@ export function recapHtml(name: string, day: string, calls: Call[], link: string
   const on = (k: RecapStat) => stats.includes(k);
   const { reps, total } = summarize(calls);
   const td = "padding:8px 10px;border-bottom:1px solid #EEE5D6;text-align:right";
-  const cols: [RecapStat, string, (r: RepLine) => string][] = ([["calls", "Appels", (r) => String(r.calls)], ["connected", "Décrochés", (r) => String(r.connected)], ["rate", "Décroché", rate], ["meetings", "RDV", (r) => String(r.meetings)], ["talk", "Au téléphone", (r) => fmtDuration(r.talkSec)]] as [RecapStat, string, (r: RepLine) => string][]).filter(([k]) => on(k));
+  const cols: [RecapStat, string, (r: RepLine) => string][] = ([["calls", "Appels", (r) => String(r.calls)], ["connected", "Décrochés", (r) => String(r.connected)], ["rate", "Taux", rate], ["meetings", "RDV", (r) => String(r.meetings)], ["talk", "Au téléphone", (r) => fmtDuration(r.talkSec)]] as [RecapStat, string, (r: RepLine) => string][]).filter(([k]) => on(k));
   const row = (r: RepLine, bold = false) => `<tr style="${bold ? "font-weight:700" : ""}"><td style="${td};text-align:left">${esc(r.rep)}</td>${cols.map(([, , v]) => `<td style="${td}">${v(r)}</td>`).join("")}</tr>`;
   const table = cols.length ? `<table style="border-collapse:collapse;width:100%;font-size:14px"><tr style="color:#59628A;font-size:12px"><th style="${td};text-align:left">Appelant</th>${cols.map(([, h]) => `<th style="${td}">${h}</th>`).join("")}</tr>${reps.map((r) => row(r)).join("")}${reps.length > 1 ? row(total, true) : ""}</table>` : "";
   const headline = [on("calls") && `${total.calls} appels`, on("connected") && `${total.connected} décrochés`, on("rate") && `${rate(total)} de décroché`, on("meetings") && `${total.meetings} rendez-vous`, on("talk") && `${fmtDuration(total.talkSec)} au téléphone`].filter(Boolean).join(", ");
@@ -58,9 +58,9 @@ export function recapHtml(name: string, day: string, calls: Call[], link: string
   return `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#140700"><p style="font-size:20px;font-weight:900;letter-spacing:.02em;margin:0 0 14px;font-family:'Arial Black',Arial,sans-serif">TRUSTPIPE<sup style="font-size:9px;font-weight:700;margin-left:2px">TM</sup></p><p style="font-size:18px;font-weight:700;margin:0">${esc(name)} : ${esc(intro)} ${esc(day)}</p>${headline ? `<p style="margin:6px 0 18px;color:#59628A">${esc(headline)}.</p>` : ""}${table}${rdvList}<p style="margin-top:24px"><a href="${esc(link)}" style="display:inline-block;background:#FF5A1F;color:#140700;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:600">Voir le détail des appels</a></p><p style="color:#59628A;font-size:12px">Récap envoyé automatiquement par Trustpipe.</p></div>`;
 }
 
-function recapText(name: string, day: string, calls: Pick<Call, "repName" | "connected" | "meetingBooked" | "durationSec">[]) {
+export function recapText(name: string, day: string, calls: Pick<Call, "repName" | "connected" | "meetingBooked" | "durationSec">[], intro = "les appels du") {
   const { reps, total } = summarize(calls);
-  return [`${name} : les appels du ${day}`, `${total.calls} appels, ${total.connected} décrochés, ${total.meetings} rendez-vous.`, "", ...reps.map((r) => `${r.rep} : ${r.calls} appels, ${r.connected} décrochés, ${r.meetings} RDV, ${fmtDuration(r.talkSec)} au téléphone`)].join("\n");
+  return [`${name} : ${intro} ${day}`, `${total.calls} appels, ${total.connected} décrochés, ${total.meetings} rendez-vous.`, "", ...reps.map((r) => `${r.rep} : ${r.calls} appels, ${r.connected} décrochés, ${r.meetings} RDV, ${fmtDuration(r.talkSec)} au téléphone`)].join("\n");
 }
 
 /** Chaque matin : récap des appels de la veille, envoyé aux adresses choisies (espace entier et fiches client). */
@@ -132,7 +132,7 @@ export async function sendSchedule(id: string, now = new Date(), force = false) 
   let sent = 0;
   if (calls.length || force) {
     for (const to of parseRecapEmails(s.emails).emails) {
-      await sendEmail(to, `${name} : récap des appels (${p.label})`, recapHtml(name, p.label, calls, link, stats, p.intro), recapText(name, p.label, calls), { "List-Unsubscribe": "<mailto:bonjour@trustpipe.fr?subject=Ne%20plus%20recevoir%20le%20r%C3%A9cap>" }).then(() => sent++, () => {});
+      await sendEmail(to, `${name} : récap des appels (${p.label})`, recapHtml(name, p.label, calls, link, stats, p.intro), recapText(name, p.label, calls, p.intro), { "List-Unsubscribe": "<mailto:bonjour@trustpipe.fr?subject=Ne%20plus%20recevoir%20le%20r%C3%A9cap>" }).then(() => sent++, () => {});
     }
   }
   if (!force) await db.recapSchedule.update({ where: { id }, data: { lastSentAt: now } });
