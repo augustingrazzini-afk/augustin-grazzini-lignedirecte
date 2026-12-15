@@ -1,0 +1,21 @@
+/** Polices Google Fonts auto-hébergées (paquets fontsource) : aucune requête externe, compatible COEP. */
+import '@fontsource-variable/inter';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/montserrat/900.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/anton/400.css';
+import '@fontsource/oswald/400.css';
+import '@fontsource/oswald/500.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/700-italic.css';
+import '@fontsource/pacifico/400.css';
+import '@fontsource/bangers/400.css';
+import '@fontsource/roboto-mono/400.css';
+import '@fontsource/roboto-mono/700.css';
