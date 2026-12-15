@@ -7,6 +7,7 @@ import { SOURCE_LABEL } from "@/lib/providers";
 import { PageTop } from "@/components/Shell";
 import { adminAccessLink, adminSetSubscription } from "@/app/actions";
 import { CopyButton } from "@/components/client/CallActions";
+import { Audience } from "@/components/views/Audience";
 
 export const metadata = { title: "Inscriptions" };
 export const dynamic = "force-dynamic";
@@ -83,6 +84,7 @@ export default async function Page() {
       <div className="grid g-3">
         {tiles.map(([t, n, s]) => <div key={t} className="card"><p className="muted small" style={{ margin: 0 }}>{t}</p><div style={{ fontFamily: "var(--f-display)", fontSize: 34, fontWeight: 700 }}>{n}</div><p className="muted small" style={{ margin: 0 }}>{s}</p></div>)}
       </div>
+      <Audience />
       <div className="card mt">
         <h2>Affluence du site</h2>
         <p className="muted small" style={{ margin: "0 0 12px" }}>Visites sur trustpipe.fr (un visiteur compté une fois par page et par onglet, sans cookie). Vos propres visites sont incluses.</p>

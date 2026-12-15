@@ -3,12 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const KEY = "tp_cookies_ok";
+const KEY = "tp_cookies_ok2"; // v2 : mesure d'audience ajoutée, le bandeau réapparaît une fois
 
 /**
  * Bandeau d'information sur les cookies, à l'arrivée sur le site public.
- * Trustpipe ne dépose qu'un cookie de connexion (strictement nécessaire) : il n'y a donc rien à accepter ou refuser,
- * le bandeau informe et se ferme. Le choix est gardé dans le navigateur (pas dans un cookie).
+ * Trustpipe dépose un cookie de connexion et un cookie de mesure d'audience exempté de consentement (CNIL) :
+ * le bandeau informe et se ferme ; le refus de la mesure se fait depuis la page Confidentialité. Le choix est gardé dans le navigateur (pas dans un cookie).
  */
 export function CookieNotice() {
   const path = usePathname();
@@ -19,7 +19,7 @@ export function CookieNotice() {
   const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* navigation privée */ } setShow(false); };
   return (
     <div className="ck" role="region" aria-label="Information sur les cookies">
-      <p><b>Cookies.</b> Trustpipe n&apos;utilise qu&apos;un cookie de connexion, indispensable au fonctionnement du site. Aucune publicité, aucun traceur. <Link href="/confidentialite">En savoir plus</Link></p>
+      <p><b>Cookies.</b> Trustpipe utilise un cookie de connexion et un cookie de mesure d&apos;audience, propres au site. Aucune publicité, aucun partage. <Link href="/confidentialite">En savoir plus ou refuser la mesure</Link></p>
       <button type="button" className="ck-btn" onClick={close}>J&apos;ai compris</button>
     </div>
   );

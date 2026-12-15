@@ -4,6 +4,7 @@ import { syncAll } from "@/lib/sync";
 import { debriefPending, processPendingAi, requeueStaleAi } from "@/lib/ai";
 import { processTranscriptions } from "@/lib/transcribe";
 import { db } from "@/lib/db";
+import { KEEP_DAYS } from "@/lib/audience";
 
 import { purgeEndedOrgs, purgeOldMedia } from "@/lib/purge";
 import { pingIndexNow } from "@/lib/indexnow";
@@ -27,6 +28,7 @@ export async function GET(req: Request) {
   await db.loginToken.deleteMany({ where: { expiresAt: { lt: new Date(Date.now() - 864e5) } } });
   const purged = await purgeEndedOrgs().catch((e) => { console.error("purge fin de contrat", e); return 0; });
   const media = await purgeOldMedia().catch((e) => { console.error("purge enregistrements", e); return null; });
+  await db.pageView.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - KEEP_DAYS * 864e5) } } }).catch(() => {}); // audience : 25 mois au plus
   await db.errorLog.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 30 * 864e5) } } }).catch(() => {});
   const indexnow = await pingIndexNow().catch(() => null); // le lundi : on rappelle aux moteurs de recherche de relire le site
   return NextResponse.json({ sync, requeued, analyzed, purged, media, indexnow });

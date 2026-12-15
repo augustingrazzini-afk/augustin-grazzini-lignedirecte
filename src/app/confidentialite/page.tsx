@@ -1,5 +1,6 @@
 import { LegalPage, V } from "@/components/LegalPage";
 import { LEGAL } from "@/lib/legal";
+import { AudienceOptOut } from "@/components/client/AudienceOptOut";
 
 export const metadata = { title: "Confidentialité et cookies" };
 export default function Page() {
@@ -60,9 +61,14 @@ export default function Page() {
       <p>Vous disposez des droits d&apos;accès, de rectification, d&apos;effacement, de limitation, d&apos;opposition et de portabilité, ainsi que du droit de définir des directives sur le sort de vos données après votre décès. Écrivez à <V v={L.email} />. Nous répondons sous un mois. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
 
       <h2>9. Cookies</h2>
-      <p>{L.brand} n&apos;utilise <b>qu&apos;un seul cookie</b> : <code>cockpit_session</code>, qui vous garde connecté (30 jours, sécurisé, inaccessible au JavaScript). Il est strictement nécessaire au service et, à ce titre, dispensé de consentement (article 82 de la loi Informatique et Libertés). Nous n&apos;utilisons aucun cookie de mesure d&apos;audience, de publicité ou de réseau social, et les polices sont hébergées sur nos serveurs : aucun consentement n&apos;est donc à recueillir. Le bandeau affiché à votre arrivée sur le site est une simple information : il se ferme d&apos;un clic et ce choix est mémorisé dans votre navigateur, sans cookie.</p>
+      <p>{L.brand} utilise <b>deux cookies</b>, tous deux déposés par {L.brand} lui-même (aucun cookie de publicité ni de réseau social, et les polices sont hébergées sur nos serveurs) :</p>
+      <ul>
+        <li><code>cockpit_session</code> vous garde connecté (30 jours, sécurisé, inaccessible au JavaScript). Il est strictement nécessaire au service.</li>
+        <li><code>tp_vid</code> sert uniquement à la <b>mesure d&apos;audience</b> du site public : un identifiant tiré au hasard qui permet de compter les visiteurs, les pages vues, les pages par visite, le site de provenance, le pays et le type d&apos;appareil. Il dure 13 mois au plus et n&apos;est pas prolongé à chaque visite. Votre adresse IP n&apos;est pas conservée, la mesure n&apos;est jamais reliée à un compte ni partagée, et les données sont supprimées au bout de 25 mois. Elle ne concerne pas l&apos;application ni les liens de suivi.</li>
+      </ul>
+      <p>Ces deux cookies sont dispensés de consentement (article 82 de la loi Informatique et Libertés et lignes directrices de la CNIL sur la mesure d&apos;audience). Le bandeau affiché à votre arrivée sur le site est une information. Vous pouvez à tout moment refuser la mesure d&apos;audience sur ce navigateur : <AudienceOptOut /></p>
 
-      <p>La fréquentation du site est mesurée avec Vercel Web Analytics, <b>sans cookie</b> et sans identifiant persistant : les visites sont comptées de façon agrégée (pages vues, pays, site de provenance), sans suivre une personne d&apos;une visite à l&apos;autre.</p>
+      <p>La fréquentation est aussi comptée par Vercel Web Analytics, <b>sans cookie</b> et sans identifiant persistant, de façon agrégée (pages vues, pays, site de provenance).</p>
 
       <h2>10. Modifications</h2>
       <p>Cette politique peut évoluer ; la date de mise à jour figure en haut de la page. En cas de changement important, les utilisateurs sont prévenus par email.</p>

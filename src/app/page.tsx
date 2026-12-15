@@ -3,7 +3,6 @@ import { SitePrices } from "@/components/client/PlanCards";
 import Link from "next/link";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./studio.css";
-import { VisitBeacon } from "@/components/client/VisitBeacon";
 import { currentUser } from "@/lib/session";
 import { PAID_PLANS, PLANS, PLAN_FEATURES, euros } from "@/lib/billing";
 import { ClaudeLogo } from "@/components/ClaudeLogo";
@@ -130,7 +129,6 @@ export default async function Home() {
   const startLabel = u ? "OUVRIR MON ESPACE" : "COMMENCER";
   return (
     <div className="studio">
-      <VisitBeacon page="/" />
 
       <header className="st-rail">
         <Link href="/" className="st-logo" aria-label="Trustpipe, accueil">TRUSTPIPE<sup className="tp-tm" aria-label="marque">™</sup></Link>

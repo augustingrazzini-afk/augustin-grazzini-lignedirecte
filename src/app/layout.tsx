@@ -9,6 +9,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { CookieNotice } from "@/components/client/CookieNotice";
+import { AudienceBeacon } from "@/components/client/AudienceBeacon";
 
 const APP = process.env.APP_NAME || "Trustpipe";
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#EEE5D6", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className="theme-light">{children}<CookieNotice /><Analytics />
+      <body className="theme-light">{children}<CookieNotice /><AudienceBeacon /><Analytics />
         {/* Fiche d'identité pour les moteurs de recherche : nom de la marque, site, logo, type de logiciel. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
           { "@context": "https://schema.org", "@type": "Organization", name: "Trustpipe", url: "https://trustpipe.fr", logo: "https://trustpipe.fr/icon-512.png", email: "bonjour@trustpipe.fr" },

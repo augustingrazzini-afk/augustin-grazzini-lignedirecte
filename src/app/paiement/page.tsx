@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { VisitBeacon } from "@/components/client/VisitBeacon";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/access";
 import { db } from "@/lib/db";
@@ -31,7 +30,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
     <div className="auth trial">
       <div className="trial-box">
         <Logo size={26} />
-        <VisitBeacon page="/paiement" />
         <h1>Choisissez votre formule</h1>
         <p className="muted"><b>7 jours d&apos;essai</b> : votre carte est enregistrée sur Stripe mais n&apos;est débitée qu&apos;au bout de 7 jours. Si vous résiliez avant, vous ne payez rien. Ensuite, paiement au mois <b>sans engagement</b>, ou moins cher au trimestre et à l&apos;année.</p>
         {err && <div className="banner err">Le paiement n&apos;a pas abouti. Réessayez ou choisissez une autre carte.</div>}

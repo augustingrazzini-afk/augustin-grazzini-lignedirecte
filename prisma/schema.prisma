@@ -486,3 +486,24 @@ model RecapSchedule {
 
   @@index([clientId])
 }
+
+/// Mesure d'audience du site public (une ligne par page vue). Exemptée de consentement (CNIL) : cookie propre au site,
+/// 13 mois au plus, ni IP ni lien avec un compte, données gardées 25 mois, refus possible depuis la page Confidentialité.
+model PageView {
+  id         String   @id @default(cuid())
+  visitorId  String // cookie tp_vid (identifiant aléatoire)
+  sessionId  String   @default("") // un onglet ouvert = une visite
+  path       String
+  referrer   String   @default("") // site de provenance (nom de domaine seulement)
+  source     String   @default("")
+  medium     String   @default("")
+  campaign   String   @default("")
+  country    String   @default("")
+  device     String   @default("") // mobile | tablette | ordinateur
+  browser    String   @default("")
+  newVisitor Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId])
+}
