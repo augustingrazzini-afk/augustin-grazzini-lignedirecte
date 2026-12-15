@@ -21,8 +21,8 @@ export interface EncodeJob {
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function videoBitrate(width: number, height: number, fps: number): number {
-  // ~0,16 bit par pixel et par image : 1080p30 ≈ 10 Mb/s, 720p30 ≈ 4,5 Mb/s.
-  return Math.round(width * height * fps * 0.16);
+  // ~0,3 bit par pixel et par image : 1080p30 ≈ 19 Mb/s, 720p30 ≈ 8 Mb/s.
+  return Math.round(width * height * fps * 0.3);
 }
 
 /** Choisit un profil/niveau H.264 que l'encodeur du navigateur accepte, ou null. */

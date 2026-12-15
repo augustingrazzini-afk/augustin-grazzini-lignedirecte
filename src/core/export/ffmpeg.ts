@@ -41,7 +41,7 @@ export async function encodeWithFfmpeg(job: EncodeJob): Promise<Blob> {
       const name = `seg${segments.length}.mp4`;
       await run([
         '-framerate', String(fps), '-i', 'f%05d.jpg', '-frames:v', String(inSegment),
-        '-c:v', 'libx264', '-preset', 'ultrafast', ...(job.bitrate ? ['-b:v', String(Math.round(job.bitrate))] : ['-crf', '20']), '-pix_fmt', 'yuv420p', '-r', String(fps), name,
+        '-c:v', 'libx264', '-preset', 'ultrafast', ...(job.bitrate ? ['-b:v', String(Math.round(job.bitrate))] : ['-crf', '16']), '-pix_fmt', 'yuv420p', '-r', String(fps), name,
       ]);
       for (let k = 0; k < inSegment; k++) await ffmpeg.deleteFile(`f${String(k).padStart(5, '0')}.jpg`);
       segments.push(name);
