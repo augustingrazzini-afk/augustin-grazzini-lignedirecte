@@ -953,3 +953,7 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 .objrow { padding: 22px 0; }
 .cmp .r { padding-top: 14px; padding-bottom: 14px; }
 
+
+/* Critère 500 k€ de CA */
+.hero .req { display: inline-block; margin: 22px auto 0; padding: 9px 18px; border-radius: 999px; background: #fff; font-size: 15px; color: var(--muted); }
+.hero .req b { color: var(--blue); font-weight: 600; }
