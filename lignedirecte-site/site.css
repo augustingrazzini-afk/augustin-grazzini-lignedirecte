@@ -959,18 +959,18 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 .hero .req b { color: var(--blue); font-weight: 600; }
 
 
-/* Pourquoi l'agence de cold call classique est morte */
-.dead { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.dead .dr { display: grid; grid-template-columns: 110px minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 30px 34px; border-radius: 22px; background: var(--card); }
-.dead .dn { font: 500 clamp(48px, 5vw, 72px)/.9 var(--display); letter-spacing: -0.05em; color: var(--blue); }
-.dead h3 { font-size: 1.6rem; letter-spacing: -0.03em; margin: 0 0 14px; }
-.dead .kw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.dead .kw li { padding: 7px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
-.dead .dx { margin: 0; padding: 18px 20px; border-radius: 14px; background: #fff; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
-.dead .dx b { display: block; font: 500 12px var(--mono); color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
-.dead-end { margin: 44px 0 0; text-align: center; font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.3rem); letter-spacing: -0.03em; color: var(--ink); }
-.dead-end b { color: var(--blue); font-weight: 500; }
-@media (max-width: 900px) {
-  .dead .dr { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 22px; }
-  .dead .kw li { white-space: normal; }
-}
+/* Pourquoi l'agence de cold call classique est morte : un point par écran */
+html { scroll-snap-type: y proximity; }
+.dead .ds { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; scroll-snap-align: start; scroll-snap-stop: always; padding: 80px 0; box-sizing: border-box; }
+.dead .ds .wrap { width: 100%; }
+.dead .ds-title h2 { margin-top: 22px; font-size: clamp(2.4rem, 5.6vw, 5.2rem); letter-spacing: -0.04em; line-height: 1.02; max-width: 14em; }
+.dead .dsub { margin-top: 26px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); }
+.dead .dn { display: block; font: 500 clamp(90px, 13vw, 190px)/.85 var(--display); letter-spacing: -0.06em; color: var(--blue); }
+.dead .dn small { font-size: .22em; letter-spacing: 0; color: var(--muted); margin-left: 10px; }
+.dead h3 { margin: 28px 0 34px; font-size: clamp(2.2rem, 5vw, 4.6rem); letter-spacing: -0.04em; line-height: 1.02; }
+.dead .kw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; max-width: 980px; }
+.dead .kw li { padding: 12px 22px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: clamp(16px, 1.5vw, 21px); font-weight: 500; }
+.dead .dx { margin: 40px 0 0; max-width: 760px; padding: 22px 26px; border-radius: 18px; background: var(--card); color: var(--ink-2); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; }
+.dead .dx b { display: block; font: 500 12px var(--mono); color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.dead .ds-end p { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 5.6rem); letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); }
+.dead .ds-end b { color: var(--blue); font-weight: 500; }
