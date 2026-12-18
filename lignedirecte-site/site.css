@@ -957,3 +957,20 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 /* Critère 500 k€ de CA */
 .hero .req { display: inline-block; margin: 22px auto 0; padding: 9px 18px; border-radius: 999px; background: #fff; font-size: 15px; color: var(--muted); }
 .hero .req b { color: var(--blue); font-weight: 600; }
+
+
+/* Pourquoi l'agence de cold call classique est morte */
+.dead { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.dead .dr { display: grid; grid-template-columns: 110px minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 30px 34px; border-radius: 22px; background: var(--card); }
+.dead .dn { font: 500 clamp(48px, 5vw, 72px)/.9 var(--display); letter-spacing: -0.05em; color: var(--blue); }
+.dead h3 { font-size: 1.6rem; letter-spacing: -0.03em; margin: 0 0 14px; }
+.dead .kw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dead .kw li { padding: 7px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.dead .dx { margin: 0; padding: 18px 20px; border-radius: 14px; background: #fff; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+.dead .dx b { display: block; font: 500 12px var(--mono); color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.dead-end { margin: 44px 0 0; text-align: center; font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.3rem); letter-spacing: -0.03em; color: var(--ink); }
+.dead-end b { color: var(--blue); font-weight: 500; }
+@media (max-width: 900px) {
+  .dead .dr { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 22px; }
+  .dead .kw li { white-space: normal; }
+}
