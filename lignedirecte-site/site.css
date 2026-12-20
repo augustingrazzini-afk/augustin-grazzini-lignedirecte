@@ -987,3 +987,5 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
   .ww-pillars::before, .ww-pillars li::before { display: none; }
   .ww-roi { padding: 20px 22px; }
 }
+
+.ww-top .ww-tm { font-family: var(--sans2); font-style: normal; font-size: .4em; vertical-align: super; margin-left: .12em; }
