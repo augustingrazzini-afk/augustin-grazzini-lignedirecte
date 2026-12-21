@@ -989,3 +989,7 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 }
 
 .ww-top .ww-tm { font-family: var(--sans2); font-style: normal; font-size: .4em; vertical-align: super; margin-left: .12em; }
+
+/* Vidéo YouTube */
+.yt { position: relative; margin-top: 36px; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: var(--ink); }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
