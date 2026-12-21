@@ -171,7 +171,7 @@ export async function createOrganization(_: FormState, f: FormData): Promise<For
   }
   await db.organization.create({
     // Carte obligatoire : tant qu'aucune formule n'est souscrite, l'espace est inactif partout (pages, routes, actions).
-    // C'est la notification de paiement Stripe qui ouvre l'essai de 7 jours.
+    // C'est la notification de paiement Stripe qui ouvre l'accès.
     data: { name, offer: s(f, "offer", 2000), trialEndsAt: new Date(Date.now() + (cardRequired() ? -1000 : TRIAL_DAYS * 864e5)), members: { create: { userId: u.id, role: "owner" } } },
   });
   redirect("/paiement");

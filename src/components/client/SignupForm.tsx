@@ -30,7 +30,7 @@ export function SignupForm({ offert }: { offert?: string } = {}) {
         <ol>
           <li>Ouvrez l&apos;email « Trustpipe : confirmez votre adresse email »</li>
           <li>Cliquez sur <b>Confirmer mon email</b></li>
-          <li>{offert ? <>Nommez votre entreprise : votre Pilotage s&apos;ouvre, sans carte bancaire</> : <>Choisissez votre formule : 7 jours d&apos;essai, carte débitée seulement ensuite</>}</li>
+          <li>{offert ? <>Nommez votre entreprise : votre Pilotage s&apos;ouvre, sans carte bancaire</> : <>Choisissez votre formule : sans engagement, résiliable à tout moment</>}</li>
         </ol>
         {webmail && <a className="btn primary" href={webmail.href} target="_blank" rel="noopener noreferrer">{webmail.label} ↗</a>}
         <p className="muted small">Rien reçu après 2 minutes ? Regardez dans les spams ou les promotions.</p>

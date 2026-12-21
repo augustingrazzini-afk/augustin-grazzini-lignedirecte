@@ -21,7 +21,7 @@ export const maxDuration = 300;
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const scope = await requireOrgScope();
   const [user, org, follow, sync, claudeLinked] = await Promise.all([currentUser(), orgOf(scope.orgId).then((o) => o!), countDueTasks(scope), db.integration.findFirst({ where: { orgId: scope.orgId, lastSyncAt: { not: null } }, orderBy: { lastSyncAt: "desc" }, select: { lastSyncAt: true } }), db.mcpToken.count({ where: { orgId: scope.orgId, userId: scope.userId, revokedAt: null, refreshExpiresAt: { gt: new Date() } } })]);
-  // Essai de 7 jours avec carte enregistrée : l'accès s'ouvre une fois la formule choisie sur Stripe.
+  // L'accès s'ouvre une fois la formule choisie sur Stripe.
   if (!org.stripeSubscriptionId && cardRequired()) redirect("/paiement");
   const days = Math.ceil((org.trialEndsAt.getTime() - Date.now()) / 864e5);
   let banner: React.ReactNode = null;

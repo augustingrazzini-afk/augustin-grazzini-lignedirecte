@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   if (me && me.id !== "demo_user") redirect("/app");
   const q = sp.next ? `?next=${encodeURIComponent(sp.next)}` : "";
   return (
-    <AuthCard title="Créer votre compte" subtitle="7 jours d'essai, puis sans engagement."
+    <AuthCard title="Créer votre compte" subtitle="Sans engagement, résiliable à tout moment."
       footer={<>Déjà un compte ? <Link href={`/login${q}`}><b>Se connecter</b></Link></>}>
       <SignupForm />
       <p className="muted small" style={{ margin: "14px 0 0" }}>Nous vous envoyons un email pour confirmer votre adresse : votre compte est activé au clic.</p>

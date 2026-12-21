@@ -42,7 +42,7 @@ export const PLAN_CAP: Record<string, number> = { starter: Infinity, agency: Inf
 export const PREMIUM_EXTRAS = ["Écoute de chaque appel", "Briefs pré-rendez-vous et débriefs de visio", "Transcription automatique des appels enregistrés", "Connecteur Claude"] as const;
 /**
  * Fonctions Premium (briefs, débriefs, transcription par Trustpipe, connecteur Claude) :
- * réservées à Premium (et aux anciennes formules). Essai de 7 jours avec carte enregistrée : l'espace choisit sa formule avant d'entrer, le premier prélèvement a lieu au bout de 7 jours.
+ * réservées à Premium (et aux anciennes formules). L'espace choisit sa formule avant d'entrer, sans période d'essai.
  */
 export const hasPremium = (org: { plan: string }) => org.plan !== "agency" && org.plan !== "starter";
 /** Analyse IA des appels (résumés, objections, relances automatiques) et assistant IA : tout sauf Découverte. */
@@ -57,7 +57,7 @@ export type PlanId = keyof typeof PLANS;
 /** Prix affiché à la française : 24,99 ou 50. */
 export const euros = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
-/** Essai de 7 jours : la carte est enregistrée à la souscription, le premier prélèvement a lieu à la fin de l'essai. */
+/** Durée d'un essai accordé à la main (admin). Plus d'essai gratuit à la souscription ; les essais déjà en cours vont à leur terme. */
 export const TRIAL_DAYS = 7;
 
 /** L'espace est utilisable (essai en cours ou abonnement actif). Sinon : lecture seule. */

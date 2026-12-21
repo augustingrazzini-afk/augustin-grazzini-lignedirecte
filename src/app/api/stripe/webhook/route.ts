@@ -33,13 +33,13 @@ export async function POST(req: Request) {
       if (subId) await applySubscription(await stripe().subscriptions.retrieve(subId));
     } else if (s.client_reference_id) {
       // Lien de paiement : la formule vient des métadonnées du lien. Les notifications customer.subscription.* qui suivent
-      // donnent la date exacte de fin d'essai.
+      // donnent l'état exact de l'abonnement.
       const plan = ["starter", "agency", "premium", "solo", "solo_plus"].includes(s.metadata?.plan || "") ? s.metadata!.plan : null;
       const period = isPeriod(s.metadata?.period) ? s.metadata!.period : null;
       await db.organization.update({
         where: { id: s.client_reference_id },
         data: { ...(customer ? { stripeCustomerId: customer } : {}), ...(subId ? { stripeSubscriptionId: subId } : {}), ...(plan ? { plan } : {}), ...(period ? { billingPeriod: period } : {}),
-          // Essai de 7 jours : rien n'est débité à la souscription, le premier prélèvement arrive à la fin de l'essai.
+          // Rien à payer à la souscription (ancien lien avec essai, code à 100 %) : accès provisoire, précisé par les notifications suivantes.
           ...(s.payment_status === "no_payment_required" ? { subscriptionStatus: "trialing", trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 864e5) } : { subscriptionStatus: "active" }) },
       }).catch((e) => console.error("webhook lien de paiement", e));
     }

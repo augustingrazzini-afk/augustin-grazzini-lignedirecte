@@ -57,7 +57,7 @@ export function PlanCards({ cards, canBuy, checkout, seats: initial = 1 }: { car
                 {c.yes.map((t) => <li key={t}>{t}</li>)}
                 {c.no.map((t) => <li key={t} className="plan-no">{t}</li>)}
               </ul>
-              {canBuy && <button className={`btn${best ? " primary" : ""}`} disabled={!link && !checkout}>Essayer {c.name} 7 jours</button>}
+              {canBuy && <button className={`btn${best ? " primary" : ""}`} disabled={!link && !checkout}>Choisir {c.name}</button>}
               {canBuy && link && <p className="muted small" style={{ margin: "8px 0 0" }}>Indiquez {seats} {seats > 1 ? "utilisateurs" : "utilisateur"} sur la page de paiement (modifiable ensuite).</p>}
             </form>
           );
@@ -86,7 +86,7 @@ export function SitePrices({ cards, start }: { cards: Omit<Card, "links">[]; sta
               {c.yes.map((t) => <li key={t}>{t}</li>)}
               {c.no.map((t) => <li key={t} className="no">{t}</li>)}
             </ul>
-            <a className="b" href={start}>ESSAYER 7 JOURS →</a>
+            <a className="b" href={start}>CHOISIR →</a>
           </div>
         ))}
       </div>

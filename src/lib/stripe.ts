@@ -20,7 +20,7 @@ export const stripeEnabled = () => {
  * la clé live n'est pas configurée. Le client paie sur Stripe ; l'éditeur active ensuite le compte depuis « Inscriptions ».
  */
 const isStripeLink = (u?: string) => !!u && /^https:\/\/(buy|billing)\.stripe\.com\//.test(u);
-/** Liens de paiement Stripe (adresses publiques) par formule et par rythme : essai de 7 jours, carte obligatoire. */
+/** Liens de paiement Stripe (adresses publiques) par formule et par rythme : carte obligatoire, sans essai. */
 const LINKS: Record<string, Record<Period, string>> = {
   starter: { month: "https://buy.stripe.com/fZu4gBctIfgk8Qw9g77bW0u", quarter: "https://buy.stripe.com/bJebJ31P45FKgiYfEv7bW0m", year: "https://buy.stripe.com/9B64gB79od8c2s877Z7bW0n" },
   agency: { month: "https://buy.stripe.com/7sY14p51g5FK0k04ZR7bW0v", quarter: "https://buy.stripe.com/7sY00lgJYd8ceaQ0JB7bW0p", year: "https://buy.stripe.com/7sY7sN51g3xCc2Ibof7bW0q" },

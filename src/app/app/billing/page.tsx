@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
     <>
       <PageTop title="Abonnement" subtitle="Démo · formule Premium" />
       <div className="card"><p>Vous visitez la démo : toutes les fonctions Premium sont ouvertes, avec des données fictives.</p>
-        <p className="muted">Pour brancher vos propres appels, créez votre compte : 7 jours d&apos;essai, dès 29,99 € HT par mois.</p>
+        <p className="muted">Pour brancher vos propres appels, créez votre compte : sans engagement, dès {euros(PLANS.starter.price)} € HT par utilisateur et par mois.</p>
         <p><a className="btn primary" href="/demo/quitter">Créer mon compte →</a> <Link className="btn" href="/#tarifs">Voir les tarifs</Link></p></div>
     </>
   );
@@ -64,7 +64,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
   return (
     <>
       <PageTop title="Abonnement" subtitle={subscribed ? `${plan.name} · ${STATUS[org.subscriptionStatus] || ""}` : "Choisissez votre formule"} />
-      {(ok || (sp as any).paye) && <div className="banner ok">Merci ! Votre carte est enregistrée : vos 7 jours d'essai démarrent, rien n'est débité avant leur terme.</div>}
+      {(ok || (sp as any).paye) && <div className="banner ok">Merci ! Votre abonnement est enregistré.</div>}
       {sp.cancelled && <div className="banner ok">C&apos;est noté : votre abonnement est résilié{endDate ? ` et prendra fin le ${endDate}` : ""}. Aucun autre prélèvement ne sera fait. Vous gardez l&apos;accès jusque-là.</div>}
       {sp.resumed && <div className="banner ok">Votre abonnement continue normalement.</div>}
       {sp.err && <div className="banner err">La demande n&apos;a pas abouti. Réessayez ou écrivez-nous.</div>}

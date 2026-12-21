@@ -22,8 +22,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
   // Paiement par lien Stripe : la confirmation arrive par notification, quelques secondes après le retour ici.
   if (sp.paye) return (
     <div className="auth trial"><meta httpEquiv="refresh" content="3" />
-      <div className="trial-box"><Logo size={26} /><h1>C&apos;est parti : 7 jours d&apos;essai</h1>
-        <p className="muted">Votre carte est enregistrée, rien n&apos;est débité aujourd&apos;hui. Votre espace s&apos;ouvre, cette page s&apos;actualise toute seule. Si rien ne se passe d&apos;ici une minute, <Link href="/app">ouvrez votre espace</Link>.</p></div>
+      <div className="trial-box"><Logo size={26} /><h1>C&apos;est parti</h1>
+        <p className="muted">Votre abonnement est enregistré. Votre espace s&apos;ouvre, cette page s&apos;actualise toute seule. Si rien ne se passe d&apos;ici une minute, <Link href="/app">ouvrez votre espace</Link>.</p></div>
     </div>
   );
   return (
@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
       <div className="trial-box">
         <Logo size={26} />
         <h1>Choisissez votre formule</h1>
-        <p className="muted"><b>7 jours d&apos;essai</b> : votre carte est enregistrée sur Stripe mais n&apos;est débitée qu&apos;au bout de 7 jours. Si vous résiliez avant, vous ne payez rien. Ensuite, paiement au mois <b>sans engagement</b>, ou moins cher au trimestre et à l&apos;année.</p>
+        <p className="muted">Paiement sécurisé par Stripe, au mois <b>sans engagement</b>, ou moins cher au trimestre et à l&apos;année. Vous résiliez quand vous voulez depuis la page Abonnement.</p>
         {err && <div className="banner err">Le paiement n&apos;a pas abouti. Réessayez ou choisissez une autre carte.</div>}
         {m.role !== "owner" ? (
           <div className="banner">Le propriétaire de l&apos;espace « {org.name} » doit choisir la formule. Revenez ensuite sur cette page.</div>
