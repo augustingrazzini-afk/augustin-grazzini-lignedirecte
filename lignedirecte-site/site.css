@@ -993,3 +993,60 @@ h2 { font-style: normal; font-weight: 400; letter-spacing: -0.025em; }
 /* Vidéo YouTube */
 .yt { position: relative; margin-top: 36px; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: var(--ink); }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* WW Model, disposition du Miro */
+.wm { --ln: rgba(20,26,46,.28); --yel: #FFF1A6; --grn: #2DC75C; --mint: #D9F5E2; --sky: #DCE8FF; margin-top: 48px; display: flex; flex-direction: column; align-items: center; }
+.wm-v { display: block; position: relative; width: 2px; height: 40px; background: var(--ln); flex: none; }
+.wm-v::after { content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); border: 6px solid transparent; border-top: 8px solid rgba(20,26,46,.45); border-bottom: 0; }
+.wm-a { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px) minmax(0,1fr); column-gap: 64px; align-items: end; }
+.wm-intro { grid-column: 1; position: relative; margin: 0; background: #fff; border-radius: 20px; padding: 24px 26px; font-family: var(--display); font-size: 21px; line-height: 1.35; color: var(--ink); box-shadow: 0 1px 0 rgba(20,26,46,.06), 0 18px 40px -24px rgba(20,26,46,.25); }
+.wm-intro em { color: var(--blue); }
+.wm-intro::after { content: ""; position: absolute; top: calc(100% - 58px); right: -64px; width: 64px; height: 2px; background: var(--ln); }
+.wm-intro::before { content: ""; position: absolute; top: calc(100% - 63px); right: -64px; border: 6px solid transparent; border-left: 8px solid rgba(20,26,46,.45); border-right: 0; }
+.wm-core { grid-column: 2; display: flex; flex-direction: column; align-items: center; }
+.wm-consult { background: var(--mint); color: #145C2E; font-family: var(--sans2); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 14px 22px; border-radius: 999px; text-align: center; }
+.wm-ww { width: 100%; text-align: center; background: var(--yel); color: var(--ink); font-family: var(--display); font-style: italic; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; padding: 30px 20px; border-radius: 22px; box-shadow: 0 22px 44px -26px rgba(120,100,0,.5); }
+.wm-ww sup { font-family: var(--sans2); font-style: normal; font-size: .32em; margin-left: .1em; vertical-align: super; }
+.wm-pillars { list-style: none; margin: 0; padding: 22px 0 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; position: relative; }
+.wm-pillars::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 2px; background: var(--ln); }
+.wm-pillars li { position: relative; background: #fff; border-radius: 20px; overflow: visible; text-align: center; box-shadow: 0 18px 40px -26px rgba(20,26,46,.3); }
+.wm-pillars li::before { content: ""; position: absolute; top: -22px; left: 50%; width: 2px; height: 22px; background: var(--ln); }
+.wm-pillars li::after { content: ""; position: absolute; bottom: -24px; left: 50%; width: 2px; height: 24px; background: var(--ln); }
+.wm-pillars b { display: block; background: var(--grn); color: #fff; font-family: var(--sans2); font-weight: 600; font-size: 19px; padding: 16px 10px; border-radius: 20px 20px 0 0; }
+.wm-pillars span { display: block; padding: 16px 18px 22px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.wm-d { width: 100%; margin-top: 24px; padding-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 48px; position: relative; }
+.wm-d::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 2px; background: var(--ln); }
+.wm-d::after { content: ""; position: absolute; top: 0; left: calc(25% - 12px); width: 2px; height: 40px; background: var(--ln); }
+.wm-left, .wm-right { display: flex; flex-direction: column; align-items: center; }
+.wm-roi { position: relative; width: min(100%, 360px); background: var(--yel); border-radius: 22px; padding: 24px 26px; text-align: center; box-shadow: 0 22px 44px -26px rgba(120,100,0,.5); }
+.wm-roi strong { display: block; font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(48px, 5.4vw, 76px); line-height: 1; color: var(--ink); }
+.wm-roi span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.5; color: #4B4A3A; }
+.wm-out { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.wm-out div { background: var(--mint); border-radius: 18px; padding: 18px 18px; text-align: center; }
+.wm-out b { display: block; font-family: var(--sans2); font-weight: 600; font-size: 17px; color: #145C2E; }
+.wm-out span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.wm-study { position: relative; background: var(--sky); border-radius: 20px; padding: 22px 24px; }
+.wm-study::before { content: ""; position: absolute; top: 70px; right: 100%; width: calc(48px + (100% - 360px) / 2 + 0px); height: 2px; background: var(--ln); }
+.wm-study b { display: block; font-family: var(--sans2); font-weight: 600; font-size: 14px; letter-spacing: .02em; color: #1E3A8A; }
+.wm-study span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.55; color: #33405F; }
+.wm-quote { margin: 0; background: var(--ink); color: #fff; border-radius: 20px; padding: 24px 26px; font-family: var(--display); font-style: italic; font-size: 22px; line-height: 1.35; text-align: center; }
+@media (max-width: 960px) {
+  .wm-a { grid-template-columns: minmax(0,1fr); row-gap: 0; }
+  .wm-intro { grid-column: 1; margin-bottom: 0; }
+  .wm-intro::before, .wm-intro::after { display: none; }
+  .wm-core { grid-column: 1; }
+  .wm-core::before { content: ""; display: block; width: 2px; height: 40px; background: var(--ln); }
+  .wm-pillars { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .wm-pillars::before { left: 25%; right: 25%; }
+  .wm-pillars li:nth-child(n+3)::before, .wm-pillars li:nth-child(-n+2)::after { display: none; }
+  .wm-d { grid-template-columns: minmax(0,1fr); row-gap: 40px; }
+  .wm-d::before { left: 25%; right: 25%; }
+  .wm-d::after { left: calc(50% - 1px); }
+  .wm-study::before { display: none; }
+}
+@media (max-width: 560px) {
+  .wm-pillars { grid-template-columns: minmax(0,1fr); gap: 16px; padding-top: 0; }
+  .wm-pillars::before, .wm-d::before, .wm-pillars li::before, .wm-pillars li::after { display: none; }
+  .wm-d { margin-top: 0; }
+  .wm-out { grid-template-columns: minmax(0,1fr); }
+}
