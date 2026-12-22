@@ -1137,3 +1137,27 @@ h2 { font-weight: 700 !important; letter-spacing: -0.035em !important; line-heig
 .dark.final .btn-line { background: rgba(255,255,255,.1) !important; color: #fff !important; }
 @media (max-width: 640px) { .dark.final { padding: 48px 20px 52px !important; } }
 .hero h1.roi { line-height: 1.08 !important; }
+
+/* v3 adoucie : moins saturé, plus reposant */
+:root { --blue: #2F55D4; --yel: #FFE27A; --soft: #F3F5F9; }
+.hero { background: #FFFFFF !important; color: var(--ink) !important; border-radius: 0 !important; padding: 48px 0 40px !important; }
+.hero .kick { background: #E9EEFB !important; color: var(--blue) !important; }
+.hero .kick .bdot { background: var(--blue) !important; }
+.hero h1.roi { color: var(--ink) !important; }
+.hero h1.roi em { background: none !important; color: var(--blue) !important; padding: 0 !important; }
+.hero .req { background: var(--soft) !important; color: var(--muted) !important; }
+.hero .req b { color: var(--ink) !important; }
+.hero .sub { color: var(--muted) !important; }
+.hero .lead { color: var(--muted) !important; }
+.hero .lead b { color: var(--ink) !important; }
+.hero .btn-dark { background: var(--ink) !important; color: #fff !important; }
+.hero .btn-line { background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px #D9DEE8 !important; }
+.quote { background: #EEF2FC !important; }
+.quote .hl { background: none !important; color: var(--blue) !important; padding: 0 !important; }
+.quote .sig img { border-color: #fff !important; }
+.wm-quote { background: var(--ink) !important; }
+.dark.final .btn-blue, .dark.final .btn-dark { background: #fff !important; color: var(--ink) !important; }
+.dark.final .tag { color: #AFC0F5 !important; }
+.tag i, .kick .bdot { background: var(--blue) !important; }
+.wm { --yel: #FFF0B8 !important; }
+.wm-ww, .wm-roi { background: #FFF0B8 !important; }
