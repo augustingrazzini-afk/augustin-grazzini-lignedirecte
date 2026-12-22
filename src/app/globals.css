@@ -1150,3 +1150,6 @@ mark.todo { background: rgba(245,184,61,.18); color: var(--amber); }
 .seat-pick input { width: 58px; height: 32px; text-align: center; border: 1px solid var(--stroke-2, #D3C6B1); border-radius: 8px; font: inherit; font-weight: 700; color: var(--ink); background: #fff; -moz-appearance: textfield; }
 .seat-pick input::-webkit-outer-spin-button, .seat-pick input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .seat-total { font-size: 13px; margin: 0 0 10px; color: var(--ink); }
+/* Signature « by LigneDirecte » sous le mot Trustpipe */
+.tp-logo-by { flex-direction: column; align-items: flex-start; gap: .22em; }
+.tp-by { font-family: Inter, Arial, sans-serif; font-weight: 600; font-size: .5em; letter-spacing: .02em; text-transform: none; color: var(--muted, #6b6259); line-height: 1; white-space: nowrap; }

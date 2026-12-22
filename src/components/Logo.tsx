@@ -19,11 +19,12 @@ export function LogoMark({ size = 36 }: { size?: number; onDark?: boolean }) {
   );
 }
 
-/** Le mot « TRUSTPIPE » seul, en gros (sans symbole ni signature). `onDark` pour les fonds sombres. */
-export function Logo({ size = 22, onDark = false }: { size?: number; onDark?: boolean; by?: boolean }) {
+/** Le mot « TRUSTPIPE », en gros, avec la signature « by LigneDirecte » dessous (`by={false}` pour l'enlever). `onDark` pour les fonds sombres. */
+export function Logo({ size = 22, onDark = false, by = true }: { size?: number; onDark?: boolean; by?: boolean }) {
   return (
-    <span className="tp-logo" style={{ fontSize: size }}>
+    <span className={`tp-logo${by ? " tp-logo-by" : ""}`} style={{ fontSize: size }}>
       <span className="tp-word" style={{ color: onDark ? "#EDE9E1" : "var(--ink, #140700)", fontFamily: "\"Unbounded Variable\", \"Arial Black\", sans-serif", fontWeight: 900, textTransform: "uppercase", letterSpacing: ".01em", fontSize: "1.25em", lineHeight: 1 }}>Trustpipe<sup className="tp-tm" aria-label="marque">™</sup></span>
+      {by && <span className="tp-by" style={{ color: onDark ? "rgba(237,233,225,.7)" : undefined }}>by LigneDirecte</span>}
     </span>
   );
 }

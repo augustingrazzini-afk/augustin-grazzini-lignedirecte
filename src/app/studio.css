@@ -480,3 +480,7 @@
 .studio .st-seat-total { font-size: 14px; color: var(--o); margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(128,120,110,.3); }
 .studio .st-pr .best .st-seat-total { color: var(--ink); }
 .studio .st-seats { margin: 14px 0 22px; display: flex; }
+/* Signature « by LigneDirecte » sous TRUSTPIPE */
+.st-logo { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+.st-logo-w { display: inline-flex; align-items: center; }
+.st-logo .tp-by { font-size: 11px; letter-spacing: .04em; opacity: .75; }

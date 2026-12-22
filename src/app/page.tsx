@@ -131,7 +131,7 @@ export default async function Home() {
     <div className="studio">
 
       <header className="st-rail">
-        <Link href="/" className="st-logo" aria-label="Trustpipe, accueil">TRUSTPIPE<sup className="tp-tm" aria-label="marque">™</sup></Link>
+        <Link href="/" className="st-logo" aria-label="Trustpipe by LigneDirecte, accueil"><span className="st-logo-w">TRUSTPIPE<sup className="tp-tm" aria-label="marque">™</sup></span><span className="tp-by">by LigneDirecte</span></Link>
         <nav className="st-links" aria-label="Sections">
           <a href="#demo">Démo</a>
           <a href="#equipe">Votre équipe</a>

@@ -44,7 +44,7 @@ export default function Page() {
   return (
     <div className="studio">
       <header className="st-rail">
-        <Link href="/" className="st-logo" aria-label="Trustpipe, accueil">TRUSTPIPE<sup className="tp-tm" aria-label="marque">™</sup></Link>
+        <Link href="/" className="st-logo" aria-label="Trustpipe by LigneDirecte, accueil"><span className="st-logo-w">TRUSTPIPE<sup className="tp-tm" aria-label="marque">™</sup></span><span className="tp-by">by LigneDirecte</span></Link>
         <nav className="st-links" aria-label="Sections"><a href="#comment">Comment ça marche</a><a href="#capacites">Ce qu&apos;il sait faire</a><a href="#questions">Questions</a><Link className="st-push st-keep" href="/login">Connexion</Link></nav>
         <Link className="st-go" href="/inscription">COMMENCER <span aria-hidden="true">→</span></Link>
       </header>
