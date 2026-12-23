@@ -1277,3 +1277,5 @@ details.ct[open] > summary::after { transform: translateY(1px) rotate(-135deg); 
 @media (max-width: 480px) { .sim-grid { grid-template-columns: minmax(0,1fr); } }
 
 .sim-hint { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+.sim-multi { font-family: var(--body, inherit); font-weight: 500; font-size: 13.5px; color: var(--muted); margin-left: 8px; }

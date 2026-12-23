@@ -284,11 +284,11 @@
           </div>
         </fieldset>
         <fieldset class="sim-q">
-          <legend>Vos cibles</legend>
+          <legend>Vos cibles <small class="sim-multi">plusieurs choix possibles</small></legend>
           <div class="sim-opts sim-days">
-            <label><input type="radio" name="t" value="0"><span>PME</span></label>
-            <label><input type="radio" name="t" value="1" checked><span>ETI</span></label>
-            <label><input type="radio" name="t" value="2"><span>Grands comptes</span></label>
+            <label><input type="checkbox" name="t" value="0"><span>PME</span></label>
+            <label><input type="checkbox" name="t" value="1" checked><span>ETI</span></label>
+            <label><input type="checkbox" name="t" value="2"><span>Grands comptes</span></label>
           </div>
           <p class="sim-hint">PME : moins de 250 salariés · ETI : 250 à 4&nbsp;999 · Grand compte : 5&nbsp;000 et plus.</p>
         </fieldset>
@@ -329,12 +329,15 @@
         var T=['PME','ETI','grands comptes'], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), nb='\u00a0';
         function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
-        var lastE=0;
+        var lastE=0, lastT=null;
+        document.querySelectorAll('#simform input[name="t"]').forEach(function(x){x.addEventListener('change',function(){lastT=x;});});
         function run(){
-          var lv=LV[+val('lv')], d=+val('d'), ti=+val('t'), e=+val('e');
+          var tc=document.querySelectorAll('#simform input[name="t"]:checked'); if(!tc.length&&lastT){lastT.checked=true;tc=[lastT];}
+          var tis=Array.prototype.map.call(tc,function(x){return +x.value;});
+          var lv=LV[+val('lv')], d=+val('d'), e=+val('e');
           if(e&&d<5){if(lastE!==1){document.querySelector('#simform input[name="d"][value="5"]').checked=true;d=5;}else{document.querySelector('#simform input[name="e"][value="0"]').checked=true;e=0;}}
           lastE=e;
-          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=Math.round(lv[2]*(e?K:1)), t=RDV[e][ti];
+          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=Math.round(lv[2]*(e?K:1)), rdvTxt=tis.map(function(i){return (tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'')+RDV[e][i]+nb+'€';}).join(' · ');
           var lo=rl*h, hi=rh*h;
           var acv=parseFloat(document.getElementById('s-acv').value)||0;
           var be=acv>0?Math.max(1,Math.ceil(hi/acv)):0;
@@ -343,9 +346,9 @@
           document.getElementById('s-days').textContent=f.format(h)+nb+'h';
           document.getElementById('s-rate').textContent=rl+' – '+rh+nb+'€/h';
           document.getElementById('s-fixe').textContent=f.format(lo)+' – '+f.format(hi)+nb+'€';
-          document.getElementById('s-rdv').textContent=t+nb+'€';
+          document.getElementById('s-rdv').textContent=rdvTxt;
           document.getElementById('s-be').textContent=be?be+(be>1?' deals signés':' deal signé'):'–';
-          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' – '+rh+' €/h\n- Cibles : '+T[ti]+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+f.format(lo)+' – '+f.format(hi)+' €\n- Prix par rendez-vous qualifié : '+t+' €\n\nOn en parle ?\n\n';
+          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' – '+rh+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+f.format(lo)+' – '+f.format(hi)+' €\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n\nOn en parle ?\n\n';
           document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
         }
         document.getElementById('simform').addEventListener('input',run);
