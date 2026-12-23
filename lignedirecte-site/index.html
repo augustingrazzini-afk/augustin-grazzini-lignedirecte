@@ -267,10 +267,9 @@
         <fieldset class="sim-q">
           <legend>Niveau du SDR</legend>
           <div class="sim-opts sim-lv">
-            <label><input type="radio" name="lv" value="0"><span><b>Junior</b><small>1 à 2 ans d'expérience</small><em>33 – 47 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="1" checked><span><b>Mid-level</b><small>2 à 4 ans</small><em>47 – 60 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="2"><span><b>Senior</b><small>4 ans et plus</small><em>60 – 73 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="3"><span><b>Expert</b><small>Spécialisé sur votre marché</small><em>73 – 93 €/h</em></span></label>
+            <label><input type="radio" name="lv" value="1" checked><span><b>Mid-level</b><small>5 à 7 ans d'expérience</small><em>47 – 60 €/h</em></span></label>
+            <label><input type="radio" name="lv" value="2"><span><b>Senior</b><small>7 à 10 ans</small><em>60 – 73 €/h</em></span></label>
+            <label><input type="radio" name="lv" value="3"><span><b>Expert</b><small>10 ans et plus</small><em>73 – 93 €/h</em></span></label>
           </div>
         </fieldset>
         <fieldset class="sim-q">
@@ -325,7 +324,7 @@
       </div>
       <script>
       (function(){
-        var LV=[['Junior',33,47],['Mid-level',47,60],['Senior',60,73],['Expert',73,93]];
+        var LV=[null,['Mid-level',47,60],['Senior',60,73],['Expert',73,93]];
         var T=['PME','ETI','grands comptes'], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), nb='\u00a0';
         function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
@@ -377,7 +376,7 @@
       </div>
       <div class="faq rv">
         <details><summary>C'est quoi, un rendez-vous « qualifié » ?</summary><p>Un rendez-vous accepté par un décideur (ou son bras droit) qui correspond aux critères écrits ensemble avant le premier appel : taille, secteur, fonction, besoin. Pas de débat en fin de mois.</p></details>
-        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un fixe selon le niveau du SDR et ses jours par semaine (de 33 à 93 € de l'heure, sur des journées de 7,5 h), et un prix fixe par rendez-vous qualifié, qui dépend de la cible (163 € PME, 343 € ETI, 587 € grand compte ; moins avec un engagement de 4 mois) (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Le simulateur plus haut vous donne une estimation ; les montants définitifs sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un fixe selon le niveau du SDR et ses jours par semaine (de 47 à 93 € de l'heure, sur des journées de 7,5 h), et un prix fixe par rendez-vous qualifié, qui dépend de la cible (163 € PME, 343 € ETI, 587 € grand compte ; moins avec un engagement de 4 mois) (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Le simulateur plus haut vous donne une estimation ; les montants définitifs sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
         <details><summary>Quand démarrons-nous ?</summary><p>Votre SDR freelance passe ses premiers appels dès la semaine 1 après votre feu vert. D'abord le brief, puis le fichier et le discours, puis les appels.</p></details>
         <details><summary>Je peux écouter les appels ?</summary><p>Oui. Sur Trustpipe, vous voyez en direct tous les appels passés pour vous, avec l'enregistrement, un résumé et les objections entendues.</p></details>
       </div>
