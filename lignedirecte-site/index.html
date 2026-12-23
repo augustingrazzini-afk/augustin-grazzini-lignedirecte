@@ -212,11 +212,11 @@
           </div>
         </fieldset>
         <fieldset class="sim-q">
-          <legend>Vos cibles <small class="sim-multi">plusieurs choix possibles</small></legend>
+          <legend>Votre cible</legend>
           <div class="sim-opts sim-days">
-            <label><input type="checkbox" name="t" value="0"><span>PME</span></label>
-            <label><input type="checkbox" name="t" value="1" checked><span>ETI</span></label>
-            <label><input type="checkbox" name="t" value="2"><span>Grands comptes</span></label>
+            <label><input type="radio" name="t" value="0"><span>PME</span></label>
+            <label><input type="radio" name="t" value="1" checked><span>ETI</span></label>
+            <label><input type="radio" name="t" value="2"><span>Grands comptes</span></label>
           </div>
           <p class="sim-hint">PME : moins de 250 salariés · ETI : 250 à 4&nbsp;999 · Grand compte : 5&nbsp;000 et plus.</p>
         </fieldset>
@@ -302,8 +302,8 @@
           document.getElementById('s-ca').textContent=f.format(ca)+nb+'€';
           document.getElementById('s-roi').textContent=roiTxt;
           document.getElementById('s-roi2').textContent=roiTxt;
-          document.getElementById('s-split').textContent=tis.length>1?'. Temps d\'appel réparti à parts égales entre vos cibles.':'.';
-          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n- Coût par rendez-vous, tout compris : '+allTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
+          document.getElementById('s-split').textContent='.';
+          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cible : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n- Coût par rendez-vous, tout compris : '+allTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
           document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
         }
         document.getElementById('simform').addEventListener('input',run);
