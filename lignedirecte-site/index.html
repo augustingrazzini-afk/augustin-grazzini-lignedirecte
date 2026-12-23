@@ -257,9 +257,8 @@
         </fieldset>
         <fieldset class="sim-q">
           <legend>Vos chiffres, pour calculer votre ROI</legend>
-          <div class="sim-nums">
+          <div class="sim-nums sim-nums2">
             <label class="sim-acv"><span>Panier moyen</span><span class="f"><input type="number" id="s-acv" value="15000" min="0" step="500" inputmode="numeric"><i>€</i></span></label>
-            <label class="sim-acv"><span>Rendez-vous qualifiés par mois</span><span class="f"><input type="number" id="s-nrdv" value="10" min="0" step="1" inputmode="numeric"></span></label>
             <label class="sim-acv"><span>Taux de conversion</span><span class="f"><input type="number" id="s-conv" value="20" min="0" max="100" step="1" inputmode="decimal"><i>%</i></span></label>
           </div>
         </fieldset>
@@ -272,13 +271,14 @@
           <div><span>Fixe mensuel</span><b id="s-fixe">2&nbsp;820 – 3&nbsp;600&nbsp;€</b></div>
           <div><span>Par rendez-vous qualifié</span><b id="s-rdv">343&nbsp;€</b></div>
         </div>
-        <div class="sim-grid sim-roi">
+        <div class="sim-grid sim-roi sim-5">
+          <div><span>Rendez-vous qualifiés par mois</span><b id="s-nr">–</b></div>
           <div><span>Coût mensuel (fixe + RDV)</span><b id="s-cost">–</b></div>
           <div><span>Deals signés</span><b id="s-deals">–</b></div>
           <div><span>CA généré</span><b id="s-ca">–</b></div>
           <div class="hit"><span>ROI mensuel</span><b id="s-roi">–</b></div>
         </div>
-        <p class="sim-f">ROI = CA généré (RDV × taux de conversion × panier moyen) ÷ coût mensuel (fixe + RDV × prix du RDV)<span id="s-split"></span></p>
+        <p class="sim-f">Rendez-vous estimés pour 4 jours par mois : 17 en PME, 13 en ETI, 10 en grands comptes. ROI = CA généré (RDV × taux de conversion × panier moyen) ÷ coût mensuel (fixe + RDV × prix du RDV)<span id="s-split"></span></p>
         <p class="sim-note">30 h par mois minimum. Un rendez-vous qualifié, c'est un décideur de votre cible, avec un besoin concret, qui vient en sachant pourquoi. Les critères précis sont validés avec vous avant le lancement. Estimation indicative.</p>
         <div class="roi-cta">
           <p>Votre ROI estimé : <b id="s-roi2">–</b>. On en parle ?</p>
@@ -294,7 +294,7 @@
       <script>
       (function(){
         var LV=[null,['Mid-level',47,60],['Senior',60,73],['Expert',66,null]];
-        var T=['PME','ETI','grands comptes'], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
+        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}), nb='\u00a0';
         function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
         function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
@@ -308,7 +308,7 @@
           lastE=e;
           var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=lv[2]?Math.round(lv[2]*(e?K:1)):0, rdvTxt=tis.map(function(i){return (tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'')+RDV[e][i]+nb+'€';}).join(' · ');
           var lo=rl*h, hi=rh*h;
-          var acv=num('s-acv'), nr=num('s-nrdv'), cv=Math.min(num('s-conv'),100)/100;
+          var acv=num('s-acv'), nr=Math.round(d*tis.reduce(function(x,i){return x+NR[i];},0)/tis.length), cv=Math.min(num('s-conv'),100)/100;
           var pr=tis.reduce(function(x,i){return x+RDV[e][i];},0)/tis.length;
           var deals=nr*cv, ca=deals*acv, cLo=lo+nr*pr, cHi=(hi||lo)+nr*pr;
           function rng(a,b,suf){return (hi?f.format(a)+' – '+f.format(b):'dès '+f.format(a))+nb+suf;}
@@ -320,12 +320,13 @@
           document.getElementById('s-rate').textContent=hi?rl+' – '+rh+nb+'€/h':'dès '+rl+nb+'€/h';
           document.getElementById('s-fixe').textContent=rng(lo,hi,'€');
           document.getElementById('s-rdv').textContent=rdvTxt;
+          document.getElementById('s-nr').textContent=nr+' RDV';
           document.getElementById('s-cost').textContent=costTxt;
           document.getElementById('s-deals').textContent=g.format(deals)+(deals>=2?' deals':' deal');
           document.getElementById('s-ca').textContent=f.format(ca)+nb+'€';
           document.getElementById('s-roi').textContent=roiTxt;
           document.getElementById('s-roi2').textContent=roiTxt;
-          document.getElementById('s-split').textContent=tis.length>1?'. Rendez-vous répartis à parts égales entre vos cibles.':'.';
+          document.getElementById('s-split').textContent=tis.length>1?'. Temps d\'appel réparti à parts égales entre vos cibles.':'.';
           var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+(hi?rl+' – '+rh:'dès '+rl)+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
           document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
         }
