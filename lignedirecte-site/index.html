@@ -265,11 +265,12 @@
       </form>
       <div class="sim-out" aria-live="polite">
         <div class="sim-head"><span>Votre offre</span><b id="s-title">SDR freelance Mid-level, 2 jours par semaine</b></div>
-        <div class="sim-grid">
+        <div class="sim-grid sim-5">
           <div><span>Heures par mois</span><b id="s-days">60&nbsp;h</b></div>
           <div><span>Taux horaire</span><b id="s-rate">47&nbsp;€/h</b></div>
           <div><span>Fixe mensuel</span><b id="s-fixe">2&nbsp;820&nbsp;€</b></div>
           <div><span>Par rendez-vous qualifié</span><b id="s-rdv">343&nbsp;€</b></div>
+          <div><span>Coût par RDV, tout compris</span><b id="s-all">–</b></div>
         </div>
         <div class="sim-grid sim-roi sim-5">
           <div><span>Rendez-vous qualifiés par mois</span><b id="s-nr">–</b></div>
@@ -278,7 +279,7 @@
           <div><span>CA généré</span><b id="s-ca">–</b></div>
           <div class="hit"><span>ROI mensuel</span><b id="s-roi">–</b></div>
         </div>
-        <p class="sim-f">Rendez-vous estimés pour 4 jours par mois : 17 en PME, 13 en ETI, 10 en grands comptes. ROI = CA généré (RDV × taux de conversion × panier moyen) ÷ coût mensuel (fixe + RDV × prix du RDV)<span id="s-split"></span></p>
+        <p class="sim-f">Rendez-vous estimés pour 4 jours par mois : 17 en PME, 13 en ETI, 10 en grands comptes. Coût par RDV tout compris = (fixe + prix des RDV) ÷ nombre de RDV. ROI = CA généré (RDV × taux de conversion × panier moyen) ÷ coût mensuel (fixe + RDV × prix du RDV)<span id="s-split"></span></p>
         <p class="sim-note">30 h par mois minimum. Un rendez-vous qualifié, c'est un décideur de votre cible, avec un besoin concret, qui vient en sachant pourquoi. Les critères précis sont validés avec vous avant le lancement. Estimation indicative.</p>
         <div class="roi-cta">
           <p>Votre ROI estimé : <b id="s-roi2">–</b>. On en parle ?</p>
@@ -294,7 +295,7 @@
       <script>
       (function(){
         var LV=[null,['Mid-level',47],['Senior',57],['Expert',67]];
-        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
+        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72, MK=[269,460,724], CAP=1.15;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}), nb='\u00a0';
         function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
         function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
@@ -306,11 +307,12 @@
           var lv=LV[+val('lv')], d=+val('d'), e=+val('e');
           if(e&&d<5){if(lastE!==1){document.querySelector('#simform input[name="d"][value="5"]').checked=true;d=5;}else{document.querySelector('#simform input[name="e"][value="0"]').checked=true;e=0;}}
           lastE=e;
-          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, rdvTxt=tis.map(function(i){return (tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'')+RDV[e][i]+nb+'€';}).join(' · ');
+          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, P=[0,1,2].map(function(i){return Math.min(RDV[e][i],Math.floor(MK[i]*CAP-rl*30/NR[i]));}), lab=function(i){return tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'';},
+              rdvTxt=tis.map(function(i){return lab(i)+P[i]+nb+'€';}).join(' · '), allTxt=tis.map(function(i){return lab(i)+Math.round(rl*30/NR[i]+P[i])+nb+'€';}).join(' · ');
           var lo=rl*h, hi=rh*h;
           var acv=num('s-acv'), nr=Math.round(d*tis.reduce(function(x,i){return x+NR[i];},0)/tis.length), cv=Math.min(num('s-conv'),100)/100;
-          var pr=tis.reduce(function(x,i){return x+RDV[e][i];},0)/tis.length;
-          var deals=nr*cv, ca=deals*acv, cLo=lo+nr*pr, cHi=(hi||lo)+nr*pr;
+          var rdvCost=tis.reduce(function(x,i){return x+d*NR[i]/tis.length*P[i];},0);
+          var deals=nr*cv, ca=deals*acv, cLo=lo+rdvCost, cHi=cLo;
           function rng(a,b,suf){return f.format(a)+nb+suf;}
           var costTxt=rng(cLo,cHi,'€');
           var roiTxt=cLo?'x'+g.format(ca/cLo):'–';
@@ -320,6 +322,7 @@
           document.getElementById('s-rate').textContent=rl+nb+'€/h';
           document.getElementById('s-fixe').textContent=rng(lo,hi,'€');
           document.getElementById('s-rdv').textContent=rdvTxt;
+          document.getElementById('s-all').textContent=allTxt;
           document.getElementById('s-nr').textContent=nr+' RDV';
           document.getElementById('s-cost').textContent=costTxt;
           document.getElementById('s-deals').textContent=g.format(deals)+(deals>=2?' deals':' deal');
@@ -327,7 +330,7 @@
           document.getElementById('s-roi').textContent=roiTxt;
           document.getElementById('s-roi2').textContent=roiTxt;
           document.getElementById('s-split').textContent=tis.length>1?'. Temps d\'appel réparti à parts égales entre vos cibles.':'.';
-          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
+          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n- Coût par rendez-vous, tout compris : '+allTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
           document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
         }
         document.getElementById('simform').addEventListener('input',run);
