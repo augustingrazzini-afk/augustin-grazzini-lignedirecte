@@ -1237,3 +1237,41 @@ details.ct[open] > summary::after { transform: translateY(1px) rotate(-135deg); 
 .ct-menu b { display: block; font-weight: 700; font-size: 15.5px; }
 .ct-menu span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 480px) { details.ct { display: block; width: 100%; } details.ct > summary { width: 100%; justify-content: center; box-sizing: border-box; } .ct-menu { left: 0; transform: none; width: 100%; max-width: none; } }
+
+/* Simulateur d'offre */
+.sim { margin-top: 36px; display: grid; gap: 22px; }
+.sim-q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sim-q legend, .sim-q .legend { display: block; padding: 0; margin-bottom: 10px; font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.sim-opts { display: grid; gap: 10px; }
+.sim-lv { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.sim-days { display: flex; flex-wrap: wrap; }
+.sim-opts label { position: relative; cursor: pointer; }
+.sim-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.sim-opts label > span { display: block; height: 100%; box-sizing: border-box; background: var(--soft); border: 2px solid transparent; border-radius: 16px; padding: 14px 16px; color: var(--ink); font-weight: 600; }
+.sim-days label > span { padding: 12px 20px; border-radius: 999px; }
+.sim-lv b { display: block; font-size: 17px; }
+.sim-lv small { display: block; margin-top: 2px; font-weight: 400; font-size: 13.5px; color: var(--muted); }
+.sim-lv em { display: block; margin-top: 10px; font-style: normal; font-weight: 700; font-size: 14.5px; color: var(--blue); }
+.sim-opts input:checked + span { background: #fff; border-color: var(--blue); box-shadow: 0 10px 24px -16px rgba(47,85,212,.6); }
+.sim-opts input:focus-visible + span { outline: 3px solid #AFC0F5; outline-offset: 2px; }
+.sim-acv .f { position: relative; display: block; max-width: 320px; }
+.sim-acv input { width: 100%; box-sizing: border-box; background: var(--soft); color: var(--ink); border: 2px solid transparent; border-radius: 14px; padding: 13px 34px 13px 16px; font: 700 18px var(--display); -moz-appearance: textfield; }
+.sim-acv input::-webkit-outer-spin-button, .sim-acv input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sim-acv input:focus { outline: none; border-color: var(--blue); background: #fff; }
+.sim-acv i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 600; color: var(--muted); }
+.sim-out { margin-top: 26px; background: var(--ink); color: #fff; border-radius: 24px; padding: 30px 32px; }
+.sim-head span { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #AFC0F5; }
+.sim-head b { display: block; margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.02em; }
+.sim-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.sim-grid div { background: rgba(255,255,255,.07); border-radius: 16px; padding: 16px 16px 18px; }
+.sim-grid span { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #AFC0F5; }
+.sim-grid b { display: block; margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; }
+.sim-grid .hit { background: #FFE27A; color: var(--ink); }
+.sim-grid .hit span { color: #6B5A10; }
+.sim-note { margin: 14px 0 0; font-size: 14px; color: #C9D2EA; }
+@media (max-width: 860px) { .sim-lv, .sim-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .sim-out { padding: 24px 20px; } .sim-grid { grid-template-columns: minmax(0,1fr); } .sim-days label { flex: 1 1 auto; } .sim-days label > span { text-align: center; padding: 11px 14px; } }
+
+.sim-grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+@media (max-width: 1100px) { .sim-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 480px) { .sim-grid { grid-template-columns: minmax(0,1fr); } }
