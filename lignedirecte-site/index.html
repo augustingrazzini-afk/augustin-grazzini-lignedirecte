@@ -208,13 +208,45 @@
       <div class="roi-calc">
         <h3>Comment calculer le ROI de votre SDR freelance</h3>
         <p class="roi-f"><span>ROI</span> = (Rendez-vous qualifiés × Taux de conversion × ACV moyen) ÷ Coût mensuel du SDR</p>
-        <p class="roi-ex"><b>Exemple :</b> un SDR freelance à 8&nbsp;000&nbsp;€/mois, 15 rendez-vous qualifiés par mois, 20&nbsp;% de taux de conversion, un ACV de 12&nbsp;000&nbsp;€.</p>
-        <ol class="roi-steps">
-          <li><span>Pipeline mensuel</span><b>15 × 12&nbsp;000&nbsp;€ = 180&nbsp;000&nbsp;€</b></li>
-          <li><span>Deals closés</span><b>15 × 20&nbsp;% = 3 deals</b></li>
-          <li><span>CA généré</span><b>3 × 12&nbsp;000&nbsp;€ = 36&nbsp;000&nbsp;€</b></li>
-          <li class="hit"><span>ROI mensuel</span><b>36&nbsp;000 ÷ 8&nbsp;000 = 4,5x</b></li>
+        <p class="roi-ex">Entrez vos chiffres, le calcul se fait tout seul.</p>
+        <form class="roi-in" id="roiform" onsubmit="return false">
+          <label><span>Coût mensuel du SDR</span><span class="f"><input type="number" id="r-cost" value="8000" min="0" step="100" inputmode="numeric"><i>€</i></span></label>
+          <label><span>Rendez-vous qualifiés par mois</span><span class="f"><input type="number" id="r-rdv" value="15" min="0" step="1" inputmode="numeric"></span></label>
+          <label><span>Taux de conversion</span><span class="f"><input type="number" id="r-conv" value="20" min="0" max="100" step="1" inputmode="decimal"><i>%</i></span></label>
+          <label><span>Panier moyen (ACV)</span><span class="f"><input type="number" id="r-acv" value="12000" min="0" step="500" inputmode="numeric"><i>€</i></span></label>
+        </form>
+        <ol class="roi-steps" aria-live="polite">
+          <li><span>Pipeline mensuel</span><b id="o-pipe">180&nbsp;000&nbsp;€</b></li>
+          <li><span>Deals closés</span><b id="o-deals">3 deals</b></li>
+          <li><span>CA généré</span><b id="o-ca">36&nbsp;000&nbsp;€</b></li>
+          <li class="hit"><span>ROI mensuel</span><b id="o-roi">4,5x</b></li>
         </ol>
+        <div class="roi-cta">
+          <p>Votre ROI estimé : <b id="o-roi2">4,5x</b>. On en parle ?</p>
+          <div class="roi-btns">
+            <a class="rb rb-y" href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener">Réserver 30 min</a>
+            <a class="rb" href="tel:+33656885358">06 56 88 53 58</a>
+            <a class="rb" id="roi-mail" href="mailto:augustingrazzini@lignedirecte.io?subject=Mon%20calcul%20de%20ROI">Envoyer mon calcul par mail</a>
+          </div>
+        </div>
+        <script>
+        (function(){
+          var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+          function v(id){var x=parseFloat(document.getElementById(id).value.replace(',','.'));return isFinite(x)&&x>0?x:0;}
+          function run(){
+            var c=v('r-cost'),r=v('r-rdv'),p=Math.min(v('r-conv'),100)/100,a=v('r-acv');
+            var deals=r*p, ca=deals*a;
+            document.getElementById('o-pipe').textContent=f.format(r*a)+'\u00a0€';
+            document.getElementById('o-deals').textContent=g.format(deals)+(deals>=2?' deals':' deal');
+            document.getElementById('o-ca').textContent=f.format(ca)+'\u00a0€';
+            document.getElementById('o-roi').textContent=c?g.format(ca/c)+'x':'–';
+            document.getElementById('o-roi2').textContent=c?g.format(ca/c)+'x':'–';
+            var body='Bonjour Augustin,\n\nVoici mon calcul de ROI sur lignedirecte.io :\n- Coût mensuel du SDR : '+f.format(c)+' €\n- Rendez-vous qualifiés par mois : '+g.format(r)+'\n- Taux de conversion : '+g.format(p*100)+' %\n- Panier moyen : '+f.format(a)+' €\n\nRésultat : '+f.format(ca)+' € de CA par mois, ROI '+(c?g.format(ca/c)+'x':'–')+'.\n\nOn en parle ?\n\n';
+            document.getElementById('roi-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon calcul de ROI')+'&body='+encodeURIComponent(body);
+          }
+          document.getElementById('roiform').addEventListener('input',run); run();
+        })();
+        </script>
       </div>
     </div>
   </section>

@@ -1203,3 +1203,23 @@ h2 { font-weight: 700 !important; letter-spacing: -0.035em !important; line-heig
 .roi-steps li.hit b { font-size: 22px; }
 @media (max-width: 860px) { .roi-steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 480px) { .roi-calc { padding: 26px 20px; } .roi-steps { grid-template-columns: minmax(0,1fr); } .roi-f { font-size: 13.5px; } }
+
+.roi-in { margin: 16px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.roi-in label { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #C9D2EA; }
+.roi-in .f { position: relative; display: block; }
+.roi-in input { width: 100%; box-sizing: border-box; background: #fff; color: var(--ink); border: 2px solid transparent; border-radius: 12px; padding: 13px 34px 13px 14px; font: 700 18px var(--display); -moz-appearance: textfield; }
+.roi-in input::-webkit-outer-spin-button, .roi-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.roi-in input:focus { outline: none; border-color: #FFE27A; }
+.roi-in i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 600; color: var(--muted); }
+@media (max-width: 860px) { .roi-in { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .roi-in { grid-template-columns: minmax(0,1fr); } }
+
+.roi-cta { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; }
+.roi-cta p { margin: 0; font-size: 18px; color: #fff; }
+.roi-cta p b { color: #FFE27A; }
+.roi-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.rb { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+.rb:hover { background: rgba(255,255,255,.18); }
+.rb-y { background: #FFE27A; color: var(--ink); }
+.rb-y:hover { background: #FFD84D; }
+@media (max-width: 480px) { .roi-btns, .rb { width: 100%; } }
