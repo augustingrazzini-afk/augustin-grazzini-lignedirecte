@@ -1282,3 +1282,16 @@ details.ct[open] > summary::after { transform: translateY(1px) rotate(-135deg); 
 
 .sim-lv { grid-template-columns: repeat(3, minmax(0,1fr)); }
 @media (max-width: 560px) { .sim-lv { grid-template-columns: minmax(0,1fr); } }
+
+/* Simulateur : ROI intégré */
+.sim-nums { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.sim-nums label > span:first-child { display: block; margin-bottom: 6px; font-size: 14.5px; color: var(--muted); }
+.sim-nums .f { max-width: none; }
+.sim-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+.sim-roi { margin-top: 12px; }
+.sim-f { margin: 14px 0 0; font-size: 13.5px; color: #C9D2EA; }
+.cost-link { margin: 18px 0 0; }
+.cost-link a { font-weight: 700; color: var(--blue); text-decoration: none; }
+.cost-link a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .sim-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } .sim-nums { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .sim-grid { grid-template-columns: minmax(0,1fr) !important; } }
