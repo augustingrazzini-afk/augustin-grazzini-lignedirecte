@@ -223,9 +223,9 @@
         <fieldset class="sim-q">
           <legend>Niveau du SDR</legend>
           <div class="sim-opts sim-lv">
-            <label><input type="radio" name="lv" value="1" checked><span><b>Mid-level</b><small>5 à 7 ans d'expérience</small><em>47 – 60 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="2"><span><b>Senior</b><small>7 à 10 ans</small><em>60 – 73 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="3"><span><b>Expert</b><small>10 ans et plus</small><em>66 €/h et plus</em></span></label>
+            <label><input type="radio" name="lv" value="1" checked><span><b>Mid-level</b><small>5 à 7 ans d'expérience</small><em>47 €/h</em></span></label>
+            <label><input type="radio" name="lv" value="2"><span><b>Senior</b><small>7 à 10 ans</small><em>57 €/h</em></span></label>
+            <label><input type="radio" name="lv" value="3"><span><b>Expert</b><small>10 ans et plus</small><em>67 €/h</em></span></label>
           </div>
         </fieldset>
         <fieldset class="sim-q">
@@ -267,8 +267,8 @@
         <div class="sim-head"><span>Votre offre</span><b id="s-title">SDR freelance Mid-level, 2 jours par semaine</b></div>
         <div class="sim-grid">
           <div><span>Heures par mois</span><b id="s-days">60&nbsp;h</b></div>
-          <div><span>Taux horaire</span><b id="s-rate">47 – 60&nbsp;€/h</b></div>
-          <div><span>Fixe mensuel</span><b id="s-fixe">2&nbsp;820 – 3&nbsp;600&nbsp;€</b></div>
+          <div><span>Taux horaire</span><b id="s-rate">47&nbsp;€/h</b></div>
+          <div><span>Fixe mensuel</span><b id="s-fixe">2&nbsp;820&nbsp;€</b></div>
           <div><span>Par rendez-vous qualifié</span><b id="s-rdv">343&nbsp;€</b></div>
         </div>
         <div class="sim-grid sim-roi sim-5">
@@ -293,7 +293,7 @@
       </div>
       <script>
       (function(){
-        var LV=[null,['Mid-level',47,60],['Senior',60,73],['Expert',66,null]];
+        var LV=[null,['Mid-level',47],['Senior',57],['Expert',67]];
         var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}), nb='\u00a0';
         function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
@@ -306,18 +306,18 @@
           var lv=LV[+val('lv')], d=+val('d'), e=+val('e');
           if(e&&d<5){if(lastE!==1){document.querySelector('#simform input[name="d"][value="5"]').checked=true;d=5;}else{document.querySelector('#simform input[name="e"][value="0"]').checked=true;e=0;}}
           lastE=e;
-          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=lv[2]?Math.round(lv[2]*(e?K:1)):0, rdvTxt=tis.map(function(i){return (tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'')+RDV[e][i]+nb+'€';}).join(' · ');
+          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, rdvTxt=tis.map(function(i){return (tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'')+RDV[e][i]+nb+'€';}).join(' · ');
           var lo=rl*h, hi=rh*h;
           var acv=num('s-acv'), nr=Math.round(d*tis.reduce(function(x,i){return x+NR[i];},0)/tis.length), cv=Math.min(num('s-conv'),100)/100;
           var pr=tis.reduce(function(x,i){return x+RDV[e][i];},0)/tis.length;
           var deals=nr*cv, ca=deals*acv, cLo=lo+nr*pr, cHi=(hi||lo)+nr*pr;
-          function rng(a,b,suf){return (hi?f.format(a)+' – '+f.format(b):'dès '+f.format(a))+nb+suf;}
+          function rng(a,b,suf){return f.format(a)+nb+suf;}
           var costTxt=rng(cLo,cHi,'€');
-          var roiTxt=cLo?(hi?'x'+g.format(ca/cHi)+' – x'+g.format(ca/cLo):'jusqu\'à x'+g.format(ca/cLo)):'–';
+          var roiTxt=cLo?'x'+g.format(ca/cLo):'–';
           var title='SDR freelance '+lv[0]+', '+d+(d>1?' jours':' jour')+' par semaine'+(e?', engagement 4 mois':'');
           document.getElementById('s-title').textContent=title;
           document.getElementById('s-days').textContent=f.format(h)+nb+'h';
-          document.getElementById('s-rate').textContent=hi?rl+' – '+rh+nb+'€/h':'dès '+rl+nb+'€/h';
+          document.getElementById('s-rate').textContent=rl+nb+'€/h';
           document.getElementById('s-fixe').textContent=rng(lo,hi,'€');
           document.getElementById('s-rdv').textContent=rdvTxt;
           document.getElementById('s-nr').textContent=nr+' RDV';
@@ -327,7 +327,7 @@
           document.getElementById('s-roi').textContent=roiTxt;
           document.getElementById('s-roi2').textContent=roiTxt;
           document.getElementById('s-split').textContent=tis.length>1?'. Temps d\'appel réparti à parts égales entre vos cibles.':'.';
-          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+(hi?rl+' – '+rh:'dès '+rl)+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
+          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cibles : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
           document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
         }
         document.getElementById('simform').addEventListener('input',run);
@@ -356,7 +356,7 @@
       </div>
       <div class="faq rv">
         <details><summary>C'est quoi, un rendez-vous « qualifié » ?</summary><p>Un rendez-vous accepté par un décideur (ou son bras droit) qui correspond aux critères écrits ensemble avant le premier appel : taille, secteur, fonction, besoin. Pas de débat en fin de mois.</p></details>
-        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un fixe selon le niveau du SDR et ses jours par semaine (à partir de 47 € de l'heure, sur des journées de 7,5 h), et un prix fixe par rendez-vous qualifié, qui dépend de la cible (163 € PME, 343 € ETI, 587 € grand compte ; moins avec un engagement de 4 mois) (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Le simulateur plus haut vous donne une estimation ; les montants définitifs sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un fixe selon le niveau du SDR et ses jours par semaine (47, 57 ou 67 € de l'heure selon le niveau, sur des journées de 7,5 h), et un prix fixe par rendez-vous qualifié, qui dépend de la cible (163 € PME, 343 € ETI, 587 € grand compte ; moins avec un engagement de 4 mois) (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Le simulateur plus haut vous donne une estimation ; les montants définitifs sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
         <details><summary>Quand démarrons-nous ?</summary><p>Votre SDR freelance passe ses premiers appels dès la semaine 1 après votre feu vert. D'abord le brief, puis le fichier et le discours, puis les appels.</p></details>
         <details><summary>Je peux écouter les appels ?</summary><p>Oui. Sur Trustpipe, vous voyez en direct tous les appels passés pour vous, avec l'enregistrement, un résumé et les objections entendues.</p></details>
       </div>
