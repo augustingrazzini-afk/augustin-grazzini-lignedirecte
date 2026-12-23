@@ -1301,3 +1301,6 @@ details.ct[open] > summary::after { transform: translateY(1px) rotate(-135deg); 
 @media (max-width: 1100px) { .sim-5 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
 @media (max-width: 860px) { .sim-nums2 { grid-template-columns: minmax(0,1fr); } .sim-5 { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
 @media (max-width: 480px) { .sim-5 { grid-template-columns: minmax(0,1fr) !important; } }
+
+.sim-min:empty { display: none; }
+.sim-min { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #FFE27A; color: var(--ink); font-weight: 600; font-size: 14.5px; }
