@@ -226,7 +226,7 @@
             <label><input type="radio" name="e" value="0" checked><span>Test d'un mois, puis de mois en mois</span></label>
             <label><input type="radio" name="e" value="1"><span>Engagement 4 mois</span></label>
           </div>
-          <p class="sim-hint">L'engagement 4 mois baisse le taux horaire et le prix des rendez-vous. Il demande 5 jours par semaine (80 jours et plus sur 4 mois).</p>
+          <p class="sim-hint">L'engagement 4 mois baisse le coût par rendez-vous tout compris de 15 %. Il demande 5 jours par semaine (80 jours et plus sur 4 mois).</p>
         </fieldset>
         <fieldset class="sim-q">
           <legend>Vos chiffres, pour calculer votre ROI</legend>
@@ -280,7 +280,7 @@
           var lv=LV[+val('lv')], d=+val('d'), e=+val('e');
           if(e&&d<5){if(lastE!==1){document.querySelector('#simform input[name="d"][value="5"]').checked=true;d=5;}else{document.querySelector('#simform input[name="e"][value="0"]').checked=true;e=0;}}
           lastE=e;
-          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, P=[0,1,2].map(function(i){var top=Math.floor(MK[i]*CAP-rl*30/NR[i]);return e?Math.min(RDV[1][i],top):top;}), lab=function(i){return tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'';},
+          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, P=[0,1,2].map(function(i){return Math.floor(MK[i]*CAP*(e?0.85:1)-rl*30/NR[i]);}), lab=function(i){return tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'';},
               rdvTxt=tis.map(function(i){return lab(i)+P[i]+nb+'€';}).join(' · '), allTxt=tis.map(function(i){return lab(i)+Math.round(rl*30/NR[i]+P[i])+nb+'€';}).join(' · ');
           var lo=rl*h, hi=rh*h;
           var acv=num('s-acv'), nr=Math.round(d*tis.reduce(function(x,i){return x+NR[i];},0)/tis.length), cv=Math.min(num('s-conv'),100)/100;
