@@ -268,7 +268,7 @@
       <script>
       (function(){
         var LV=[null,['Mid-level',47],['Senior',57],['Expert',67]];
-        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72, MK=[269,460,724], CAP=1.15;
+        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72, MK=[269,460,724], CAP=1.10;
         var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}), nb='\u00a0';
         function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
         function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
