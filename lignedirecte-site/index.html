@@ -41,7 +41,11 @@
       <p class="sub">Nous ne vendons pas des rendez-vous qualifiés. Nous vendons du ROI. Nous fabriquons un écosystème à générer vos leads et faisons du cold call le point central de votre stratégie de développement.</p>
       <p class="lead">Votre SDR freelance appelle <b>dès la semaine 1</b>.</p>
       <div class="ctas">
-        <a class="btn btn-dark" href="mailto:augustingrazzini@lignedirecte.io">Nous contacter</a>
+        <details class="ct"><summary class="btn btn-dark">Nous contacter</summary><div class="ct-menu">
+          <a href="tel:+33656885358"><b>Appeler</b><span>06 56 88 53 58</span></a>
+          <a href="mailto:augustingrazzini@lignedirecte.io"><b>Écrire un mail</b><span>augustingrazzini@lignedirecte.io</span></a>
+          <a href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><b>Réserver un créneau</b><span>Calendly, 30 min</span></a>
+        </div></details>
       </div>
     </div>
   </section>
@@ -223,7 +227,11 @@
         <div class="roi-cta">
           <p>Votre ROI estimé : <b id="o-roi2">4,5x</b>. On en parle ?</p>
           <div class="roi-btns">
-            <a class="rb rb-y" id="roi-mail" href="mailto:augustingrazzini@lignedirecte.io?subject=Mon%20calcul%20de%20ROI">Nous contacter</a>
+            <details class="ct ct-up"><summary class="rb rb-y">Nous contacter</summary><div class="ct-menu">
+          <a href="tel:+33656885358"><b>Appeler</b><span>06 56 88 53 58</span></a>
+          <a id="roi-mail" href="mailto:augustingrazzini@lignedirecte.io?subject=Mon%20calcul%20de%20ROI"><b>Écrire un mail</b><span>augustingrazzini@lignedirecte.io</span></a>
+          <a href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><b>Réserver un créneau</b><span>Calendly, 30 min</span></a>
+        </div></details>
           </div>
         </div>
         <script>
@@ -282,7 +290,11 @@
         <h2>Votre prochain client a un téléphone. Nous avons son numéro.</h2>
         <p>Parlons de vos cibles et de vos meilleurs clients. Dans la foulée, vous recevez la proposition de mission test, avec les montants.</p>
         <div class="ctas">
-          <a class="btn btn-blue" href="mailto:augustingrazzini@lignedirecte.io">Nous contacter</a>
+          <details class="ct ct-up"><summary class="btn btn-blue">Nous contacter</summary><div class="ct-menu">
+          <a href="tel:+33656885358"><b>Appeler</b><span>06 56 88 53 58</span></a>
+          <a href="mailto:augustingrazzini@lignedirecte.io"><b>Écrire un mail</b><span>augustingrazzini@lignedirecte.io</span></a>
+          <a href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><b>Réserver un créneau</b><span>Calendly, 30 min</span></a>
+        </div></details>
         </div>
       </div>
     </div>
@@ -302,5 +314,8 @@
   </div>
 </footer>
 
+<script>
+document.addEventListener('click',function(e){document.querySelectorAll('details.ct[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+</script>
 </body>
 </html>

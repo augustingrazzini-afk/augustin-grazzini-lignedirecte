@@ -1223,3 +1223,17 @@ h2 { font-weight: 700 !important; letter-spacing: -0.035em !important; line-heig
 .rb-y { background: #FFE27A; color: var(--ink); }
 .rb-y:hover { background: #FFD84D; }
 @media (max-width: 480px) { .roi-btns, .rb { width: 100%; } }
+
+/* Menu « Nous contacter » : téléphone, mail, Calendly */
+details.ct { position: relative; display: inline-block; }
+details.ct > summary { list-style: none; cursor: pointer; }
+details.ct > summary::-webkit-details-marker { display: none; }
+details.ct > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+details.ct[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.ct-menu { position: absolute; z-index: 20; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); width: 300px; max-width: calc(100vw - 32px); background: #fff; border-radius: 18px; padding: 8px; box-shadow: 0 24px 60px -18px rgba(10,18,48,.35), 0 0 0 1px rgba(10,18,48,.06); text-align: left; }
+.ct-up .ct-menu { top: auto; bottom: calc(100% + 10px); }
+.ct-menu a { display: block; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+.ct-menu a:hover { background: var(--soft); }
+.ct-menu b { display: block; font-weight: 700; font-size: 15.5px; }
+.ct-menu span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 480px) { details.ct { display: block; width: 100%; } details.ct > summary { width: 100%; justify-content: center; box-sizing: border-box; } .ct-menu { left: 0; transform: none; width: 100%; max-width: none; } }
