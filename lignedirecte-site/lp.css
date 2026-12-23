@@ -57,6 +57,7 @@ details.ct > summary:hover, details.ct[open] > summary { background: #2546B4; }
 .ww span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--mut); }
 .roi { margin-top: 12px; background: var(--ink); color: #fff; border-radius: 22px; padding: 28px 32px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 32px; align-items: center; text-align: left; }
 .roi strong { font: 700 clamp(46px, 7vw, 84px)/1 var(--d); letter-spacing: -.04em; }
+.roi strong small { display: block; margin-top: 6px; font: 700 clamp(20px, 2.4vw, 26px)/1 var(--d); letter-spacing: -.01em; color: #9DB4FF; }
 .roi p { font-size: 18px; color: #C9D2EA; }
 .roi p b { display: block; color: #fff; font: 700 21px/1.25 var(--d); margin-bottom: 6px; }
 .note { margin: 16px auto 0; max-width: 64ch; font-size: 16px; color: var(--mut); }
