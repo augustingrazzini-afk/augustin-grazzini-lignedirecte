@@ -14,6 +14,7 @@ ol, ul { list-style: none; }
 section { padding: 44px 0; }
 h2 { font: 700 clamp(28px, 3.6vw, 44px)/1.1 var(--d); letter-spacing: -.03em; }
 h2 em, h1 em { font-style: normal; color: var(--blue); }
+.nw { white-space: nowrap; }
 .sub { margin: 16px auto 0; max-width: 60ch; color: var(--mut); }
 
 /* haut de page */
