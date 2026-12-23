@@ -1161,3 +1161,45 @@ h2 { font-weight: 700 !important; letter-spacing: -0.035em !important; line-heig
 .tag i, .kick .bdot { background: var(--blue) !important; }
 .wm { --yel: #FFF0B8 !important; }
 .wm-ww, .wm-roi { background: #FFF0B8 !important; }
+
+/* Tableau coût d'un SDR */
+.cost { margin-top: 36px; background: var(--soft); border-radius: 24px; padding: 8px 8px 8px; overflow-x: auto; }
+.cost table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; min-width: 560px; }
+.cost th, .cost td { text-align: left; padding: 16px 20px; vertical-align: top; }
+.cost thead th { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); }
+.cost thead th small, .cost td small { display: block; font-family: "Geist", sans-serif; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.cost tbody th { font-weight: 600; color: var(--ink); }
+.cost tbody td { color: var(--muted); }
+.cost tbody tr:nth-child(odd) th, .cost tbody tr:nth-child(odd) td { background: #fff; }
+.cost tbody tr:nth-child(odd) th { border-radius: 14px 0 0 14px; }
+.cost tbody tr:nth-child(odd) td:last-child { border-radius: 0 14px 14px 0; }
+.cost tfoot th, .cost tfoot td { font-family: var(--display); font-weight: 800; font-size: 19px; color: #fff; background: var(--ink); }
+.cost tfoot th { border-radius: 14px 0 0 14px; }
+.cost tfoot td:last-child { border-radius: 0 14px 14px 0; }
+@media (max-width: 640px) { .cost table { font-size: 14.5px; } .cost th, .cost td { padding: 13px 14px; } }
+@media (max-width: 640px) {
+  .cost { padding: 4px; border-radius: 18px; }
+  .cost table { min-width: 0; font-size: 13px; table-layout: fixed; }
+  .cost th, .cost td { padding: 11px 8px; word-break: normal; overflow-wrap: anywhere; }
+  .cost thead th { font-size: 14px; }
+  .cost tfoot th, .cost tfoot td { font-size: 14px; }
+  .cost th:first-child { width: 30%; }
+}
+
+.cost-note { margin: 18px 12px 12px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.cost-note b { color: var(--ink); }
+.roi-calc { margin-top: 20px; background: var(--ink); color: #fff; border-radius: 24px; padding: 34px 32px; }
+.roi-calc h3 { margin: 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.02em; color: #fff; }
+.roi-f { margin: 18px 0 0; background: rgba(255,255,255,.08); border-radius: 14px; padding: 16px 18px; font-family: "Mono", monospace; font-size: 15px; line-height: 1.5; color: #DCE3F7; }
+.roi-f span { color: #FFE27A; font-weight: 700; }
+.roi-ex { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #C9D2EA; }
+.roi-ex b { color: #fff; }
+.roi-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.roi-steps li { background: rgba(255,255,255,.07); border-radius: 16px; padding: 16px 16px 18px; }
+.roi-steps span { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #AFC0F5; }
+.roi-steps b { display: block; margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.3; }
+.roi-steps li.hit { background: #FFE27A; color: var(--ink); }
+.roi-steps li.hit span { color: #6B5A10; }
+.roi-steps li.hit b { font-size: 22px; }
+@media (max-width: 860px) { .roi-steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .roi-calc { padding: 26px 20px; } .roi-steps { grid-template-columns: minmax(0,1fr); } .roi-f { font-size: 13.5px; } }
