@@ -185,136 +185,6 @@
 
 
 
-  <!-- Simulateur d'offre -->
-  <section class="block" id="offre" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <span class="tag"><i></i>Votre offre</span>
-        <h2>Composez votre SDR freelance.</h2>
-      </div>
-      <form class="sim" id="simform" onsubmit="return false">
-        <fieldset class="sim-q">
-          <legend>Niveau du SDR</legend>
-          <div class="sim-opts sim-lv">
-            <label><input type="radio" name="lv" value="1" checked><span><b>Mid-level</b><small>5 à 7 ans d'expérience</small><em>47 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="2"><span><b>Senior</b><small>7 à 10 ans</small><em>57 €/h</em></span></label>
-            <label><input type="radio" name="lv" value="3"><span><b>Expert</b><small>10 ans et plus</small><em>67 €/h</em></span></label>
-          </div>
-        </fieldset>
-        <fieldset class="sim-q">
-          <legend>Jours par semaine</legend>
-          <div class="sim-opts sim-days">
-            <label><input type="radio" name="d" value="1"><span>1 jour</span></label>
-            <label><input type="radio" name="d" value="2" checked><span>2 jours</span></label>
-            <label><input type="radio" name="d" value="3"><span>3 jours</span></label>
-            <label><input type="radio" name="d" value="4"><span>4 jours</span></label>
-            <label><input type="radio" name="d" value="5"><span>5 jours</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="sim-q">
-          <legend>Votre cible</legend>
-          <div class="sim-opts sim-days">
-            <label><input type="radio" name="t" value="0"><span>PME</span></label>
-            <label><input type="radio" name="t" value="1" checked><span>ETI</span></label>
-            <label><input type="radio" name="t" value="2"><span>Grands comptes</span></label>
-          </div>
-          <p class="sim-hint">PME : moins de 250 salariés · ETI : 250 à 4&nbsp;999 · Grand compte : 5&nbsp;000 et plus.</p>
-        </fieldset>
-        <fieldset class="sim-q">
-          <legend>Formule</legend>
-          <div class="sim-opts sim-days">
-            <label><input type="radio" name="e" value="0" checked><span>Test d'un mois, puis de mois en mois</span></label>
-            <label><input type="radio" name="e" value="1"><span>Engagement 4 mois</span></label>
-          </div>
-          <p class="sim-hint">L'engagement 4 mois baisse le coût par rendez-vous tout compris de 15 %. Il demande 5 jours par semaine (80 jours et plus sur 4 mois).</p>
-        </fieldset>
-        <fieldset class="sim-q">
-          <legend>Vos chiffres, pour calculer votre ROI</legend>
-          <div class="sim-nums sim-nums2">
-            <label class="sim-acv"><span>Panier moyen (7&nbsp;000&nbsp;€ minimum)</span><span class="f"><input type="number" id="s-acv" value="15000" min="7000" step="500" inputmode="numeric"><i>€</i></span></label>
-            <label class="sim-acv"><span>Taux de conversion</span><span class="f"><input type="number" id="s-conv" value="20" min="0" max="100" step="1" inputmode="decimal"><i>%</i></span></label>
-          </div>
-        </fieldset>
-      </form>
-      <div class="sim-out" aria-live="polite">
-        <div class="sim-head"><span>Votre offre</span><b id="s-title">SDR freelance Mid-level, 2 jours par semaine</b></div>
-        <div class="sim-grid sim-5">
-          <div><span>Heures par mois</span><b id="s-days">60&nbsp;h</b></div>
-          <div><span>Taux horaire</span><b id="s-rate">47&nbsp;€/h</b></div>
-          <div><span>Fixe mensuel</span><b id="s-fixe">2&nbsp;820&nbsp;€</b></div>
-          <div><span>Par rendez-vous qualifié</span><b id="s-rdv">–</b></div>
-          <div><span>Coût par RDV, tout compris</span><b id="s-all">–</b></div>
-        </div>
-        <div class="sim-grid sim-roi sim-5">
-          <div><span>Rendez-vous qualifiés par mois</span><b id="s-nr">–</b></div>
-          <div><span>Coût mensuel (fixe + RDV)</span><b id="s-cost">–</b></div>
-          <div><span>Deals signés</span><b id="s-deals">–</b></div>
-          <div><span>CA généré</span><b id="s-ca">–</b></div>
-          <div class="hit"><span>ROI mensuel</span><b id="s-roi">–</b></div>
-        </div>
-        <p class="sim-min" id="s-min"></p>
-        <p class="sim-f">Rendez-vous estimés pour 4 jours par mois : 17 en PME, 13 en ETI, 10 en grands comptes. Coût par RDV tout compris = (fixe + prix des RDV) ÷ nombre de RDV. ROI = CA généré (RDV × taux de conversion × panier moyen) ÷ coût mensuel (fixe + RDV × prix du RDV)<span id="s-split"></span></p>
-        <p class="sim-note">30 h par mois minimum. Un rendez-vous qualifié, c'est un décideur de votre cible, avec un besoin concret, qui vient en sachant pourquoi. Les critères précis sont validés avec vous avant le lancement. Estimation indicative.</p>
-        <div class="roi-cta">
-          <p>Votre ROI estimé : <b id="s-roi2">–</b>. On en parle ?</p>
-          <div class="roi-btns">
-            <details class="ct ct-up"><summary class="rb rb-y">Nous contacter</summary><div class="ct-menu">
-              <a href="tel:+33656885358"><b>Appeler</b><span>06 56 88 53 58</span></a>
-              <a id="sim-mail" href="mailto:augustingrazzini@lignedirecte.io?subject=Mon%20offre%20SDR"><b>Écrire un mail</b><span>augustingrazzini@lignedirecte.io</span></a>
-              <a href="https://calendly.com/augustingrazzini-lignedirecte/30min" target="_blank" rel="noopener"><b>Réserver un créneau</b><span>Calendly, 30 min</span></a>
-            </div></details>
-          </div>
-        </div>
-      </div>
-      <script>
-      (function(){
-        var LV=[null,['Mid-level',47],['Senior',57],['Expert',67]];
-        var T=['PME','ETI','grands comptes'], NR=[17,13,10], RDV=[[163,343,587],[139,309,549]], K=66.67/72, MK=[269,460,724], CAP=1.10;
-        var f=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), g=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}), nb='\u00a0';
-        function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;}
-        function val(n){var e=document.querySelector('#simform input[name="'+n+'"]:checked');return e?e.value:null;}
-        var lastE=0, lastT=null;
-        document.querySelectorAll('#simform input[name="t"]').forEach(function(x){x.addEventListener('change',function(){lastT=x;});});
-        function run(){
-          var tc=document.querySelectorAll('#simform input[name="t"]:checked'); if(!tc.length&&lastT){lastT.checked=true;tc=[lastT];}
-          var tis=Array.prototype.map.call(tc,function(x){return +x.value;});
-          var lv=LV[+val('lv')], d=+val('d'), e=+val('e');
-          if(e&&d<5){if(lastE!==1){document.querySelector('#simform input[name="d"][value="5"]').checked=true;d=5;}else{document.querySelector('#simform input[name="e"][value="0"]').checked=true;e=0;}}
-          lastE=e;
-          var days=d*4, h=days*7.5, rl=Math.round(lv[1]*(e?K:1)), rh=0, P=[0,1,2].map(function(i){return Math.floor([184,252,280][i]*(e?0.85:1)-Math.round(67*(e?K:1))*30/NR[i]);}), lab=function(i){return tis.length>1?T[i].replace('grands comptes','Grand compte')+' ':'';},
-              rdvTxt=tis.map(function(i){return lab(i)+P[i]+nb+'€';}).join(' · '), allTxt=tis.map(function(i){return lab(i)+Math.round(rl*30/NR[i]+P[i])+nb+'€';}).join(' · ');
-          var lo=rl*h, hi=rh*h;
-          var acvIn=num('s-acv'), acv=Math.max(acvIn,7000), nr=Math.round(d*tis.reduce(function(x,i){return x+NR[i];},0)/tis.length), cv=Math.min(num('s-conv'),100)/100;
-          var rdvCost=tis.reduce(function(x,i){return x+d*NR[i]/tis.length*P[i];},0);
-          var deals=nr*cv, ca=deals*acv, cLo=lo+rdvCost, cHi=cLo;
-          function rng(a,b,suf){return f.format(a)+nb+suf;}
-          var costTxt=rng(cLo,cHi,'€');
-          var roiTxt=cLo?'x'+g.format(ca/cLo):'–';
-          var title='SDR freelance '+lv[0]+', '+d+(d>1?' jours':' jour')+' par semaine'+(e?', engagement 4 mois':'');
-          document.getElementById('s-title').textContent=title;
-          document.getElementById('s-days').textContent=f.format(h)+nb+'h';
-          document.getElementById('s-rate').textContent=rl+nb+'€/h';
-          document.getElementById('s-fixe').textContent=rng(lo,hi,'€');
-          document.getElementById('s-rdv').textContent=rdvTxt;
-          document.getElementById('s-all').textContent=allTxt;
-          document.getElementById('s-nr').textContent=nr+' RDV';
-          document.getElementById('s-cost').textContent=costTxt;
-          document.getElementById('s-deals').textContent=g.format(deals)+(deals>=2?' deals':' deal');
-          document.getElementById('s-ca').textContent=f.format(ca)+nb+'€';
-          document.getElementById('s-roi').textContent=roiTxt;
-          document.getElementById('s-roi2').textContent=roiTxt;
-          document.getElementById('s-min').textContent=acvIn<7000?'Nous travaillons à partir de 7 000 € de panier moyen : le calcul est fait sur 7 000 €.':'';
-          document.getElementById('s-split').textContent='.';
-          var body='Bonjour Augustin,\n\nVoici l\'offre que j\'ai composée sur lignedirecte.io :\n- '+title+'\n- '+f.format(h)+' heures par mois (journée de 7,5 h)\n- Taux horaire : '+rl+' €/h\n- Cible : '+tis.map(function(i){return T[i];}).join(', ')+'\n- Formule : '+(e?'engagement 4 mois':'test d\'un mois, puis de mois en mois')+'\n- Panier moyen : '+f.format(acv)+' €\n- Fixe mensuel estimé : '+rng(lo,hi,'€').replace(/\u00a0/g,' ')+'\n- Prix par rendez-vous qualifié : '+rdvTxt.replace(/\u00a0/g,' ')+'\n- Coût par rendez-vous, tout compris : '+allTxt.replace(/\u00a0/g,' ')+'\n\nMon ROI estimé :\n- '+g.format(nr)+' rendez-vous qualifiés par mois, '+g.format(cv*100)+' % de conversion\n- Coût mensuel (fixe + RDV) : '+costTxt.replace(/\u00a0/g,' ')+'\n- CA généré : '+f.format(ca)+' €\n- ROI mensuel : '+roiTxt+'\n\nOn en parle ?\n\n';
-          document.getElementById('sim-mail').href='mailto:augustingrazzini@lignedirecte.io?subject='+encodeURIComponent('Mon offre SDR')+'&body='+encodeURIComponent(body);
-        }
-        document.getElementById('simform').addEventListener('input',run);
-        document.getElementById('simform').addEventListener('change',run); run();
-      })();
-      </script>
-    </div>
-  </section>
-
   <!-- Citation -->
   <section class="block" style="padding-top:0">
     <div class="wrap">
@@ -334,7 +204,7 @@
       </div>
       <div class="faq rv">
         <details><summary>C'est quoi, un rendez-vous « qualifié » ?</summary><p>Un rendez-vous accepté par un décideur (ou son bras droit) qui correspond aux critères écrits ensemble avant le premier appel : taille, secteur, fonction, besoin. Pas de débat en fin de mois.</p></details>
-        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un fixe selon le niveau du SDR et ses jours par semaine (47, 57 ou 67 € de l'heure selon le niveau, sur des journées de 7,5 h), et un prix fixe par rendez-vous qualifié, qui dépend de la cible (il dépend de la cible, et baisse avec un engagement de 4 mois ; le simulateur vous donne le montant exact) (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Le simulateur plus haut vous donne une estimation ; les montants définitifs sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Deux parts : un taux horaire pour le temps d'appel, et un prix fixe par rendez-vous qualifié, qui dépend de la cible (un dirigeant de PME et un directeur de grand compte ne demandent pas le même effort). Les deux sont fixés après un premier échange et écrits dans la proposition. Les fichiers de prospection sont facturés à part.</p></details>
         <details><summary>Quand démarrons-nous ?</summary><p>Votre SDR freelance passe ses premiers appels dès la semaine 1 après votre feu vert. D'abord le brief, puis le fichier et le discours, puis les appels.</p></details>
         <details><summary>Je peux écouter les appels ?</summary><p>Oui. Sur Trustpipe, vous voyez en direct tous les appels passés pour vous, avec l'enregistrement, un résumé et les objections entendues.</p></details>
       </div>
