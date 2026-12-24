@@ -58,8 +58,9 @@ réglage par défaut par une décision.
 3. Le texte posé sur la page. Une boîte seulement quand elle sert à quelque chose.
 4. Une seule famille de caractères : celle du logo (Outfit), avec de vrais écarts de
    taille et de graisse.
-5. Deux couleurs, celles du logo : le bleu nuit et le bleu du point. Aucune autre.
-   Le bleu vif sert au point, aux chiffres et au bouton, nulle part ailleurs.
+5. Deux couleurs, celles du logo : le bleu nuit et le bleu du point, toutes les deux
+   adoucies pour rester calmes et rassurantes. Le fond est un blanc à peine bleuté, pas
+   un blanc pur. Le bleu sert au point, aux chiffres et au bouton, nulle part ailleurs.
 6. Des coins presque droits. Un seul bloc plein : « ROI x5 minimum ».
 7. Chaque section a sa propre forme, dictée par ce qu'elle contient : un escalier, une
    liste en lignes, un dialogue, une capture d'écran, des questions.

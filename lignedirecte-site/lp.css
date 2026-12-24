@@ -1,6 +1,6 @@
 /* LigneDirecte : tout vient du logo (police, bleu nuit, point bleu, trait). Voir docs/GIGA-PROMPT-SITE.md */
 @font-face { font-family: "Outfit"; src: url("/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root { --paper:#FFFFFF; --ink:#0A1230; --soft:#566079; --tint:#F2F4F9; --dot:#2D5BFF; --f:"Outfit",system-ui,sans-serif; }
+:root { --paper:#F7F9FC; --ink:#16224A; --soft:#5B6680; --tint:#E8EEF8; --dot:#4A6FDB; --deep:#1B2857; --f:"Outfit",system-ui,sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 var(--f); -webkit-font-smoothing: antialiased; }
@@ -14,7 +14,7 @@ b, strong { font-weight: 700; }
 .pt { color: var(--dot); }
 h1, h2 { font-weight: 300; letter-spacing: -.03em; text-wrap: balance; }
 h1 b, h2 b { font-weight: 700; }
-h2::before { content: ""; display: block; width: 56px; height: 10px; margin-bottom: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%230A1230'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%232D5BFF'/%3E%3C/svg%3E") no-repeat; }
+h2::before { content: ""; display: block; width: 56px; height: 10px; margin-bottom: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%2316224A'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%234A6FDB'/%3E%3C/svg%3E") no-repeat; }
 h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.04; }
 p { text-wrap: pretty; }
 
@@ -32,7 +32,7 @@ h1 { margin-top: 18px; font-size: clamp(38px, 5.2vw, 66px); line-height: 1.02; l
 .who cite { display: block; margin-top: 12px; font-style: normal; font-size: 15px; color: var(--soft); }
 .go { margin-top: 30px; }
 .go small { display: block; margin-top: 12px; font-size: 15px; color: var(--soft); }
-.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--ink); }
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--deep); }
 .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .cap { margin-top: 10px; font-size: 15px; color: var(--soft); }
 
@@ -40,8 +40,8 @@ h1 { margin-top: 18px; font-size: clamp(38px, 5.2vw, 66px); line-height: 1.02; l
 details.ct { position: relative; display: inline-block; }
 details.ct > summary { list-style: none; cursor: pointer; display: inline-block; background: var(--dot); color: #fff; font: 600 18px/1 var(--f); padding: 19px 28px; border-radius: 999px; }
 details.ct > summary::-webkit-details-marker { display: none; }
-details.ct > summary:hover, details.ct[open] > summary { background: #1F47DB; }
-.ct-menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 48px); background: #fff; color: var(--ink); border-radius: 8px; padding: 6px; box-shadow: 0 18px 50px -16px rgba(10,18,48,.38), 0 0 0 1px rgba(10,18,48,.08); }
+details.ct > summary:hover, details.ct[open] > summary { background: #3D60C9; }
+.ct-menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 48px); background: #fff; color: var(--ink); border-radius: 8px; padding: 6px; box-shadow: 0 18px 50px -16px rgba(22,34,74,.38), 0 0 0 1px rgba(22,34,74,.08); }
 .ct-up .ct-menu { top: auto; bottom: calc(100% + 8px); }
 .ct-menu a { display: block; padding: 12px 14px; border-radius: 5px; text-decoration: none; }
 .ct-menu a:hover { background: var(--tint); }
@@ -67,11 +67,11 @@ details.ct > summary:hover, details.ct[open] > summary { background: #1F47DB; }
 .ww i { grid-row: 1 / 3; font-style: normal; font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -.03em; color: var(--dot); }
 .ww b { font-size: 20px; line-height: 1.25; font-weight: 600; }
 .ww span { font-size: 16px; line-height: 1.4; text-wrap: balance; }
-.roi { margin-top: 8px; background: var(--ink); color: #fff; border-radius: 6px; padding: 26px 28px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 30px; align-items: center; }
+.roi { margin-top: 8px; background: var(--deep); color: #fff; border-radius: 6px; padding: 26px 28px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 30px; align-items: center; }
 .roi strong { font-weight: 700; font-size: clamp(44px, 5.4vw, 68px); line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
 .roi strong small { display: block; margin-top: 10px; font-size: 22px; line-height: 1; letter-spacing: -.01em; }
-.roi strong small { color: #8FA6FF; font-weight: 600; }
-.roi p { font-size: 16.5px; line-height: 1.45; color: #C9D1E8; }
+.roi strong small { color: #A9BBF2; font-weight: 600; }
+.roi p { font-size: 16.5px; line-height: 1.45; color: #D3DBF0; }
 .roi p b { display: block; margin-bottom: 5px; color: #fff; font-size: 19px; line-height: 1.25; }
 .note { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--soft); }
 .note b { color: var(--ink); font-weight: 600; }
@@ -94,7 +94,7 @@ details.ct > summary:hover, details.ct[open] > summary { background: #1F47DB; }
 /* Trustpipe */
 #suivi .row { padding-bottom: 34px; }
 #suivi { padding-bottom: 40px; }
-.shot { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(10,18,48,.12); }
+.shot { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(22,34,74,.12); }
 .more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .more img { width: 20px; height: 20px; }
 
@@ -107,16 +107,16 @@ details.ct > summary:hover, details.ct[open] > summary { background: #1F47DB; }
 .faq p { padding: 0 34px 14px 0; }
 
 /* fin : pleine largeur */
-.end { position: relative; overflow: hidden; margin-top: 30px; background: var(--ink); color: #fff; padding: 84px 0 34px; }
+.end { position: relative; overflow: hidden; margin-top: 30px; background: var(--deep); color: #fff; padding: 84px 0 34px; }
 .end::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 480px; height: 480px; background: url("/img/mark-blanc.png") no-repeat center / contain; opacity: .07; pointer-events: none; }
 .end > * { position: relative; z-index: 1; }
 .end h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
-.end h2::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%232D5BFF'/%3E%3C/svg%3E"); }
-.end .say { margin-top: 26px; max-width: 46ch; font-size: 20px; color: #C9D1E8; }
-.end .ps { margin-top: 30px; max-width: 46ch; color: #C9D1E8; }
+.end h2::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%234A6FDB'/%3E%3C/svg%3E"); }
+.end .say { margin-top: 26px; max-width: 46ch; font-size: 20px; color: #D3DBF0; }
+.end .ps { margin-top: 30px; max-width: 46ch; color: #D3DBF0; }
 .end .ps b { color: #fff; }
 .end .ps a { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--dot); }
-footer { margin-top: 84px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; font-size: 15px; color: #9AA5C6; }
+footer { margin-top: 84px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; font-size: 15px; color: #A7B2D6; }
 footer img { width: 140px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 footer a { text-decoration: none; }
@@ -158,3 +158,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--dot); outline-
   .end { padding-top: 60px; }
   .end::after { width: 280px; height: 280px; right: -50px; bottom: -30px; }
 }
+
+.end .pt { color: #7F9BEB; }
+.end h2::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%237F9BEB'/%3E%3C/svg%3E"); }
