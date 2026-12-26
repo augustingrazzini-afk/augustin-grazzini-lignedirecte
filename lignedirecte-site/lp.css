@@ -110,7 +110,7 @@ details.ct > summary:hover, details.ct[open] > summary { background: #3D60C9; }
 .end { position: relative; overflow: hidden; margin-top: 30px; background: var(--deep); color: #fff; padding: 84px 0 34px; }
 .end::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 480px; height: 480px; background: url("/img/mark-blanc.png") no-repeat center / contain; opacity: .07; pointer-events: none; }
 .end > * { position: relative; z-index: 1; }
-.end h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
+.end h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
 .end h2::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 10'%3E%3Crect width='38' height='10' rx='5' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='5' r='5' fill='%234A6FDB'/%3E%3C/svg%3E"); }
 .end .say { margin-top: 26px; max-width: 46ch; font-size: 20px; color: #D3DBF0; }
 .end .ps { margin-top: 30px; max-width: 46ch; color: #D3DBF0; }
