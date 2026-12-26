@@ -22,9 +22,7 @@ p { text-wrap: pretty; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0 0; font-size: 15px; color: var(--soft); }
 .top img { width: 176px; }
 .hero { min-height: calc(100vh - 190px); min-height: calc(100svh - 190px); display: flex; align-items: center; padding: 30px 0; }
-.only { font-size: 17px; font-weight: 600; }
-.only::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: var(--dot); vertical-align: 1px; }
-h1 { margin-top: 20px; max-width: 1040px; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
+h1 { max-width: 1040px; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
 .lead { padding: 54px 0 20px; display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 56px; align-items: center; }
 .who { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 22px; align-items: start; }
 .who img { width: 112px; height: 112px; border-radius: 6px; }
