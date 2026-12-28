@@ -59,8 +59,8 @@ réglage par défaut par une décision.
 4. Une seule famille de caractères : celle du logo (Outfit), avec de vrais écarts de
    taille et de graisse.
 5. Deux couleurs, celles du logo : le bleu nuit et le bleu du point, toutes les deux
-   adoucies pour rester calmes et rassurantes. Le fond est un blanc à peine bleuté, pas
-   un blanc pur. Le bleu sert au point, aux chiffres et au bouton, nulle part ailleurs.
+   adoucies pour rester calmes et rassurantes. Le fond est beige (demande de Gus, 28 déc. 2026),
+   pas un blanc pur. Le bleu sert au point, aux chiffres et au bouton, nulle part ailleurs.
 6. Des coins presque droits. Un seul bloc plein : « ROI x5 minimum ».
 7. Chaque section a sa propre forme, dictée par ce qu'elle contient : un escalier, une
    liste en lignes, un dialogue, une capture d'écran, des questions.
@@ -120,8 +120,9 @@ réglage par défaut par une décision.
 - « Nous » et « vous ». « SDR », jamais « freelance », « consultant » ni « cold caller ».
   « Conseil en acquisition client B2B », jamais « agence ».
 - Un seul bouton, « Nous contacter », qui propose : appeler, écrire, réserver un créneau.
-- Fond clair, couleurs calmes. Rien qui ressemble à un site Claude (ni fond crème, ni
-  italique à empattements).
+- Fond beige (choix de Gus), couleurs calmes. Pas d’italique à empattements.
+- Logos clients (KBB, Verdalys, Inoopa, Businove) en grand, dans une bande qui défile :
+  c’est la seule animation du site, demandée par Gus.
 
 ## Partie 5. La boucle de correction
 
