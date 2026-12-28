@@ -44,7 +44,7 @@ p { text-wrap: pretty; }
 .hero { padding: 84px 0 76px; }
 .eyebrow { font-size: 16px; font-weight: 600; color: var(--soft); }
 .eyebrow::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: var(--dot); vertical-align: 1px; }
-h1 { margin-top: 20px; }
+h1 { margin-top: 0; }
 .hero-b { margin-top: 34px; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,4fr); gap: 30px 72px; align-items: end; }
 .lede { font-size: 20px; line-height: 1.55; max-width: 60ch; }
 .hero-b .btn { margin-top: 30px; }
@@ -179,7 +179,6 @@ footer .legal { grid-column: 1 / -1; font-size: 14.5px; }
   .top .btn-s { font-size: 13px; padding: 10px 13px; }
   .top nav { gap: 18px; font-size: 14.5px; }
   .hero { padding: 38px 0 46px; }
-  h1 { margin-top: 16px; }
   .hero-b { margin-top: 24px; }
   .lede { font-size: 18px; }
   .hero-b .btn, .panel .btn, .end .btn, .split .btn { display: block; }

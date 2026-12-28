@@ -136,8 +136,8 @@ La page est réécrite pour la prise de rendez-vous :
 - Le WW Model™ se présente en quatre principes sur une grille (plus d’escalier).
 - Les logos clients sont grisés et défilent doucement sur une seule ligne, sans bande blanche
   (demande de Gus) : c’est la seule animation du site.
-- On écrit « un commercial dédié », la petite mention « Prospection téléphonique B2B » revient
-  au-dessus du titre, et la ligne « panier moyen 10–15 k€ et 500 k€ de CA » revient en haut de page.
+- On écrit « un commercial dédié ». Pas de mention « Prospection téléphonique B2B » au-dessus
+  du titre (Gus l’a fait retirer). La ligne « panier moyen 10–15 k€ et 500 k€ de CA » revient en haut de page.
 
 ## Partie 5. La boucle de correction
 
