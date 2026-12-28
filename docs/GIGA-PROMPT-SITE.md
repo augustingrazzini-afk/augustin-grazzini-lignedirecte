@@ -121,9 +121,9 @@ réglage par défaut par une décision.
   « Conseil en acquisition client B2B », jamais « agence ».
 - Un seul bouton, « Nous contacter », qui propose : appeler, écrire, réserver un créneau.
 - Fond beige (choix de Gus), couleurs calmes. Pas d’italique à empattements.
-- Logos clients (KBB, Verdalys, Inoopa, Businove, Smart Tech) en grand, dans une bande qui
-  défile sur des rangées décalées, pour que les cinq restent toujours à l’écran ensemble :
-  c’est la seule animation du site, demandée par Gus.
+- Logos clients (KBB, Verdalys, Inoopa, Businove, Smart Tech) dans une bande blanche qui défile
+  sur une seule ligne (Gus ne veut pas de plusieurs rangées) ; sur ordinateur les cinq
+  tiennent ensemble dans l’écran. C’est la seule animation du site, demandée par Gus.
 
 ## Partie 5. La boucle de correction
 

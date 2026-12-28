@@ -21,7 +21,7 @@ p { text-wrap: pretty; }
 /* haut de page */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0 0; font-size: 15px; color: var(--soft); }
 .top img { width: 176px; }
-.hero { min-height: calc(100vh - 470px); min-height: calc(100svh - 470px); display: flex; align-items: center; padding: 46px 0 30px; }
+.hero { min-height: calc(100vh - 330px); min-height: calc(100svh - 330px); display: flex; align-items: center; padding: 46px 0 30px; }
 h1 { max-width: 1040px; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
 .lead { padding: 54px 0 20px; display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 56px; align-items: center; }
 .who { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 22px; align-items: start; }
@@ -47,19 +47,21 @@ details.ct > summary:hover, details.ct[open] > summary { background: #3D60C9; }
 .ct-menu span { display: block; margin-top: 3px; font-size: 14.5px; color: var(--soft); overflow-wrap: anywhere; }
 
 /* clients */
-.clients { padding: 10px 0 44px; }
+.clients { padding: 10px 0 0; }
 .clients p { font-size: 17px; color: var(--soft); }
-/* bande de logos : deux rangées décalées (trois sur téléphone) pour que les 5 logos soient toujours à l'écran ensemble */
-.band { --c: min(31vw, 620px); --s: 2.5; margin-top: 26px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.band ul { display: flex; align-items: center; width: max-content; animation: band 90s linear infinite; }
-.band .r2 { margin-top: 10px; margin-left: calc(var(--c) * var(--s) * -1); }
-.band .r3 { display: none; margin-top: 10px; margin-left: calc(var(--c) * var(--s) * -2); }
-.band li { flex: none; width: var(--c); height: calc(var(--c) * .3); display: flex; align-items: center; justify-content: center; }
-.band img { width: 68%; height: auto; max-width: none; }
-.band img.ver { width: 72%; }
-.band img.ino { width: 54%; }
-.band img.biz { width: 72%; }
-.band img.smt { width: 70%; }
+/* bande de logos : une seule ligne qui défile ; sur ordinateur les 5 logos tiennent ensemble dans l'écran */
+.band { position: relative; margin-top: 24px; padding: 44px 0; overflow: hidden; background: #fff; }
+.band::before, .band::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 4vw; pointer-events: none; }
+.band::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.band::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
+.band ul { display: flex; align-items: center; width: max-content; animation: band 70s linear infinite; }
+.band li { flex: none; width: 20vw; display: flex; align-items: center; justify-content: center; }
+.band img { height: auto; max-width: none; }
+.band img.kbb { width: 15.5vw; }
+.band img.ver { width: 16.5vw; }
+.band img.ino { width: 12.5vw; }
+.band img.biz { width: 17vw; }
+.band img.smt { width: 16.5vw; }
 @keyframes band { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .band ul { animation: none; } }
 
@@ -141,19 +143,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--dot); outline-
   body { font-size: 17px; }
   .top span { display: none; }
   .top img { width: 156px; }
-  .hero { min-height: calc(100vh - 380px); min-height: calc(100svh - 380px); padding: 24px 0; }
+  .hero { min-height: calc(100vh - 250px); min-height: calc(100svh - 250px); padding: 24px 0; }
   .lead { padding: 36px 0 10px; }
   .who { grid-template-columns: 76px minmax(0,1fr); gap: 16px; }
   .who img { width: 76px; height: 76px; }
-  .clients { padding: 6px 0 30px; }
-  .band { --c: 48vw; --s: 1.6667; margin-top: 18px; }
-  .band ul { animation-duration: 50s; }
-  .band .r2, .band .r3 { display: flex; margin-top: 4px; }
-  .band img { width: 78%; }
-  .band img.ver { width: 82%; }
-  .band img.ino { width: 62%; }
-  .band img.biz { width: 82%; }
-  .band img.smt { width: 80%; }
+  .clients { padding: 6px 0 0; }
+  .band { margin-top: 18px; padding: 30px 0; }
+  .band ul { animation-duration: 60s; }
+  .band li { width: 40vw; }
+  .band img.kbb { width: 31vw; }
+  .band img.ver { width: 33vw; }
+  .band img.ino { width: 25vw; }
+  .band img.biz { width: 34vw; }
+  .band img.smt { width: 33vw; }
   .script dt { display: none; }
   .big { font-size: 19px; }
   .who p { font-size: 19px; }
