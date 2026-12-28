@@ -134,7 +134,8 @@ La page est réécrite pour la prise de rendez-vous :
   les sept objections, toute promesse de résultat. Le rendez-vous n’est jamais dit
   « gratuit » ni « sans engagement ».
 - Le WW Model™ se présente en quatre principes sur une grille (plus d’escalier).
-- Les logos clients sont en grille fixe (plus de défilement) : il n’y a plus aucune animation.
+- Les logos clients sont grisés et défilent doucement sur une seule ligne, sans bande blanche
+  (demande de Gus) : c’est la seule animation du site.
 - On écrit « un commercial dédié », la petite mention « Prospection téléphonique B2B » revient
   au-dessus du titre, et la ligne « panier moyen 10–15 k€ et 500 k€ de CA » revient en haut de page.
 
