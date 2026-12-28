@@ -125,6 +125,19 @@ réglage par défaut par une décision.
   sur une seule ligne (Gus ne veut pas de plusieurs rangées) ; sur ordinateur les cinq
   tiennent ensemble dans l’écran. C’est la seule animation du site, demandée par Gus.
 
+**Mise à jour du 28 déc. 2026 (brief de Gus, prioritaire sur tout ce qui précède dans ce document).**
+La page est réécrite pour la prise de rendez-vous :
+- Tous les boutons mènent directement à Calendly (échange de 30 min). Plus de menu
+  « Nous contacter ». Téléphone et email restent en second plan. Un petit menu en haut
+  de page : « Notre approche », « Le suivi », « Vos questions ».
+- Retirés : « ROI x5 minimum », « top 1 % », « Personne d’autre ne travaille comme ça »,
+  les sept objections, toute promesse de résultat. Le rendez-vous n’est jamais dit
+  « gratuit » ni « sans engagement ».
+- Le WW Model™ se présente en quatre principes sur une grille (plus d’escalier).
+- Les logos clients sont en grille fixe (plus de défilement) : il n’y a plus aucune animation.
+- On écrit « un commercial dédié », la petite mention « Prospection téléphonique B2B » revient
+  au-dessus du titre, et la ligne « panier moyen 10–15 k€ et 500 k€ de CA » revient en haut de page.
+
 ## Partie 5. La boucle de correction
 
 Après chaque version, on fait des captures d'écran (ordinateur et téléphone) et on répond
