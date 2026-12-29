@@ -133,7 +133,12 @@ La page est réécrite pour la prise de rendez-vous :
 - Retirés : « ROI x5 minimum », « top 1 % », « Personne d’autre ne travaille comme ça »,
   les sept objections, toute promesse de résultat. Le rendez-vous n’est jamais dit
   « gratuit » ni « sans engagement ».
-- Le WW Model™ se présente en quatre principes sur une grille (plus d’escalier).
+- Ordre de la page (29 déc. 2026) : titre « De votre cible à l’agenda de vos commerciaux », logos,
+  Trustpipe (« vous pouvez écouter les appels »), vidéo, le besoin, la méthode, questions, réservation.
+- La méthode WW Model™ tient en un seul bloc : cinq étapes, puis deux engagements (spécialisation,
+  rémunération en deux parties). Plus de section « Pour qui ? » (la condition reste en haut de page).
+- Le calendrier Calendly est intégré en bas de page ; sur téléphone, un bouton de réservation reste
+  visible en bas de l’écran entre le premier écran et la section de réservation.
 - Les logos clients sont grisés et défilent doucement sur une seule ligne, sans bande blanche
   (demande de Gus) : c’est la seule animation du site.
 - On écrit « un commercial dédié ». Pas de mention « Prospection téléphonique B2B » au-dessus
