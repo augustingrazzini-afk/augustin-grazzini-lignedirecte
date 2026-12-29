@@ -128,8 +128,8 @@ réglage par défaut par une décision.
 **Mise à jour du 28 déc. 2026 (brief de Gus, prioritaire sur tout ce qui précède dans ce document).**
 La page est réécrite pour la prise de rendez-vous :
 - Tous les boutons mènent directement à Calendly (échange de 30 min). Plus de menu
-  « Nous contacter ». Téléphone et email restent en second plan. Un petit menu en haut
-  de page : « Notre approche », « Le suivi », « Vos questions ».
+  « Nous contacter ». Téléphone et email restent en second plan. Pas de menu en haut
+  de page (Gus l’a fait retirer) : juste le logo et le bouton.
 - Retirés : « ROI x5 minimum », « top 1 % », « Personne d’autre ne travaille comme ça »,
   les sept objections, toute promesse de résultat. Le rendez-vous n’est jamais dit
   « gratuit » ni « sans engagement ».
